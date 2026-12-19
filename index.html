@@ -484,6 +484,8 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
     <div class="socios" id="sociosGrid"></div>
     <h3 class="h3" style="margin:40px 0 18px">Equipos femeninos</h3>
     <div class="socios fem" id="sociosFem"></div>
+    <h3 class="h3" style="margin:40px 0 18px">Fútbol sala</h3>
+    <div class="socios fem" id="sociosFs"></div>
     <p class="note">Convenios supuestos para esta demo. Los escudos pertenecen a cada club y se muestran solo como ejemplo.</p>
   </div>
 </section>
@@ -745,7 +747,7 @@ const SPORTS=[
   {k:'futfem',c:'futbol',n:'Fútbol femenino',bg:AZ,max:50,cnt:1},
   {k:'hockey',n:'Hockey patines',bg:AZP,max:45,cnt:1}
 ];
-const TICK=[...PARTIDOS].sort((a,b)=>a.inH-b.inH).slice(0,10).map(p=>[{futbol:'Fútbol',futfem:'Fútbol femenino',baloncesto:CLUBS[p.hk].fem?'Baloncesto femenino':'Baloncesto'}[p.s],p.h+' vs. '+p.a,p.o+' € → '+Math.round(p.o*(1-p.max/100))+' €',p.he,p.ae]);
+const TICK=[...PARTIDOS].sort((a,b)=>a.inH-b.inH).slice(0,10).map(p=>[{futbol:'Fútbol',futfem:'Fútbol femenino',futsal:'Fútbol sala',baloncesto:CLUBS[p.hk].fem?'Baloncesto femenino':'Baloncesto'}[p.s],p.h+' vs. '+p.a,p.o+' € → '+Math.round(p.o*(1-p.max/100))+' €',p.he,p.ae]);
 const VENUES=[
   {n:'Estadio de Mestalla',d:'Valencia · Valencia CF',x:300,y:150,s:'futbol',e:'valencia.png'},
   {n:'Estadi Ciutat de València',d:'Valencia · Levante UD',x:250,y:110,s:'futbol',e:'levante.png'},
@@ -762,10 +764,11 @@ mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttr
 document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 
 const socioCard=([k,c])=>{const p=proximoDe(k);
-  return `<a class="socio" href="comprar.html?club=${k}">${crest(c.e,c.n,84)}<span class="tag tinte">Socio oficial</span><h3>${c.n}</h3>${c.cl?`<span style="display:flex;align-items:center;height:30px">${ligaLogo(c,c.cl.includes('endesa')?18:28)}</span>`:''}<span class="comp">${c.comp} · ${c.ciudad}</span>
+  return `<a class="socio" href="comprar.html?club=${k}">${crest(c.e,c.n,84)}<span class="tag tinte">Socio oficial</span><h3>${c.n}</h3>${c.cl?`<span style="display:flex;align-items:center;height:30px">${ligaLogo(c,c.clh||28)}</span>`:''}<span class="comp">${c.comp} · ${c.ciudad}</span>
   ${p?`<span class="next"><small>Próximo partido</small><b>${crest(p.ae,p.a,20)}vs. ${p.a}</b></span>`:''}<span class="go">Ver entradas →</span></a>`};
-document.getElementById('sociosGrid').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem).map(socioCard).join('');
+document.getElementById('sociosGrid').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem&&!c.fs).map(socioCard).join('');
 document.getElementById('sociosFem').innerHTML=Object.entries(CLUBS).filter(([k,c])=>c.fem).map(socioCard).join('');
+document.getElementById('sociosFs').innerHTML=Object.entries(CLUBS).filter(([k,c])=>c.fs).map(socioCard).join('');
 const tk=TICK.map(t=>`<span class="ticker-item"><span class="tag coral">● ${t[0]}</span><span class="duo">${crest(t[3],t[1],22)}${crest(t[4],t[1],22)}</span><b>${t[1]}</b><span class="mono">${t[2]}</span></span>`).join('');
 document.getElementById('ticker').innerHTML=tk+tk;
 

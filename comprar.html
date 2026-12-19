@@ -617,7 +617,6 @@ const FOOT=['futbol','futfem'];
 const RAW=[
  ...PARTIDOS,
  {s:'balonmano',h:'BM Ciudad',a:'BM Costa',w:'Pabellón Norte',inH:1.2,o:12,max:50,seats:8,cap:50},
- {s:'futsal',h:'FS Ciudad',a:'Atlético Sala',w:'Polideportivo Sur',inH:4.5,o:10,max:45,seats:30,cap:50},
  {s:'voleibol',h:'Vóley Ciudad',a:'CV Ribera',w:'Pabellón Universitario',inH:0.7,o:8,max:50,seats:5,cap:40},
  {s:'hockey',h:'HC Ciudad',a:'CP Mar',w:'Pista Municipal',inH:6,o:9,max:45,seats:16,cap:40},
  {s:'balonmano',h:'BM Ciudad B',a:'BM Río',w:'Pabellón Norte',inH:54,o:8,max:50,seats:30,cap:40}
@@ -673,7 +672,7 @@ function row(m){const d=discOf(m),nd=nextDrop(m),low=m.seats<=12;
   const tag=d===0?'<span class="tag tinte">Aún sin descuento</span>':low?`<span class="tag marino">Últimas ${m.seats}</span>`:`<span class="tag coral">−${d} %</span>`;
   return `<button class="row-m ${st.sel===m.id?'on':''}" data-id="${m.id}">
   <span class="t">${courtSVG(m)}<b>${hm(m.ko)}</b><small>${SPORTS[m.s].n.toUpperCase()}</small></span>
-  <span>${m.he?`<span class="duo">${crest(m.he,m.h,26)}${crest(m.ae,m.a,26)}${m.hk&&CLUBS[m.hk].cl?`<span style="margin-left:6px;display:inline-flex">${ligaLogo(CLUBS[m.hk],CLUBS[m.hk].cl.includes('endesa')?12:20)}</span>`:''}</span>`:''}<h3>${m.h} vs. ${m.a}</h3><span class="meta">${m.hk?CLUBS[m.hk].comp+' · ':''}${m.w} · ${dayLabel(m)}</span>
+  <span>${m.he?`<span class="duo">${crest(m.he,m.h,26)}${crest(m.ae,m.a,26)}${m.hk&&CLUBS[m.hk].cl?`<span style="margin-left:6px;display:inline-flex">${ligaLogo(CLUBS[m.hk],Math.round((CLUBS[m.hk].clh||28)*.7))}</span>`:''}</span>`:''}<h3>${m.h} vs. ${m.a}</h3><span class="meta">${m.hk?CLUBS[m.hk].comp+' · ':''}${m.w} · ${dayLabel(m)}</span>
   <span class="bar ${low?'low':''}" title="${m.seats} entradas con descuento"><span style="width:${Math.max(6,100-m.seats/m.cap*100)}%"></span></span>
   <span class="meta">${low?'Se está llenando':m.seats+' con descuento'}</span></span>
   <span class="px"><span class="lab" style="font-size:.6rem">desde</span><div class="now">${eur(base(m))}</div>${d?`<s>${eur(m.o)}</s>`:''}
@@ -737,7 +736,7 @@ function openM(id){st.sel=id;const m=M.find(x=>x.id===id);const zs=zonesOf(m);if
 function drawPanel(m){const zs=zonesOf(m),z=zs[st.zone],pz=priceZ(m,z),tot=pz*st.qty,save=(r50(m.o*z.f)-pz)*st.qty,me=meter(m);
   panel.innerHTML=`<div class="p-head">${courtSVG(m,.6).replace('<svg','<svg class="c"')}
     <button class="p-close" aria-label="Cerrar" id="pClose">✕</button>
-    <span class="tag coral">${SPORTS[m.s].n} · ${dayLabel(m)} ${hm(m.ko)}</span>${m.he?`<br><span class="duo">${crest(m.he,m.h,44)}<i>VS</i>${crest(m.ae,m.a,44)}</span>`:''}<h2>${m.h} vs. ${m.a}</h2><p>${m.hk&&CLUBS[m.hk].cl?`<span style="display:inline-flex;background:#fff;border-radius:6px;padding:3px 7px;margin:4px 8px 4px 0;vertical-align:middle">${ligaLogo(CLUBS[m.hk],CLUBS[m.hk].cl.includes('endesa')?12:20)}</span>`:''}${m.hk?CLUBS[m.hk].comp+' · ':''}${m.w}${m.hk?' · '+CLUBS[m.hk].ciudad:' · [Dirección]'}</p></div>
+    <span class="tag coral">${SPORTS[m.s].n} · ${dayLabel(m)} ${hm(m.ko)}</span>${m.he?`<br><span class="duo">${crest(m.he,m.h,44)}<i>VS</i>${crest(m.ae,m.a,44)}</span>`:''}<h2>${m.h} vs. ${m.a}</h2><p>${m.hk&&CLUBS[m.hk].cl?`<span style="display:inline-flex;background:#fff;border-radius:6px;padding:3px 7px;margin:4px 8px 4px 0;vertical-align:middle">${ligaLogo(CLUBS[m.hk],Math.round((CLUBS[m.hk].clh||28)*.7))}</span>`:''}${m.hk?CLUBS[m.hk].comp+' · ':''}${m.w}${m.hk?' · '+CLUBS[m.hk].ciudad:' · [Dirección]'}</p></div>
   <div class="p-sec"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span class="lab" style="white-space:nowrap">Así va el precio</span><span class="mono small" style="font-size:.72rem;text-align:right" data-nd="${m.id}" data-long="1"></span></div>
     <div class="curve">${curve(m)}</div>
     <div class="meter ${me.c}"><span class="ic" aria-hidden="true">${me.i}</span><span><b>${me.t}</b>${me.s}</span></div>

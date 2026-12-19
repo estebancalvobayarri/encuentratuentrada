@@ -17,7 +17,9 @@ const CLUBS={
   vcff:{n:'Valencia CF Femenino',corto:'Valencia CF Fem.',s:'futfem',comp:'Liga F',cl:'liga-f.png',e:'fem/valencia-fem.png',w:'Estadio Antonio Puchades',ciudad:'Paterna',fem:true},
   ludf:{n:'Levante UD Femenino',corto:'Levante UD Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/levante-fem.png',w:'Ciudad Deportiva de Buñol',ciudad:'Buñol',fem:true},
   vilf:{n:'Villarreal CF Femenino',corto:'Villarreal CF Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/villarreal-fem.png',w:'Ciudad Deportiva del Villarreal',ciudad:'Vila-real',fem:true},
-  vbcf:{n:'Valencia Basket Femenino',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',cl:'liga-femenina-endesa.png',e:'fem/valencia-basket-fem.png',w:'Roig Arena',ciudad:'Valencia',fem:true}
+  pen:{n:'Servigroup Peñíscola',corto:'Peñíscola FS',s:'futsal',comp:'Liga Prime Futsal',cl:'liga-prime-futsal.png',clh:13,fs:true,e:'fs/peniscola.png',w:'Pabellón Municipal de Peñíscola',ciudad:'Peñíscola'},
+  alz:{n:'Family Cash Alzira FS',corto:'Alzira FS',s:'futsal',comp:'Segunda División Futsal',cl:'segunda-division-futsal.svg',clh:30,fs:true,e:'fs/alzira.png',w:'Pabellón Municipal de Alzira',ciudad:'Alzira'},
+  vbcf:{n:'Valencia Basket Femenino',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',cl:'liga-femenina-endesa.png',clh:18,e:'fem/valencia-basket-fem.png',w:'Roig Arena',ciudad:'Valencia',fem:true}
 };
 
 /* Rivales que visitan a los socios */
@@ -35,6 +37,12 @@ const RIVALES={
   cel:{n:'RC Celta',e:'celta.png'},
   osa:{n:'CA Osasuna',e:'osasuna.png'},
   alm:{n:'UD Almería',e:'almeria.png'},
+  /* rivales de fútbol sala (escudos de rfef.es) */
+  epm:{n:'ElPozo Murcia Costa Cálida',e:'fs/elpozo-murcia.png'},
+  bfs:{n:'Barça',e:'fs/barca-futsal.png'},
+  jim:{n:'Jimbee Cartagena',e:'fs/jimbee-cartagena.png'},
+  lgf:{n:'CD Leganés FS',e:'fs/leganes-fs.png'},
+  gas:{n:'Gasifred Atlético',e:'fs/gasifred-atletico.png'},
   /* rivales de los equipos femeninos (escudos de ligaf.es, BeSoccer y feb.es) */
   rmaf:{n:'Real Madrid Femenino',e:'fem/realmadrid-fem.png'},
   fcbf:{n:'FC Barcelona Femení',e:'fem/barcelona-fem.png'},
@@ -62,6 +70,12 @@ const PARTIDOS=[
   {s:'futbol',hk:'lud',ak:'cel',inH:122,o:28,max:45,seats:65,cap:120},
   {s:'futbol',hk:'elc',ak:'osa',inH:140,o:26,max:45,seats:55,cap:100},
   {s:'futbol',hk:'cas',ak:'alm',inH:70,o:20,max:45,seats:60,cap:120},
+  /* fútbol sala · precios de taquilla estimados */
+  {s:'futsal',hk:'pen',ak:'epm',inH:4.5,o:12,max:45,seats:40,cap:70},
+  {s:'futsal',hk:'alz',ak:'lgf',inH:24,o:6,max:45,seats:35,cap:50},
+  {s:'futsal',hk:'pen',ak:'bfs',inH:74,o:15,max:40,seats:45,cap:70},
+  {s:'futsal',hk:'alz',ak:'gas',inH:124,o:6,max:45,seats:35,cap:50},
+  {s:'futsal',hk:'pen',ak:'jim',inH:170,o:12,max:45,seats:45,cap:70},
   /* femenino · precios de taquilla estimados */
   {s:'futfem',hk:'vcff',ak:'fcbf',inH:3.2,o:12,max:50,seats:45,cap:80},
   {s:'baloncesto',hk:'vbcf',ak:'zgz',inH:7,o:12,max:40,seats:35,cap:70},
