@@ -693,7 +693,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
 <script src="js/zasfan-datos.js"></script>
 <script>
-document.getElementById('sociosStrip').innerHTML=Object.entries(CLUBS).map(([k,c])=>`<a href="comprar.html?club=${k}" title="${c.n} · ${c.comp}">${crest(c.e,c.n,64)}${c.n}</a>`).join('');
+document.getElementById('sociosStrip').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem).map(([k,c])=>`<a href="comprar.html?club=${k}" title="${c.n} · ${c.comp}">${crest(c.e,c.n,64)}${c.n}</a>`).join('');
 const hdr=document.querySelector('header.site'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded',false)}));

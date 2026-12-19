@@ -333,7 +333,7 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 /* clubes socios */
 .socios{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
 @media (min-width:780px){.socios{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1140px){.socios{grid-template-columns:repeat(6,1fr)}}
+@media (min-width:1140px){.socios{grid-template-columns:repeat(6,1fr)}.socios.fem{grid-template-columns:repeat(4,1fr)}}
 .socio{background:var(--zf-blanco);border:1px solid var(--zf-linea);border-radius:18px;padding:20px 14px 16px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s}
 .socio:hover{transform:translateY(-3px);border-color:var(--zf-azul);box-shadow:0 18px 36px -24px rgba(16,18,58,.45)}
 .socio .esc{margin-bottom:6px}
@@ -484,6 +484,8 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
       <a class="btn ghost sm" href="comprar.html?d=all">Ver todos los partidos</a>
     </div>
     <div class="socios" id="sociosGrid"></div>
+    <h3 class="h3" style="margin:40px 0 18px">Equipos femeninos</h3>
+    <div class="socios fem" id="sociosFem"></div>
     <p class="note">Convenios supuestos para esta demo. Los escudos pertenecen a cada club y se muestran solo como ejemplo.</p>
   </div>
 </section>
@@ -745,7 +747,7 @@ const SPORTS=[
   {k:'futfem',c:'futbol',n:'Fútbol femenino',bg:AZ,max:50,cnt:1},
   {k:'hockey',n:'Hockey patines',bg:AZP,max:45,cnt:1}
 ];
-const TICK=PARTIDOS.slice(0,7).map(p=>[p.s==='futbol'?'Fútbol':'Baloncesto',p.h+' vs. '+p.a,p.o+' € → '+Math.round(p.o*(1-p.max/100))+' €',p.he,p.ae]);
+const TICK=[...PARTIDOS].sort((a,b)=>a.inH-b.inH).slice(0,10).map(p=>[{futbol:'Fútbol',futfem:'Fútbol femenino',baloncesto:CLUBS[p.hk].fem?'Baloncesto femenino':'Baloncesto'}[p.s],p.h+' vs. '+p.a,p.o+' € → '+Math.round(p.o*(1-p.max/100))+' €',p.he,p.ae]);
 const VENUES=[
   {n:'Estadio de Mestalla',d:'Valencia · Valencia CF',x:300,y:150,s:'futbol',e:'valencia.png'},
   {n:'Estadi Ciutat de València',d:'Valencia · Levante UD',x:250,y:110,s:'futbol',e:'levante.png'},
@@ -761,9 +763,11 @@ const hdr=document.querySelector('header.site'),mb=document.getElementById('menu
 mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 
-document.getElementById('sociosGrid').innerHTML=Object.entries(CLUBS).map(([k,c])=>{const p=proximoDe(k);
+const socioCard=([k,c])=>{const p=proximoDe(k);
   return `<a class="socio" href="comprar.html?club=${k}">${crest(c.e,c.n,84)}<span class="tag tinte">Socio oficial</span><h3>${c.n}</h3><span class="comp">${c.comp} · ${c.ciudad}</span>
-  ${p?`<span class="next"><small>Próximo partido</small><b>${crest(p.ae,p.a,20)}vs. ${p.a}</b></span>`:''}<span class="go">Ver entradas →</span></a>`}).join('');
+  ${p?`<span class="next"><small>Próximo partido</small><b>${crest(p.ae,p.a,20)}vs. ${p.a}</b></span>`:''}<span class="go">Ver entradas →</span></a>`};
+document.getElementById('sociosGrid').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem).map(socioCard).join('');
+document.getElementById('sociosFem').innerHTML=Object.entries(CLUBS).filter(([k,c])=>c.fem).map(socioCard).join('');
 const tk=TICK.map(t=>`<span class="ticker-item"><span class="tag coral">● ${t[0]}</span><span class="duo">${crest(t[3],t[1],22)}${crest(t[4],t[1],22)}</span><b>${t[1]}</b><span class="mono">${t[2]}</span></span>`).join('');
 document.getElementById('ticker').innerHTML=tk+tk;
 

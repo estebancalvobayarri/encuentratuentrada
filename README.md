@@ -13,4 +13,6 @@ Los clubes socios, los rivales y los partidos están en `js/zasfan-datos.js`. Lo
 
 Socios supuestos para la demo: Valencia CF, Levante UD, Villarreal CF, Elche CF, CD Castellón y Valencia Basket.
 
+Equipos femeninos (temporada 2026-27, verificar categoría antes de publicar): Valencia CF Femenino (Liga F), Levante UD Femenino y Villarreal CF Femenino (Primera Federación Femenina) y Valencia Basket Femenino (Liga Femenina Endesa). Usan el escudo de su club.
+
 **Aviso:** los convenios son supuestos, los precios son estimaciones y los escudos pertenecen a cada club. Usar escudos de clubes reales en una web pública es un tema legal (marcas) que debe revisar un abogado antes de difundirla.
