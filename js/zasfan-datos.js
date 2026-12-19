@@ -2,6 +2,8 @@
    Convenios SUPUESTOS para la maqueta: ningún club ha firmado nada todavía.
    Los escudos pertenecen a sus clubes. Revisar con un abogado antes de publicar en abierto. */
 const ESC_DIR='img/escudos/';
+const LIGA_DIR='img/ligas/';
+const ligaLogo=(c,h=22)=>c&&c.cl?`<img class="liga" src="${LIGA_DIR}${c.cl}" alt="${c.comp}" height="${h}" style="height:${h}px;width:auto;vertical-align:middle" loading="lazy">`:'';
 
 /* Clubes socios (los que ceden entradas a ZasFan) */
 const CLUBS={
@@ -11,11 +13,11 @@ const CLUBS={
   elc:{n:'Elche CF',corto:'Elche',s:'futbol',comp:'LaLiga EA Sports',e:'elche.png',w:'Estadio Martínez Valero',ciudad:'Elche'},
   cas:{n:'CD Castellón',corto:'Castellón',s:'futbol',comp:'LaLiga Hypermotion',e:'castellon.png',w:'Estadio Castalia',ciudad:'Castellón'},
   vbc:{n:'Valencia Basket',corto:'Valencia Basket',s:'baloncesto',comp:'Liga Endesa',e:'valencia-basket.png',w:'Roig Arena',ciudad:'Valencia'},
-  /* Equipos femeninos en categoría nacional (temporada 2026-27, verificar antes de publicar) */
-  vcff:{n:'Valencia CF Femenino',corto:'Valencia CF Fem.',s:'futfem',comp:'Liga F',e:'valencia.png',w:'Estadio Antonio Puchades',ciudad:'Paterna',fem:true},
-  ludf:{n:'Levante UD Femenino',corto:'Levante UD Fem.',s:'futfem',comp:'Primera Federación Femenina',e:'levante.png',w:'Ciudad Deportiva de Buñol',ciudad:'Buñol',fem:true},
-  vilf:{n:'Villarreal CF Femenino',corto:'Villarreal CF Fem.',s:'futfem',comp:'Primera Federación Femenina',e:'villarreal.png',w:'Ciudad Deportiva del Villarreal',ciudad:'Vila-real',fem:true},
-  vbcf:{n:'Valencia Basket Femenino',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',e:'valencia-basket.png',w:'Roig Arena',ciudad:'Valencia',fem:true}
+  /* Equipos femeninos en categoría nacional, temporada 2026-27 (confirmado en ligaf.es, BeSoccer y feb.es, dic. 2026) */
+  vcff:{n:'Valencia CF Femenino',corto:'Valencia CF Fem.',s:'futfem',comp:'Liga F',cl:'liga-f.png',e:'fem/valencia-fem.png',w:'Estadio Antonio Puchades',ciudad:'Paterna',fem:true},
+  ludf:{n:'Levante UD Femenino',corto:'Levante UD Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/levante-fem.png',w:'Ciudad Deportiva de Buñol',ciudad:'Buñol',fem:true},
+  vilf:{n:'Villarreal CF Femenino',corto:'Villarreal CF Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/villarreal-fem.png',w:'Ciudad Deportiva del Villarreal',ciudad:'Vila-real',fem:true},
+  vbcf:{n:'Valencia Basket Femenino',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',cl:'liga-femenina-endesa.png',e:'fem/valencia-basket-fem.png',w:'Roig Arena',ciudad:'Valencia',fem:true}
 };
 
 /* Rivales que visitan a los socios */
@@ -33,16 +35,15 @@ const RIVALES={
   cel:{n:'RC Celta',e:'celta.png'},
   osa:{n:'CA Osasuna',e:'osasuna.png'},
   alm:{n:'UD Almería',e:'almeria.png'},
-  /* rivales de los equipos femeninos */
-  rmaf:{n:'Real Madrid Femenino',e:'realmadrid.png'},
-  fcbf:{n:'FC Barcelona Femení',e:'barcelona.png'},
-  athf:{n:'Athletic Club Femenino',e:'athletic.png'},
-  osaf:{n:'CA Osasuna Femenino',e:'osasuna.png'},
-  fcbb:{n:'FC Barcelona B',e:'barcelona.png'},
-  rmab:{n:'Real Madrid B',e:'realmadrid.png'},
-  atmb:{n:'Atlético de Madrid B',e:'atlmadrid.png'},
-  ovif:{n:'Real Oviedo Femenino',e:'realoviedo.png'},
-  zgz:{n:'Casademont Zaragoza',e:'casademont-zaragoza.png'}
+  /* rivales de los equipos femeninos (escudos de ligaf.es, BeSoccer y feb.es) */
+  rmaf:{n:'Real Madrid Femenino',e:'fem/realmadrid-fem.png'},
+  fcbf:{n:'FC Barcelona Femení',e:'fem/barcelona-fem.png'},
+  athf:{n:'Athletic Club Femenino',e:'fem/athletic-fem.png'},
+  osaf:{n:'CA Osasuna Femenino',e:'fem/osasuna-fem.png'},
+  fcbb:{n:'FC Barcelona B Femení',e:'fem/barcelona-b-fem.png'},
+  rmab:{n:'Real Madrid B Femenino',e:'fem/realmadrid-b-fem.png'},
+  rsob:{n:'Real Sociedad B Femenino',e:'fem/realsociedad-b-fem.png'},
+  zgz:{n:'Casademont Zaragoza',e:'fem/casademont-zaragoza-fem.png'}
 };
 
 /* Partidos de ejemplo con entradas en ZasFan. inH = horas hasta el partido desde que se abre la página.
@@ -67,7 +68,7 @@ const PARTIDOS=[
   {s:'futfem',hk:'ludf',ak:'osaf',inH:22,o:6,max:50,seats:40,cap:60},
   {s:'futfem',hk:'vilf',ak:'rmab',inH:26,o:6,max:50,seats:40,cap:60},
   {s:'futfem',hk:'vcff',ak:'rmaf',inH:52,o:14,max:50,seats:50,cap:80},
-  {s:'futfem',hk:'vilf',ak:'ovif',inH:100,o:6,max:50,seats:45,cap:60},
+  {s:'futfem',hk:'vilf',ak:'rsob',inH:100,o:6,max:50,seats:45,cap:60},
   {s:'futfem',hk:'ludf',ak:'fcbb',inH:118,o:6,max:50,seats:45,cap:60},
   {s:'futfem',hk:'vcff',ak:'athf',inH:146,o:10,max:50,seats:50,cap:80}
 ].map(p=>({...p,h:CLUBS[p.hk].n,a:RIVALES[p.ak].n,w:CLUBS[p.hk].w,he:CLUBS[p.hk].e,ae:RIVALES[p.ak].e}));

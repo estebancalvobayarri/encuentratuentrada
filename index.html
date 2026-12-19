@@ -764,7 +764,7 @@ mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttr
 document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 
 const socioCard=([k,c])=>{const p=proximoDe(k);
-  return `<a class="socio" href="comprar.html?club=${k}">${crest(c.e,c.n,84)}<span class="tag tinte">Socio oficial</span><h3>${c.n}</h3><span class="comp">${c.comp} · ${c.ciudad}</span>
+  return `<a class="socio" href="comprar.html?club=${k}">${crest(c.e,c.n,84)}<span class="tag tinte">Socio oficial</span><h3>${c.n}</h3>${c.cl?`<span style="display:flex;align-items:center;height:30px">${ligaLogo(c,c.cl.includes('endesa')?18:28)}</span>`:''}<span class="comp">${c.comp} · ${c.ciudad}</span>
   ${p?`<span class="next"><small>Próximo partido</small><b>${crest(p.ae,p.a,20)}vs. ${p.a}</b></span>`:''}<span class="go">Ver entradas →</span></a>`};
 document.getElementById('sociosGrid').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem).map(socioCard).join('');
 document.getElementById('sociosFem').innerHTML=Object.entries(CLUBS).filter(([k,c])=>c.fem).map(socioCard).join('');
