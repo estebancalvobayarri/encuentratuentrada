@@ -6,6 +6,7 @@ Maqueta web de ZasFan: entradas oficiales de última hora para eventos deportivo
 - `index.html`: portada para aficionados, con los clubes socios, el ticker de partidos y el mapa de recintos.
 - `comprar.html`: lista de partidos, ficha con escudos, curva de precio y compra de demostración. Acepta `?d=futbol` (deporte) y `?club=vcf` (club socio).
 - `clubes.html`: página para clubes.
+- `panel-clubes.html`: maqueta del panel privado de clubes (resumen, partidos y cupos, ceder entradas con plantilla CSV, liquidaciones, equipo y acceso). Datos de ejemplo, nada se guarda. Acepta `?club=lud`.
 - `inicio-clasica.html`: versión anterior de la portada.
 
 ## Datos de ejemplo
