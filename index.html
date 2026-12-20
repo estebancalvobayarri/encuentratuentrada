@@ -331,7 +331,7 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 /* clubes socios */
 .socios{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
 @media (min-width:780px){.socios{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1140px){.socios{grid-template-columns:repeat(6,1fr)}.socios.fem{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1140px){.socios{grid-template-columns:repeat(4,1fr)}}
 .socio{background:var(--zf-blanco);border:1px solid var(--zf-linea);border-radius:18px;padding:20px 14px 16px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s}
 .socio:hover{transform:translateY(-3px);border-color:var(--zf-azul);box-shadow:0 18px 36px -24px rgba(16,18,58,.45)}
 .socio .esc{margin-bottom:6px}
@@ -623,8 +623,6 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
     <div class="socios" id="sociosGrid"></div>
     <h3 class="h3" style="margin:40px 0 18px">Equipos femeninos</h3>
     <div class="socios fem" id="sociosFem"></div>
-    <h3 class="h3" style="margin:40px 0 18px">Fútbol sala</h3>
-    <div class="socios fem" id="sociosFs"></div>
     <p class="note">Convenios supuestos para esta demo. Los escudos pertenecen a cada club y se muestran solo como ejemplo.</p>
   </div>
 </section>
@@ -715,9 +713,8 @@ document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',
 const socioCard=([k,c])=>{const p=proximoDe(k);
   return `<a class="socio" href="comprar.html?club=${k}">${crest(c.e,c.n,84)}<span class="tag tinte">Socio oficial</span><h3>${c.n}</h3>${c.cl?`<span style="display:flex;align-items:center;height:30px">${ligaLogo(c,c.clh||28)}</span>`:''}<span class="comp">${c.comp} · ${c.ciudad}</span>
   ${p?`<span class="next"><small>Próximo partido</small><b>${crest(p.ae,p.a,20)}vs. ${p.a}</b></span>`:''}<span class="go">Ver entradas →</span></a>`};
-document.getElementById('sociosGrid').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem&&!c.fs).map(socioCard).join('');
+document.getElementById('sociosGrid').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem).map(socioCard).join('');
 document.getElementById('sociosFem').innerHTML=Object.entries(CLUBS).filter(([k,c])=>c.fem).map(socioCard).join('');
-document.getElementById('sociosFs').innerHTML=Object.entries(CLUBS).filter(([k,c])=>c.fs).map(socioCard).join('');
 const tk=TICK.map(t=>`<span class="ticker-item"><span class="tag coral">● ${t[0]}</span><span class="duo">${crest(t[3],t[1],22)}${crest(t[4],t[1],22)}</span><b>${t[1]}</b><span class="mono">${t[2]}</span></span>`).join('');
 document.getElementById('ticker').innerHTML=tk+tk;
 
