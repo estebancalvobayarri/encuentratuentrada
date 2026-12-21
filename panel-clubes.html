@@ -101,7 +101,13 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 /* ---------- panel de clubes ---------- */
 [hidden]{display:none!important}
 .club-pill{font:700 .62rem/1 var(--zf-sans);letter-spacing:.16em;text-transform:uppercase;background:var(--zf-marino);color:var(--zf-blanco);padding:6px 8px;border-radius:6px;margin-left:10px}
-.demo-bar{background:var(--zf-coral);color:var(--zf-marino);font-size:.82rem;font-weight:600;text-align:center;padding:8px var(--pad)}
+/* aviso de web de muestra */
+.demo-bar{position:sticky;top:0;z-index:60;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--zf-coral);color:var(--zf-marino);font:500 .8rem/1 var(--zf-sans);padding:0 var(--pad);white-space:nowrap;overflow:hidden;text-align:center}
+.demo-bar b{font-weight:700}
+.demo-bar .short{display:none}
+@media (max-width:640px){.demo-bar .long{display:none}.demo-bar .short{display:inline}}
+header.site{top:34px}
+html{scroll-padding-top:110px}
 .who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.9rem}
 .who .esc{flex:none}
 .who .nm{font-weight:600;display:none}
@@ -113,7 +119,7 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 @media (min-width:980px){.app{grid-template-columns:220px minmax(0,1fr);gap:40px;padding-top:40px}}
 .side{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}
 .side::-webkit-scrollbar{display:none}
-@media (min-width:980px){.side{flex-direction:column;position:sticky;top:96px;align-self:start;margin:0;padding:0;overflow:visible}}
+@media (min-width:980px){.side{flex-direction:column;position:sticky;top:130px;align-self:start;margin:0;padding:0;overflow:visible}}
 .side a{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--zf-pizarra);padding:10px 14px;border-radius:10px;border:1.5px solid var(--zf-linea);background:var(--zf-blanco)}
 @media (min-width:980px){.side a{border-color:transparent;background:none}}
 .side a:hover{color:var(--zf-marino)}
@@ -260,7 +266,7 @@ footer.site{padding:32px 0 24px}
 <path id="bt" d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/>
 </defs></svg>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="demo-bar">Maqueta con datos de ejemplo: nada de lo que hagas aquí se guarda ni se publica.</div>
+<div class="demo-bar" role="note"><b>Web de muestra.</b><span class="long">Los clubes, partidos, precios y cifras no son reales, y nada de lo que hagas aquí se guarda.</span><span class="short">Datos no reales · nada se guarda.</span></div>
 
 <header class="site">
   <div class="wrap">

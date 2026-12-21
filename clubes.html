@@ -330,6 +330,14 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 .socios-strip{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;justify-content:center}
 .socios-strip a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font:600 .8rem var(--zf-sans);color:var(--zf-pizarra);transition:transform .2s}
 .socios-strip a:hover{transform:translateY(-3px);color:var(--zf-marino)}
+
+/* aviso de web de muestra */
+.demo-bar{position:sticky;top:0;z-index:60;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--zf-coral);color:var(--zf-marino);font:500 .8rem/1 var(--zf-sans);padding:0 var(--pad);white-space:nowrap;overflow:hidden;text-align:center}
+.demo-bar b{font-weight:700}
+.demo-bar .short{display:none}
+@media (max-width:640px){.demo-bar .long{display:none}.demo-bar .short{display:inline}}
+header.site{top:34px}
+html{scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -439,6 +447,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .alert.done form .fields,.alert.done form .btn,.alert.done form .full{display:none}
 </style>
 
+<div class="demo-bar" role="note"><b>Web de muestra.</b><span class="long">Los clubes, partidos, precios y cifras no son reales.</span><span class="short">Datos no reales.</span></div>
 <div class="topbar"><div class="wrap">
   <span><i></i>¿Vienes a ver un partido? <a href="index.html">Ir a ZasFan para aficionados →</a></span>
 </div></div>
@@ -506,7 +515,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 <!-- CLUBES QUE YA TRABAJAN CON ZASFAN -->
 <section class="bg-white" style="padding:40px 0;border-bottom:1px solid var(--zf-linea)">
   <div class="wrap" style="text-align:center">
-    <span class="lab az">Ya llenan la grada con ZasFan</span>
+    <span class="lab az">Ya llenan la grada con ZasFan</span> <span class="tag tinte" style="margin-left:6px;vertical-align:2px">Ejemplo</span>
     <div class="socios-strip" id="sociosStrip" style="margin-top:22px"></div>
     <p class="note" style="margin-top:18px">Convenios supuestos para esta demo. Los escudos pertenecen a cada club.</p>
   </div>
@@ -659,8 +668,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
           <label class="wide"><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">¿Qué partidos te cuesta llenar?</span><textarea placeholder="Por ejemplo: los partidos entre semana, aforo de 1.200 y solemos tener unas 700 personas."></textarea></label>
         </div>
         <button class="btn light block" type="submit">Quiero mi propuesta</button>
-        <p class="ok" role="status">¡Recibido! Te escribimos en menos de 48 horas. (Demo: no se ha enviado nada)</p>
-        <p class="full" style="font-size:.78rem;color:#E4E6F7">Solo usaremos estos datos para contestarte. [Enlace a la política de privacidad]</p>
+        <p class="ok" role="status">Esto es una web de muestra: el formulario no envía nada. Para hablar con nosotros, escribe a <a href="mailto:acuerdos@zasfan.es" style="color:#fff">acuerdos@zasfan.es</a> o por <a href="https://wa.me/34653803390" target="_blank" rel="noopener" style="color:#fff">WhatsApp</a>.</p>
+        <p class="full" style="font-size:.78rem;color:#E4E6F7"><b>Formulario de demostración: no se envía nada.</b> Escríbenos a acuerdos@zasfan.es o por WhatsApp al 653 80 33 90.</p>
       </form>
     </div>
   </div>
