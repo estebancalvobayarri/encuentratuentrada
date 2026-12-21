@@ -343,6 +343,14 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 .socio .go{font:600 .8rem var(--zf-sans);color:var(--zf-azul);margin-top:4px}
 .team .crest.img{background:#fff;padding:7px;width:64px;height:64px}
 .duo{display:inline-flex;align-items:center;gap:6px}
+
+/* aviso de web de muestra */
+.demo-bar{position:sticky;top:0;z-index:60;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--zf-coral);color:var(--zf-marino);font:500 .8rem/1 var(--zf-sans);padding:0 var(--pad);white-space:nowrap;overflow:hidden;text-align:center}
+.demo-bar b{font-weight:700}
+.demo-bar .short{display:none}
+@media (max-width:640px){.demo-bar .long{display:none}.demo-bar .short{display:inline}}
+header.site{top:34px}
+html{scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -388,6 +396,7 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
   </defs>
 </svg>
 
+<div class="demo-bar" role="note"><b>Web de muestra.</b><span class="long">Los clubes, partidos, precios y cifras no son reales.</span><span class="short">Datos no reales.</span></div>
 <div class="topbar"><div class="wrap">
   <span><i></i>Entradas oficiales de los clubes</span>
   <span><i></i>Sin reventa</span>
@@ -602,8 +611,8 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
             <select id="alertSport"><option>Todos los deportes</option><option>Fútbol</option><option>Baloncesto</option><option>Balonmano</option><option>Fútbol sala</option><option>Voleibol</option><option>Fútbol femenino</option><option>Hockey patines</option></select></label>
         </div>
         <button class="btn light block" type="submit">Avísame</button>
-        <p class="ok" role="status">¡Hecho! Te avisaremos en cuanto baje. (Demo: no se ha guardado nada)</p>
-        <p style="font-size:.78rem;color:#E4E6F7">Puedes darte de baja cuando quieras. [Enlace a la política de privacidad]</p>
+        <p class="ok" role="status">Esto es una web de muestra: no hemos guardado tu email ni te escribiremos. (Demostración)</p>
+        <p style="font-size:.78rem;color:#E4E6F7"><b>Formulario de demostración: no se guarda nada.</b> Puedes darte de baja cuando quieras.</p>
       </form>
     </div>
   </div>
@@ -614,7 +623,7 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
   <div class="wrap">
     <div class="sec-head row">
       <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
-        <span class="lab az">Clubes socios</span>
+        <span class="lab az">Clubes socios <span class="tag tinte" style="margin-left:6px;vertical-align:1px">Ejemplo</span></span>
         <h2 class="h2">Entradas oficiales de los clubes con los que trabajamos.</h2>
         <p class="lead">Cada club nos cede directamente las butacas que no va a vender y decide hasta dónde baja el precio. Tú compras al club, a través de ZasFan.</p>
       </div>

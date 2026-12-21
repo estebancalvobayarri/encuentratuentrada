@@ -332,6 +332,14 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 .p-head .duo i{font:500 .7rem var(--zf-mono);color:#4D5070;font-style:normal}
 .club-filter{display:inline-flex;align-items:center;gap:10px;background:var(--zf-blanco);border:1px solid var(--zf-linea);border-radius:999px;padding:5px 14px 5px 6px;font-weight:600;font-size:.9rem;margin-top:12px}
 .club-filter a{color:var(--zf-azul);font-size:.82rem;text-decoration:none}
+
+/* aviso de web de muestra */
+.demo-bar{position:sticky;top:0;z-index:60;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--zf-coral);color:var(--zf-marino);font:500 .8rem/1 var(--zf-sans);padding:0 var(--pad);white-space:nowrap;overflow:hidden;text-align:center}
+.demo-bar b{font-weight:700}
+.demo-bar .short{display:none}
+@media (max-width:640px){.demo-bar .long{display:none}.demo-bar .short{display:inline}}
+
+html{scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -460,7 +468,7 @@ body{background:var(--zf-arena)}
 
 /* panel de compra */
 .panel{background:var(--zf-blanco);border:1px solid var(--zf-linea);border-radius:22px;overflow:hidden}
-@media (min-width:1080px){.panel{position:sticky;top:140px;max-height:calc(100vh - 160px);overflow:auto}}
+@media (min-width:1080px){.panel{position:sticky;top:174px;max-height:calc(100vh - 194px);overflow:auto}}
 .p-empty{padding:36px 28px;text-align:center}
 .p-head{background:var(--zf-marino);color:#fff;padding:18px 20px;position:relative;overflow:hidden}
 .p-head svg.c{position:absolute;inset:0;width:100%;height:100%;opacity:.25}
@@ -542,8 +550,10 @@ body{background:var(--zf-arena)}
 .row-m .px .cd{grid-area:c;margin:0}
 .row-m .px .tag{grid-area:t;margin:0;justify-self:end}
 }
+.buybar{top:34px}.filters2{top:98px}
 </style>
 
+<div class="demo-bar" role="note"><b>Web de muestra.</b><span class="long">Los clubes, partidos, precios y cifras no son reales y no se cobra nada.</span><span class="short">Datos no reales · no se cobra nada.</span></div>
 <header class="buybar">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="ZasFan, volver al inicio" style="gap:6px">
