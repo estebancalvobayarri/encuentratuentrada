@@ -619,9 +619,11 @@ html{scroll-padding-top:110px}
           <label><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">Deporte</span>
             <select id="alertSport"><option>Todos los deportes</option><option>Fútbol</option><option>Baloncesto</option><option>Balonmano</option><option>Fútbol sala</option><option>Voleibol</option><option>Fútbol femenino</option><option>Hockey patines</option></select></label>
         </div>
-        <button class="btn light block" type="submit">Avísame</button>
-        <p class="ok" role="status">Esto es una web de muestra: no hemos guardado tu email ni te escribiremos. (Demostración)</p>
-        <p style="font-size:.78rem;color:#E4E6F7"><b>Formulario de demostración: no se guarda nada.</b> Puedes darte de baja cuando quieras.</p>
+        <button class="btn light block" type="submit" id="alertBtn">Avísame</button>
+        <p class="ok" role="status" id="alertOk">Te hemos enviado un email. Ábrelo y confirma para activar el aviso.</p>
+        <p id="alertErr" role="alert" hidden style="background:var(--zf-marino);border-radius:12px;padding:14px 16px;font-weight:500"></p>
+        <input type="text" id="alertHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <p style="font-size:.78rem;color:#E4E6F7">Usaremos tu email solo para estos avisos. Puedes darte de baja cuando quieras.</p>
       </form>
     </div>
   </div>
@@ -768,8 +770,22 @@ qr(document.getElementById('qr2'),7);
 
 
 
-document.getElementById('alertForm').addEventListener('submit',e=>{e.preventDefault();const em=document.getElementById('alertEmail');
-  if(!em.value||!em.checkValidity()){em.focus();em.style.borderColor='#FF6B5B';return}document.getElementById('alertBox').classList.add('done')});
+/* Avisos: la función supabase/functions/aviso guarda el alta y envía el email de confirmación */
+const AVISO_URL='https://cwgzizzuktuhrskbpfze.supabase.co/functions/v1/aviso';
+async function aviso(d){const r=await fetch(AVISO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:AbortSignal.timeout(25000)});
+  const j=await r.json();if(!r.ok||j.success!==true)throw new Error(j.message||r.status)}
+function avisoFin(ok,t){const e=document.getElementById(ok?'alertOk':'alertErr');e.textContent=t;e.hidden=false;if(ok)document.getElementById('alertBox').classList.add('done')}
+document.getElementById('alertForm').addEventListener('submit',async e=>{e.preventDefault();const em=document.getElementById('alertEmail'),btn=document.getElementById('alertBtn');
+  document.getElementById('alertErr').hidden=true;em.style.borderColor='';
+  if(!em.value||!em.checkValidity()){em.focus();em.style.borderColor='#FF6B5B';return}
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{await aviso({email:em.value,deporte:document.getElementById('alertSport').value,_honey:document.getElementById('alertHoney').value});avisoFin(true,'Te hemos enviado un email. Ábrelo y confirma para activar el aviso.')}
+  catch(x){console.warn('Aviso:',x);avisoFin(false,'No hemos podido apuntarte. Inténtalo de nuevo en un rato.')}
+  finally{btn.disabled=false;btn.textContent='Avísame'}});
+(async()=>{const q=new URLSearchParams(location.search),accion=['confirmar','baja'].find(k=>q.has(k));if(!accion)return;
+  const clave=q.get(accion);history.replaceState(null,'',location.pathname);document.getElementById('alertBox').scrollIntoView({block:'center'});
+  try{await aviso({accion,clave});avisoFin(true,accion==='baja'?'Hecho: hemos borrado tu email y no te escribiremos más.':'Aviso activado. Te escribiremos cuando bajen los precios.')}
+  catch(x){console.warn('Aviso:',x);avisoFin(false,'Ese enlace ya no funciona. Puedes volver a apuntarte aquí.')}})();
 </script>
 
 <script>/* Preguntas frecuentes: todas cerradas al inicio y solo una abierta a la vez */
