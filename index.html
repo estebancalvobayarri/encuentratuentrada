@@ -665,11 +665,11 @@ html{scroll-padding-top:110px}
       </div>
     </div>
     <div>
-      <details open><summary>¿Compro ya o espero a que baje más?<span class="pm" aria-hidden="true">+</span></summary><p>Depende de cuánto te importe el sitio. Cuanto más esperas, más barato, pero quedan menos entradas con descuento y las mejores zonas vuelan primero. Si es un partido grande, no esperes al último tramo.</p></details>
-      <details><summary>¿Las entradas son oficiales?<span class="pm" aria-hidden="true">+</span></summary><p>Sí, siempre. Las pone a la venta el propio club. En ZasFan no hay reventa entre usuarios.</p></details>
-      <details><summary>¿Cuándo empiezan los descuentos?<span class="pm" aria-hidden="true">+</span></summary><p>Lo decide cada club. Lo normal es que el primer tramo empiece dos días antes del partido y el último, unas horas antes.</p></details>
-      <details><summary>¿Cuánto me puedo ahorrar?<span class="pm" aria-hidden="true">+</span></summary><p>Hasta un 50 % sobre el precio de taquilla, según el partido, la zona y el tramo. Siempre ves el precio final con gastos incluidos.</p></details>
-      <details><summary>¿Tengo que descargar una app?<span class="pm" aria-hidden="true">+</span></summary><p>No. ZasFan funciona desde el navegador del móvil. Si quieres, puedes añadirla a tu pantalla de inicio.</p></details>
+      <details name="faq"><summary>¿Compro ya o espero a que baje más?<span class="pm" aria-hidden="true">+</span></summary><p>Depende de cuánto te importe el sitio. Cuanto más esperas, más barato, pero quedan menos entradas con descuento y las mejores zonas vuelan primero. Si es un partido grande, no esperes al último tramo.</p></details>
+      <details name="faq"><summary>¿Las entradas son oficiales?<span class="pm" aria-hidden="true">+</span></summary><p>Sí, siempre. Las pone a la venta el propio club. En ZasFan no hay reventa entre usuarios.</p></details>
+      <details name="faq"><summary>¿Cuándo empiezan los descuentos?<span class="pm" aria-hidden="true">+</span></summary><p>Lo decide cada club. Lo normal es que el primer tramo empiece dos días antes del partido y el último, unas horas antes.</p></details>
+      <details name="faq"><summary>¿Cuánto me puedo ahorrar?<span class="pm" aria-hidden="true">+</span></summary><p>Hasta un 50 % sobre el precio de taquilla, según el partido, la zona y el tramo. Siempre ves el precio final con gastos incluidos.</p></details>
+      <details name="faq"><summary>¿Tengo que descargar una app?<span class="pm" aria-hidden="true">+</span></summary><p>No. ZasFan funciona desde el navegador del móvil. Si quieres, puedes añadirla a tu pantalla de inicio.</p></details>
           </div>
   </div>
 </section>
@@ -770,5 +770,7 @@ document.getElementById('alertForm').addEventListener('submit',e=>{e.preventDefa
   if(!em.value||!em.checkValidity()){em.focus();em.style.borderColor='#FF6B5B';return}document.getElementById('alertBox').classList.add('done')});
 </script>
 
+<script>/* Preguntas frecuentes: todas cerradas al inicio y solo una abierta a la vez */
+document.querySelectorAll('.faq details').forEach(function(d,_,all){d.addEventListener('toggle',function(){if(d.open)all.forEach(function(o){if(o!==d)o.open=false})})});</script>
 </body>
 </html>

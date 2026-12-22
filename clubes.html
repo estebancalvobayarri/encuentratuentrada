@@ -649,12 +649,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       </div>
     </div>
     <div>
-      <details open><summary>¿No dejará la gente de comprar a precio normal?<span class="pm" aria-hidden="true">+</span></summary><p>El descuento solo existe en las entradas que tú pones en ZasFan y solo en las últimas horas. Quien quiere asegurarse su sitio sigue comprando antes y a precio normal.</p></details>
-      <details><summary>¿Quién cobra y cuándo?<span class="pm" aria-hidden="true">+</span></summary><p>El aficionado paga en ZasFan y tú recibes la liquidación del partido, descontada nuestra comisión. [Plazos por confirmar]</p></details>
-      <details><summary>¿Cómo entran al campo o al pabellón?<span class="pm" aria-hidden="true">+</span></summary><p>Con una entrada oficial en el móvil y un código QR, por el acceso que tú indiques. Te damos la lista para tu control de acceso. [Integración por confirmar]</p></details>
-      <details><summary>¿Puedo cambiar el cupo o parar la venta?<span class="pm" aria-hidden="true">+</span></summary><p>Sí, en cualquier momento antes del partido. Las entradas ya vendidas se respetan.</p></details>
-      <details><summary>¿Qué cuesta?<span class="pm" aria-hidden="true">+</span></summary><p>No hay coste de alta ni cuota fija. Solo una comisión por entrada vendida. [Condiciones por confirmar]</p></details>
-      <details><summary>¿Qué datos recibo de los compradores?<span class="pm" aria-hidden="true">+</span></summary><p>Cuántos compran, cuándo y en qué zona. Los datos de contacto, solo de quien acepte recibir comunicaciones de tu club.</p></details>
+      <details name="faq"><summary>¿No dejará la gente de comprar a precio normal?<span class="pm" aria-hidden="true">+</span></summary><p>El descuento solo existe en las entradas que tú pones en ZasFan y solo en las últimas horas. Quien quiere asegurarse su sitio sigue comprando antes y a precio normal.</p></details>
+      <details name="faq"><summary>¿Quién cobra y cuándo?<span class="pm" aria-hidden="true">+</span></summary><p>El aficionado paga en ZasFan y tú recibes la liquidación del partido, descontada nuestra comisión. [Plazos por confirmar]</p></details>
+      <details name="faq"><summary>¿Cómo entran al campo o al pabellón?<span class="pm" aria-hidden="true">+</span></summary><p>Con una entrada oficial en el móvil y un código QR, por el acceso que tú indiques. Te damos la lista para tu control de acceso. [Integración por confirmar]</p></details>
+      <details name="faq"><summary>¿Puedo cambiar el cupo o parar la venta?<span class="pm" aria-hidden="true">+</span></summary><p>Sí, en cualquier momento antes del partido. Las entradas ya vendidas se respetan.</p></details>
+      <details name="faq"><summary>¿Qué cuesta?<span class="pm" aria-hidden="true">+</span></summary><p>No hay coste de alta ni cuota fija. Solo una comisión por entrada vendida. [Condiciones por confirmar]</p></details>
+      <details name="faq"><summary>¿Qué datos recibo de los compradores?<span class="pm" aria-hidden="true">+</span></summary><p>Cuántos compran, cuándo y en qué zona. Los datos de contacto, solo de quien acepte recibir comunicaciones de tu club.</p></details>
     </div>
   </div>
 </section>
@@ -747,5 +747,7 @@ document.getElementById('alertForm').addEventListener('submit',async e=>{e.preve
   finally{btn.disabled=false;btn.textContent='Quiero mi propuesta'}
 });
 </script>
+<script>/* Preguntas frecuentes: todas cerradas al inicio y solo una abierta a la vez */
+document.querySelectorAll('.faq details').forEach(function(d,_,all){d.addEventListener('toggle',function(){if(d.open)all.forEach(function(o){if(o!==d)o.open=false})})});</script>
 </body>
 </html>
