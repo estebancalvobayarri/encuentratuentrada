@@ -682,7 +682,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
         <button class="btn light block" type="submit" id="alertBtn">Quiero mi propuesta</button>
         <p class="err" role="alert" id="alertErr" hidden></p>
         <p class="ok" role="status">¡Recibido! Te contestaremos por email. Si te corre prisa, escríbenos por <a href="https://wa.me/34653803390" target="_blank" rel="noopener" style="color:#fff">WhatsApp</a>.</p>
-        <p class="full" style="font-size:.78rem;color:#E4E6F7">Usaremos tus datos solo para responder a tu solicitud. El envío se hace a través de FormSubmit, un servicio externo. Si lo prefieres, escríbenos a <a href="mailto:acuerdos@zasfan.es" style="color:#fff">acuerdos@zasfan.es</a> o por WhatsApp al 653 80 33 90.</p>
+        <p class="full" style="font-size:.78rem;color:#E4E6F7">Usaremos tus datos solo para responder a tu solicitud. Si lo prefieres, escríbenos a <a href="mailto:acuerdos@zasfan.es" style="color:#fff">acuerdos@zasfan.es</a> o por WhatsApp al 653 80 33 90.</p>
       </form>
     </div>
   </div>
@@ -727,9 +727,8 @@ function calc(){
   $('vRev').textContent=eur(Math.round(avg*sold));$('vFill').textContent='+'+sold;
 }
 ['rSeats','rPrice','rMax','rSell'].forEach(i=>$(i).addEventListener('input',calc));calc();
-/* Formulario de propuesta: llega a acuerdos@zasfan.es a través de FormSubmit.
-   El primer envío hay que confirmarlo desde el email que manda FormSubmit a ese buzón. */
-const FORM_URL='https://formsubmit.co/ajax/acuerdos@zasfan.es';
+/* Formulario de propuesta: servidor/propuesta.php, alojado en Hostinger, lo envía a acuerdos@zasfan.es. */
+const FORM_URL='https://formularios.zasfan.es/propuesta.php';
 document.getElementById('alertForm').addEventListener('submit',async e=>{e.preventDefault();
   const f=e.target,err=$('alertErr'),btn=$('alertBtn'),fallo=t=>{err.textContent=t;err.hidden=false};
   err.hidden=true;
@@ -739,9 +738,9 @@ document.getElementById('alertForm').addEventListener('submit',async e=>{e.preve
   btn.disabled=true;btn.textContent='Enviando…';
   try{
     const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({...d,_subject:'Propuesta para '+d.Club.trim(),_replyto:d.email,_template:'table'}),signal:AbortSignal.timeout(20000)});
+      body:JSON.stringify(d),signal:AbortSignal.timeout(20000)});
     const j=await r.json();
-    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+    if(!r.ok||j.success!==true)throw new Error(j.message||r.status);
     $('alertBox').classList.add('done');
   }catch(x){console.warn('Formulario:',x);fallo('No hemos podido enviar el formulario. Escríbenos a acuerdos@zasfan.es o por WhatsApp al 653 80 33 90.')}
   finally{btn.disabled=false;btn.textContent='Quiero mi propuesta'}
