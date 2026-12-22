@@ -341,6 +341,13 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 .socio .next b{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--zf-marino)}
 .socio .next small{font:600 .6rem var(--zf-sans);letter-spacing:.14em;text-transform:uppercase}
 .socio .go{font:600 .8rem var(--zf-sans);color:var(--zf-azul);margin-top:4px}
+.pronto{display:flex;align-items:center;gap:20px;background:var(--zf-marino);color:#fff;border-radius:22px;padding:28px 30px}
+.pronto-dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--zf-coral,#FF6B5B);box-shadow:0 0 0 6px rgba(255,107,91,.25);animation:prontoPulse 1.8s ease-in-out infinite}
+@keyframes prontoPulse{50%{box-shadow:0 0 0 12px rgba(255,107,91,0)}}
+.pronto>div{flex:1}
+.pronto-t{font:800 1.35rem/1.2 var(--zf-display);letter-spacing:-.01em;margin:0 0 6px}
+.pronto-s{margin:0;color:rgba(255,255,255,.72);font-size:.95rem}
+@media (max-width:640px){.pronto{flex-direction:column;align-items:flex-start;padding:24px 22px;gap:14px}.pronto-t{font-size:1.15rem}}
 .team .crest.img{background:#fff;padding:7px;width:64px;height:64px}
 .duo{display:inline-flex;align-items:center;gap:6px}
 
@@ -629,10 +636,15 @@ html{scroll-padding-top:110px}
       </div>
       <a class="btn ghost sm" href="comprar.html?d=all">Ver todos los partidos</a>
     </div>
-    <div class="socios" id="sociosGrid"></div>
-    <h3 class="h3" style="margin:40px 0 18px">Equipos femeninos</h3>
-    <div class="socios fem" id="sociosFem"></div>
-    <p class="note">Convenios supuestos para esta demo. Los escudos pertenecen a cada club y se muestran solo como ejemplo.</p>
+    <!-- Aviso temporal: sustituye a la rejilla de escudos hasta cerrar acuerdos -->
+    <div class="pronto">
+      <span class="pronto-dot" aria-hidden="true"></span>
+      <div>
+        <p class="pronto-t">Ya estamos en conversaciones con clubes de máximo nivel de los diferentes deportes.</p>
+        <p class="pronto-s">Muy pronto podrás ver aquí sus primeros partidos. Si quieres que te avisemos, déjanos tu email.</p>
+      </div>
+      <a class="btn sm" href="#alertBox">Avísame</a>
+    </div>
   </div>
 </section>
 
@@ -722,8 +734,6 @@ document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',
 const socioCard=([k,c])=>{const p=proximoDe(k);
   return `<a class="socio" href="comprar.html?club=${k}">${crest(c.e,c.n,84)}<span class="tag tinte">Socio oficial</span><h3>${c.n}</h3>${c.cl?`<span style="display:flex;align-items:center;height:30px">${ligaLogo(c,c.clh||28)}</span>`:''}<span class="comp">${c.comp} · ${c.ciudad}</span>
   ${p?`<span class="next"><small>Próximo partido</small><b>${crest(p.ae,p.a,20)}vs. ${p.a}</b></span>`:''}<span class="go">Ver entradas →</span></a>`};
-document.getElementById('sociosGrid').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem).map(socioCard).join('');
-document.getElementById('sociosFem').innerHTML=Object.entries(CLUBS).filter(([k,c])=>c.fem).map(socioCard).join('');
 const tk=TICK.map(t=>`<span class="ticker-item"><span class="tag coral">● ${t[0]}</span><span class="duo">${crest(t[3],t[1],22)}${crest(t[4],t[1],22)}</span><b>${t[1]}</b><span class="mono">${t[2]}</span></span>`).join('');
 document.getElementById('ticker').innerHTML=tk+tk;
 
