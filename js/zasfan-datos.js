@@ -1,57 +1,58 @@
 /* ZasFan · datos de demostración compartidos por index, comprar y clubes.
    Convenios SUPUESTOS para la maqueta: ningún club ha firmado nada todavía.
-   Los escudos pertenecen a sus clubes. Revisar con un abogado antes de publicar en abierto. */
-const ESC_DIR='img/escudos/';
+   Cada equipo se identifica con una camiseta plana de colores aproximados, sin escudos ni patrocinadores.
+   Los nombres pertenecen a sus clubes. Revisar con un abogado antes de publicar en abierto. */
+const ESC_DIR='img/equipos/';
 const LIGA_DIR='img/ligas/';
 const ligaLogo=(c,h=22)=>c&&c.cl?`<img class="liga" src="${LIGA_DIR}${c.cl}" alt="${c.comp}" height="${h}" style="height:${h}px;width:auto;vertical-align:middle" loading="lazy">`:'';
 
 /* Clubes socios (los que ceden entradas a ZasFan) */
 const CLUBS={
-  vcf:{n:'Valencia CF',corto:'Valencia',s:'futbol',comp:'LaLiga EA Sports',e:'valencia.png',w:'Estadio de Mestalla',ciudad:'Valencia'},
-  lud:{n:'Levante UD',corto:'Levante',s:'futbol',comp:'LaLiga EA Sports',e:'levante.png',w:'Estadi Ciutat de València',ciudad:'Valencia'},
-  vil:{n:'Villarreal CF',corto:'Villarreal',s:'futbol',comp:'LaLiga EA Sports',e:'villarreal.png',w:'Estadio de la Cerámica',ciudad:'Vila-real'},
-  elc:{n:'Elche CF',corto:'Elche',s:'futbol',comp:'LaLiga EA Sports',e:'elche.png',w:'Estadio Martínez Valero',ciudad:'Elche'},
-  cas:{n:'CD Castellón',corto:'Castellón',s:'futbol',comp:'LaLiga Hypermotion',e:'castellon.png',w:'Estadio Castalia',ciudad:'Castellón'},
-  vbc:{n:'Valencia Basket',corto:'Valencia Basket',s:'baloncesto',comp:'Liga Endesa',e:'valencia-basket.png',w:'Roig Arena',ciudad:'Valencia'},
+  vcf:{n:'Valencia',corto:'Valencia',s:'futbol',comp:'LaLiga EA Sports',e:'valencia.svg',w:'Estadio de Mestalla',ciudad:'Valencia'},
+  lud:{n:'Levante',corto:'Levante',s:'futbol',comp:'LaLiga EA Sports',e:'levante.svg',w:'Estadi Ciutat de València',ciudad:'Valencia'},
+  vil:{n:'Villarreal',corto:'Villarreal',s:'futbol',comp:'LaLiga EA Sports',e:'villarreal.svg',w:'Estadio de la Cerámica',ciudad:'Vila-real'},
+  elc:{n:'Elche',corto:'Elche',s:'futbol',comp:'LaLiga EA Sports',e:'elche.svg',w:'Estadio Martínez Valero',ciudad:'Elche'},
+  cas:{n:'Castellón',corto:'Castellón',s:'futbol',comp:'LaLiga Hypermotion',e:'castellon.svg',w:'Estadio Castalia',ciudad:'Castellón'},
+  vbc:{n:'Valencia Basket',corto:'Valencia Basket',s:'baloncesto',comp:'Liga Endesa',e:'valencia-basket.svg',w:'Roig Arena',ciudad:'Valencia'},
   /* Equipos femeninos en categoría nacional, temporada 2026-27 (confirmado en ligaf.es, BeSoccer y feb.es, dic. 2026) */
-  vcff:{n:'Valencia CF Femenino',corto:'Valencia CF Fem.',s:'futfem',comp:'Liga F',cl:'liga-f.png',e:'fem/valencia-fem.png',w:'Estadio Antonio Puchades',ciudad:'Paterna',fem:true},
-  ludf:{n:'Levante UD Femenino',corto:'Levante UD Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/levante-fem.png',w:'Ciudad Deportiva de Buñol',ciudad:'Buñol',fem:true},
-  vilf:{n:'Villarreal CF Femenino',corto:'Villarreal CF Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/villarreal-fem.png',w:'Ciudad Deportiva del Villarreal',ciudad:'Vila-real',fem:true},
-  pen:{n:'Servigroup Peñíscola',corto:'Peñíscola FS',s:'futsal',comp:'Liga Prime Futsal',cl:'liga-prime-futsal.png',clh:13,fs:true,e:'fs/peniscola.png',w:'Pabellón Municipal de Peñíscola',ciudad:'Peñíscola'},
-  alz:{n:'Family Cash Alzira FS',corto:'Alzira FS',s:'futsal',comp:'Segunda División Futsal',cl:'segunda-division-futsal.svg',clh:30,fs:true,e:'fs/alzira.png',w:'Pabellón Municipal de Alzira',ciudad:'Alzira'},
-  vbcf:{n:'Valencia Basket Femenino',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',cl:'liga-femenina-endesa.png',clh:18,e:'fem/valencia-basket-fem.png',w:'Roig Arena',ciudad:'Valencia',fem:true}
+  vcff:{n:'Valencia Fem.',corto:'Valencia Fem.',s:'futfem',comp:'Liga F',cl:'liga-f.png',e:'fem/valencia-fem.svg',w:'Estadio Antonio Puchades',ciudad:'Paterna',fem:true},
+  ludf:{n:'Levante Fem.',corto:'Levante Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/levante-fem.svg',w:'Ciudad Deportiva de Buñol',ciudad:'Buñol',fem:true},
+  vilf:{n:'Villarreal Fem.',corto:'Villarreal Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/villarreal-fem.svg',w:'Ciudad Deportiva del Villarreal',ciudad:'Vila-real',fem:true},
+  pen:{n:'Peñíscola FS',corto:'Peñíscola FS',s:'futsal',comp:'Liga Prime Futsal',cl:'liga-prime-futsal.png',clh:13,fs:true,e:'fs/peniscola.svg',w:'Pabellón Municipal de Peñíscola',ciudad:'Peñíscola'},
+  alz:{n:'Alzira FS',corto:'Alzira FS',s:'futsal',comp:'Segunda División Futsal',cl:'segunda-division-futsal.svg',clh:30,fs:true,e:'fs/alzira.svg',w:'Pabellón Municipal de Alzira',ciudad:'Alzira'},
+  vbcf:{n:'Valencia Basket Fem.',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',cl:'liga-femenina-endesa.png',clh:18,e:'fem/valencia-basket-fem.svg',w:'Roig Arena',ciudad:'Valencia',fem:true}
 };
 
 /* Rivales que visitan a los socios */
 const RIVALES={
-  rma:{n:'Real Madrid',e:'realmadrid.png'},
-  sev:{n:'Sevilla FC',e:'sevilla.png'},
-  ath:{n:'Athletic Club',e:'athletic.png'},
-  bet:{n:'Real Betis',e:'betis.png'},
-  spo:{n:'Real Sporting',e:'sporting.png'},
-  cor:{n:'Córdoba CF',e:'cordoba.png'},
-  rmb:{n:'Real Madrid Baloncesto',e:'realmadrid-baloncesto.png'},
-  uni:{n:'Unicaja',e:'unicaja.png'},
-  fcb:{n:'FC Barcelona',e:'barcelona.png'},
-  atm:{n:'Atlético de Madrid',e:'atlmadrid.png'},
-  cel:{n:'RC Celta',e:'celta.png'},
-  osa:{n:'CA Osasuna',e:'osasuna.png'},
-  alm:{n:'UD Almería',e:'almeria.png'},
-  /* rivales de fútbol sala (escudos de rfef.es) */
-  epm:{n:'ElPozo Murcia Costa Cálida',e:'fs/elpozo-murcia.png'},
-  bfs:{n:'Barça',e:'fs/barca-futsal.png'},
-  jim:{n:'Jimbee Cartagena',e:'fs/jimbee-cartagena.png'},
-  lgf:{n:'CD Leganés FS',e:'fs/leganes-fs.png'},
-  gas:{n:'Gasifred Atlético',e:'fs/gasifred-atletico.png'},
-  /* rivales de los equipos femeninos (escudos de ligaf.es, BeSoccer y feb.es) */
-  rmaf:{n:'Real Madrid Femenino',e:'fem/realmadrid-fem.png'},
-  fcbf:{n:'FC Barcelona Femení',e:'fem/barcelona-fem.png'},
-  athf:{n:'Athletic Club Femenino',e:'fem/athletic-fem.png'},
-  osaf:{n:'CA Osasuna Femenino',e:'fem/osasuna-fem.png'},
-  fcbb:{n:'FC Barcelona B Femení',e:'fem/barcelona-b-fem.png'},
-  rmab:{n:'Real Madrid B Femenino',e:'fem/realmadrid-b-fem.png'},
-  rsob:{n:'Real Sociedad B Femenino',e:'fem/realsociedad-b-fem.png'},
-  zgz:{n:'Casademont Zaragoza',e:'fem/casademont-zaragoza-fem.png'}
+  rma:{n:'Real Madrid',e:'realmadrid.svg'},
+  sev:{n:'Sevilla',e:'sevilla.svg'},
+  ath:{n:'Athletic',e:'athletic.svg'},
+  bet:{n:'Betis',e:'betis.svg'},
+  spo:{n:'Sporting',e:'sporting.svg'},
+  cor:{n:'Córdoba',e:'cordoba.svg'},
+  rmb:{n:'Real Madrid',e:'realmadrid-baloncesto.svg'},
+  uni:{n:'Unicaja',e:'unicaja.svg'},
+  fcb:{n:'Barcelona',e:'barcelona.svg'},
+  atm:{n:'Atlético Madrid',e:'atlmadrid.svg'},
+  cel:{n:'Celta',e:'celta.svg'},
+  osa:{n:'Osasuna',e:'osasuna.svg'},
+  alm:{n:'Almería',e:'almeria.svg'},
+  /* rivales de fútbol sala */
+  epm:{n:'Murcia FS',e:'fs/elpozo-murcia.svg'},
+  bfs:{n:'Barcelona',e:'fs/barca-futsal.svg'},
+  jim:{n:'Cartagena FS',e:'fs/jimbee-cartagena.svg'},
+  lgf:{n:'Leganés FS',e:'fs/leganes-fs.svg'},
+  gas:{n:'Ibiza FS',e:'fs/gasifred-atletico.svg'},
+  /* rivales de los equipos femeninos */
+  rmaf:{n:'Real Madrid Fem.',e:'fem/realmadrid-fem.svg'},
+  fcbf:{n:'Barcelona Fem.',e:'fem/barcelona-fem.svg'},
+  athf:{n:'Athletic Fem.',e:'fem/athletic-fem.svg'},
+  osaf:{n:'Osasuna Fem.',e:'fem/osasuna-fem.svg'},
+  fcbb:{n:'Barcelona B Fem.',e:'fem/barcelona-b-fem.svg'},
+  rmab:{n:'Real Madrid B Fem.',e:'fem/realmadrid-b-fem.svg'},
+  rsob:{n:'Real Sociedad B Fem.',e:'fem/realsociedad-b-fem.svg'},
+  zgz:{n:'Zaragoza Fem.',e:'fem/casademont-zaragoza-fem.svg'}
 };
 
 /* Partidos de ejemplo con entradas en ZasFan. inH = horas hasta el partido desde que se abre la página.
@@ -87,9 +88,9 @@ const PARTIDOS=[
   {s:'futfem',hk:'vcff',ak:'athf',inH:146,o:10,max:50,seats:50,cap:80}
 ].map(p=>({...p,h:CLUBS[p.hk].n,a:RIVALES[p.ak].n,w:CLUBS[p.hk].w,he:CLUBS[p.hk].e,ae:RIVALES[p.ak].e}));
 
-/* Escudo como <img>; si no hay archivo, iniciales en un círculo */
+/* Camiseta como <img>; si no hay archivo, iniciales en un círculo */
 function crest(file,name,size,cls=''){
-  if(file)return `<img class="esc ${cls}" src="${ESC_DIR}${file}" alt="Escudo de ${name}" width="${size}" height="${size}" loading="lazy" style="width:${size}px;height:${size}px;object-fit:contain">`;
+  if(file)return `<img class="esc ${cls}" src="${ESC_DIR}${file}" alt="Camiseta de ${name}" width="${size}" height="${size}" loading="lazy" style="width:${size}px;height:${size}px;object-fit:contain">`;
   const ini=name.split(/\s+/).filter(w=>/^[A-ZÁÉÍÓÚ]/.test(w)).map(w=>w[0]).join('').slice(0,2);
   return `<span class="esc ini ${cls}" style="width:${size}px;height:${size}px;border-radius:50%;display:inline-grid;place-items:center;background:#E6E9FB;color:#3A50C2;font:800 ${Math.round(size*.36)}px 'Bricolage Grotesque',sans-serif">${ini}</span>`;
 }
