@@ -727,8 +727,8 @@ function calc(){
   $('vRev').textContent=eur(Math.round(avg*sold));$('vFill').textContent='+'+sold;
 }
 ['rSeats','rPrice','rMax','rSell'].forEach(i=>$(i).addEventListener('input',calc));calc();
-/* Formulario de propuesta: servidor/propuesta.php, alojado en Hostinger, lo envía a acuerdos@zasfan.es. */
-const FORM_URL='https://formularios.zasfan.es/propuesta.php';
+/* Formulario de propuesta: la función supabase/functions/propuesta lo guarda y avisa a acuerdos@zasfan.es. */
+const FORM_URL='https://cwgzizzuktuhrskbpfze.supabase.co/functions/v1/propuesta';
 document.getElementById('alertForm').addEventListener('submit',async e=>{e.preventDefault();
   const f=e.target,err=$('alertErr'),btn=$('alertBtn'),fallo=t=>{err.textContent=t;err.hidden=false};
   err.hidden=true;
