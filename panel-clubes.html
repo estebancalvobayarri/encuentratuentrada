@@ -279,7 +279,7 @@ footer.site{padding:32px 0 24px}
 <path id="bt" d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/>
 </defs></svg>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="demo-bar" id="demoBar" role="note" hidden><b>Web de muestra.</b><span class="long">Los clubes, partidos, precios y cifras no son reales, y nada de lo que hagas aquí se guarda.</span><span class="short">Datos no reales · nada se guarda.</span></div>
+<div class="demo-bar" id="demoBar" role="note" hidden><b>Web de muestra.</b><span class="long">Los clubes, partidos, precios y cifras son inventados, y nada de lo que hagas aquí se guarda.</span><span class="short">Datos no reales · nada se guarda.</span></div>
 
 <header class="site">
   <div class="wrap">
@@ -457,9 +457,9 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
-/* club activo: ?club=lud (por defecto, el primero con más partidos) */
+/* club activo: ?club=pcl (por defecto, el primero con más partidos) */
 const params=new URLSearchParams(location.search);
-let CK=CLUBS[params.get('club')]?params.get('club'):'vcf';
+let CK=CLUBS[params.get('club')]?params.get('club'):'mar';
 let CLUB=CLUBS[CK];
 
 function tierOf(h){return h>48?0:h>24?1:h>3?2:3}
