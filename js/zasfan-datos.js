@@ -1,92 +1,91 @@
-/* ZasFan · datos de demostración compartidos por index, comprar y clubes.
-   Convenios SUPUESTOS para la maqueta: ningún club ha firmado nada todavía.
-   Cada equipo se identifica con una camiseta plana de colores aproximados, sin escudos ni patrocinadores.
-   Los nombres pertenecen a sus clubes. Revisar con un abogado antes de publicar en abierto. */
+/* ZasFan · datos de demostración compartidos por index, comprar y el panel de clubes.
+   Clubes, ciudades, recintos y competiciones son INVENTADOS: ningún club real aparece en la web.
+   Cada equipo se identifica con una camiseta plana, sin escudo ni patrocinador. */
 const ESC_DIR='img/equipos/';
-/* Logos de ligas retirados de momento: para recuperarlos, añade cl:'archivo' (y clh: alto) a cada club. */
+/* La web no usa logos de ligas. Con permiso, se guardan en esta carpeta y se añade cl:'archivo' (y clh: alto) a cada club. */
 const LIGA_DIR='img/ligas/';
 const ligaLogo=(c,h=22)=>c&&c.cl?`<img class="liga" src="${LIGA_DIR}${c.cl}" alt="${c.comp}" height="${h}" style="height:${h}px;width:auto;vertical-align:middle" loading="lazy">`:'';
 
 /* Clubes socios (los que ceden entradas a ZasFan) */
 const CLUBS={
-  vcf:{n:'Valencia',corto:'Valencia',s:'futbol',comp:'LaLiga EA Sports',e:'valencia.svg',w:'Estadio de Mestalla',ciudad:'Valencia'},
-  lud:{n:'Levante',corto:'Levante',s:'futbol',comp:'LaLiga EA Sports',e:'levante.svg',w:'Estadi Ciutat de València',ciudad:'Valencia'},
-  vil:{n:'Villarreal',corto:'Villarreal',s:'futbol',comp:'LaLiga EA Sports',e:'villarreal.svg',w:'Estadio de la Cerámica',ciudad:'Vila-real'},
-  elc:{n:'Elche',corto:'Elche',s:'futbol',comp:'LaLiga EA Sports',e:'elche.svg',w:'Estadio Martínez Valero',ciudad:'Elche'},
-  cas:{n:'Castellón',corto:'Castellón',s:'futbol',comp:'LaLiga Hypermotion',e:'castellon.svg',w:'Estadio Castalia',ciudad:'Castellón'},
-  vbc:{n:'Valencia Basket',corto:'Valencia Basket',s:'baloncesto',comp:'Liga Endesa',e:'valencia-basket.svg',w:'Roig Arena',ciudad:'Valencia'},
-  /* Equipos femeninos en categoría nacional, temporada 2026-27 (confirmado en ligaf.es, BeSoccer y feb.es, dic. 2026) */
-  vcff:{n:'Valencia Fem.',corto:'Valencia Fem.',s:'futfem',comp:'Liga F',e:'fem/valencia-fem.svg',w:'Estadio Antonio Puchades',ciudad:'Paterna',fem:true},
-  ludf:{n:'Levante Fem.',corto:'Levante Fem.',s:'futfem',comp:'Primera Federación Femenina',e:'fem/levante-fem.svg',w:'Ciudad Deportiva de Buñol',ciudad:'Buñol',fem:true},
-  vilf:{n:'Villarreal Fem.',corto:'Villarreal Fem.',s:'futfem',comp:'Primera Federación Femenina',e:'fem/villarreal-fem.svg',w:'Ciudad Deportiva del Villarreal',ciudad:'Vila-real',fem:true},
-  pen:{n:'Peñíscola FS',corto:'Peñíscola FS',s:'futsal',comp:'Liga Prime Futsal',fs:true,e:'fs/peniscola.svg',w:'Pabellón Municipal de Peñíscola',ciudad:'Peñíscola'},
-  alz:{n:'Alzira FS',corto:'Alzira FS',s:'futsal',comp:'Segunda División Futsal',fs:true,e:'fs/alzira.svg',w:'Pabellón Municipal de Alzira',ciudad:'Alzira'},
-  vbcf:{n:'Valencia Basket Fem.',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',e:'fem/valencia-basket-fem.svg',w:'Roig Arena',ciudad:'Valencia',fem:true}
+  mar:{n:'Marbruma',corto:'Marbruma',s:'futbol',comp:'Liga de fútbol',e:'37.svg',w:'Estadio de la Bruma',ciudad:'Marbruma'},
+  pcl:{n:'Peñaclara',corto:'Peñaclara',s:'futbol',comp:'Liga de fútbol',e:'29.svg',w:'Campo de Peñaclara',ciudad:'Peñaclara'},
+  vdn:{n:'Valdenube',corto:'Valdenube',s:'futbol',comp:'Liga de fútbol',e:'38.svg',w:'Estadio Valdenube',ciudad:'Valdenube'},
+  cbr:{n:'Costabrisa',corto:'Costabrisa',s:'futbol',comp:'Liga de fútbol',e:'09.svg',w:'Estadio de la Brisa',ciudad:'Costabrisa'},
+  tlu:{n:'Torrelumbre',corto:'Torrelumbre',s:'futbol',comp:'Liga de fútbol',e:'06.svg',w:'Campo de la Torre',ciudad:'Torrelumbre'},
+  mbk:{n:'Marbruma Basket',corto:'Marbruma Basket',s:'baloncesto',comp:'Liga de baloncesto',e:'36.svg',w:'Pabellón de la Bruma',ciudad:'Marbruma'},
+  /* Equipos femeninos */
+  marf:{n:'Marbruma Fem.',corto:'Marbruma Fem.',s:'futfem',comp:'Liga femenina de fútbol',e:'20.svg',w:'Campo Norte de Marbruma',ciudad:'Marbruma',fem:true},
+  pclf:{n:'Peñaclara Fem.',corto:'Peñaclara Fem.',s:'futfem',comp:'Liga femenina de fútbol',e:'14.svg',w:'Ciudad Deportiva de Peñaclara',ciudad:'Peñaclara',fem:true},
+  vdnf:{n:'Valdenube Fem.',corto:'Valdenube Fem.',s:'futfem',comp:'Liga femenina de fútbol',e:'21.svg',w:'Ciudad Deportiva de Valdenube',ciudad:'Valdenube',fem:true},
+  sol:{n:'Solvera FS',corto:'Solvera FS',s:'futsal',comp:'Liga de fútbol sala',fs:true,e:'28.svg',w:'Pabellón de Solvera',ciudad:'Solvera'},
+  alt:{n:'Altozar FS',corto:'Altozar FS',s:'futsal',comp:'Liga de fútbol sala',fs:true,e:'22.svg',w:'Pabellón de Altozar',ciudad:'Altozar'},
+  mbkf:{n:'Marbruma Basket Fem.',corto:'Marbruma Basket Fem.',s:'baloncesto',comp:'Liga femenina de baloncesto',e:'19.svg',w:'Pabellón de la Bruma',ciudad:'Marbruma',fem:true}
 };
 
 /* Rivales que visitan a los socios */
 const RIVALES={
-  rma:{n:'Real Madrid',e:'realmadrid.svg'},
-  sev:{n:'Sevilla',e:'sevilla.svg'},
-  ath:{n:'Athletic',e:'athletic.svg'},
-  bet:{n:'Betis',e:'betis.svg'},
-  spo:{n:'Sporting',e:'sporting.svg'},
-  cor:{n:'Córdoba',e:'cordoba.svg'},
-  rmb:{n:'Real Madrid',e:'realmadrid-baloncesto.svg'},
-  uni:{n:'Unicaja',e:'unicaja.svg'},
-  fcb:{n:'Barcelona',e:'barcelona.svg'},
-  atm:{n:'Atlético Madrid',e:'atlmadrid.svg'},
-  cel:{n:'Celta',e:'celta.svg'},
-  osa:{n:'Osasuna',e:'osasuna.svg'},
-  alm:{n:'Almería',e:'almeria.svg'},
+  nor:{n:'Nortia',e:'32.svg'},
+  rio:{n:'Riozal',e:'33.svg'},
+  bru:{n:'Brumales',e:'02.svg'},
+  ver:{n:'Verdealba',e:'05.svg'},
+  aca:{n:'Acantil',e:'34.svg'},
+  sie:{n:'Sierralta',e:'08.svg'},
+  norb:{n:'Nortia Basket',e:'31.svg'},
+  bah:{n:'Bahíalta Basket',e:'35.svg'},
+  lit:{n:'Litoria',e:'04.svg'},
+  cvi:{n:'Castroviento',e:'03.svg'},
+  nub:{n:'Nubaria',e:'07.svg'},
+  rob:{n:'Roblegal',e:'30.svg'},
+  dun:{n:'Dunamar',e:'01.svg'},
   /* rivales de fútbol sala */
-  epm:{n:'Murcia FS',e:'fs/elpozo-murcia.svg'},
-  bfs:{n:'Barcelona',e:'fs/barca-futsal.svg'},
-  jim:{n:'Cartagena FS',e:'fs/jimbee-cartagena.svg'},
-  lgf:{n:'Leganés FS',e:'fs/leganes-fs.svg'},
-  gas:{n:'Ibiza FS',e:'fs/gasifred-atletico.svg'},
+  hue:{n:'Huertaluz FS',e:'24.svg'},
+  litf:{n:'Litoria FS',e:'23.svg'},
+  far:{n:'Faroviejo FS',e:'26.svg'},
+  lla:{n:'Llanomar FS',e:'27.svg'},
+  isl:{n:'Islabruma FS',e:'25.svg'},
   /* rivales de los equipos femeninos */
-  rmaf:{n:'Real Madrid Fem.',e:'fem/realmadrid-fem.svg'},
-  fcbf:{n:'Barcelona Fem.',e:'fem/barcelona-fem.svg'},
-  athf:{n:'Athletic Fem.',e:'fem/athletic-fem.svg'},
-  osaf:{n:'Osasuna Fem.',e:'fem/osasuna-fem.svg'},
-  fcbb:{n:'Barcelona B Fem.',e:'fem/barcelona-b-fem.svg'},
-  rmab:{n:'Real Madrid B Fem.',e:'fem/realmadrid-b-fem.svg'},
-  rsob:{n:'Real Sociedad B Fem.',e:'fem/realsociedad-b-fem.svg'},
-  zgz:{n:'Zaragoza Fem.',e:'fem/casademont-zaragoza-fem.svg'}
+  norf:{n:'Nortia Fem.',e:'17.svg'},
+  litm:{n:'Litoria Fem.',e:'12.svg'},
+  bruf:{n:'Brumales Fem.',e:'10.svg'},
+  robf:{n:'Roblegal Fem.',e:'15.svg'},
+  litb:{n:'Litoria B Fem.',e:'11.svg'},
+  norbf:{n:'Nortia B Fem.',e:'16.svg'},
+  brub:{n:'Brumales B Fem.',e:'18.svg'},
+  cie:{n:'Cierzal Basket Fem.',e:'13.svg'}
 };
 
 /* Partidos de ejemplo con entradas en ZasFan. inH = horas hasta el partido desde que se abre la página.
    o = precio de taquilla (estimación), max = descuento máximo del último tramo, seats = entradas con descuento. */
 const PARTIDOS=[
-  {s:'futbol',hk:'vcf',ak:'rma',inH:2.4,o:55,max:40,seats:60,cap:140},
-  {s:'baloncesto',hk:'vbc',ak:'rmb',inH:3.6,o:35,max:40,seats:12,cap:60},
-  {s:'futbol',hk:'lud',ak:'sev',inH:5.5,o:30,max:45,seats:70,cap:120},
-  {s:'futbol',hk:'vil',ak:'ath',inH:21,o:42,max:40,seats:50,cap:120},
-  {s:'futbol',hk:'elc',ak:'bet',inH:27,o:32,max:40,seats:45,cap:100},
-  {s:'baloncesto',hk:'vbc',ak:'uni',inH:31,o:28,max:40,seats:25,cap:60},
-  {s:'futbol',hk:'cas',ak:'spo',inH:45,o:20,max:45,seats:80,cap:120},
-  {s:'futbol',hk:'cas',ak:'cor',inH:150,o:18,max:45,seats:90,cap:120},
-  {s:'futbol',hk:'vcf',ak:'fcb',inH:76,o:60,max:35,seats:40,cap:140},
-  {s:'futbol',hk:'vil',ak:'atm',inH:98,o:48,max:35,seats:45,cap:120},
-  {s:'futbol',hk:'lud',ak:'cel',inH:122,o:28,max:45,seats:65,cap:120},
-  {s:'futbol',hk:'elc',ak:'osa',inH:140,o:26,max:45,seats:55,cap:100},
-  {s:'futbol',hk:'cas',ak:'alm',inH:70,o:20,max:45,seats:60,cap:120},
+  {s:'futbol',hk:'mar',ak:'nor',inH:2.4,o:55,max:40,seats:60,cap:140},
+  {s:'baloncesto',hk:'mbk',ak:'norb',inH:3.6,o:35,max:40,seats:12,cap:60},
+  {s:'futbol',hk:'pcl',ak:'rio',inH:5.5,o:30,max:45,seats:70,cap:120},
+  {s:'futbol',hk:'vdn',ak:'bru',inH:21,o:42,max:40,seats:50,cap:120},
+  {s:'futbol',hk:'cbr',ak:'ver',inH:27,o:32,max:40,seats:45,cap:100},
+  {s:'baloncesto',hk:'mbk',ak:'bah',inH:31,o:28,max:40,seats:25,cap:60},
+  {s:'futbol',hk:'tlu',ak:'aca',inH:45,o:20,max:45,seats:80,cap:120},
+  {s:'futbol',hk:'tlu',ak:'sie',inH:150,o:18,max:45,seats:90,cap:120},
+  {s:'futbol',hk:'mar',ak:'lit',inH:76,o:60,max:35,seats:40,cap:140},
+  {s:'futbol',hk:'vdn',ak:'cvi',inH:98,o:48,max:35,seats:45,cap:120},
+  {s:'futbol',hk:'pcl',ak:'nub',inH:122,o:28,max:45,seats:65,cap:120},
+  {s:'futbol',hk:'cbr',ak:'rob',inH:140,o:26,max:45,seats:55,cap:100},
+  {s:'futbol',hk:'tlu',ak:'dun',inH:70,o:20,max:45,seats:60,cap:120},
   /* fútbol sala · precios de taquilla estimados */
-  {s:'futsal',hk:'pen',ak:'epm',inH:4.5,o:12,max:45,seats:40,cap:70},
-  {s:'futsal',hk:'alz',ak:'lgf',inH:24,o:6,max:45,seats:35,cap:50},
-  {s:'futsal',hk:'pen',ak:'bfs',inH:74,o:15,max:40,seats:45,cap:70},
-  {s:'futsal',hk:'alz',ak:'gas',inH:124,o:6,max:45,seats:35,cap:50},
-  {s:'futsal',hk:'pen',ak:'jim',inH:170,o:12,max:45,seats:45,cap:70},
+  {s:'futsal',hk:'sol',ak:'hue',inH:4.5,o:12,max:45,seats:40,cap:70},
+  {s:'futsal',hk:'alt',ak:'lla',inH:24,o:6,max:45,seats:35,cap:50},
+  {s:'futsal',hk:'sol',ak:'litf',inH:74,o:15,max:40,seats:45,cap:70},
+  {s:'futsal',hk:'alt',ak:'isl',inH:124,o:6,max:45,seats:35,cap:50},
+  {s:'futsal',hk:'sol',ak:'far',inH:170,o:12,max:45,seats:45,cap:70},
   /* femenino · precios de taquilla estimados */
-  {s:'futfem',hk:'vcff',ak:'fcbf',inH:3.2,o:12,max:50,seats:45,cap:80},
-  {s:'baloncesto',hk:'vbcf',ak:'zgz',inH:7,o:12,max:40,seats:35,cap:70},
-  {s:'futfem',hk:'ludf',ak:'osaf',inH:22,o:6,max:50,seats:40,cap:60},
-  {s:'futfem',hk:'vilf',ak:'rmab',inH:26,o:6,max:50,seats:40,cap:60},
-  {s:'futfem',hk:'vcff',ak:'rmaf',inH:52,o:14,max:50,seats:50,cap:80},
-  {s:'futfem',hk:'vilf',ak:'rsob',inH:100,o:6,max:50,seats:45,cap:60},
-  {s:'futfem',hk:'ludf',ak:'fcbb',inH:118,o:6,max:50,seats:45,cap:60},
-  {s:'futfem',hk:'vcff',ak:'athf',inH:146,o:10,max:50,seats:50,cap:80}
+  {s:'futfem',hk:'marf',ak:'litm',inH:3.2,o:12,max:50,seats:45,cap:80},
+  {s:'baloncesto',hk:'mbkf',ak:'cie',inH:7,o:12,max:40,seats:35,cap:70},
+  {s:'futfem',hk:'pclf',ak:'robf',inH:22,o:6,max:50,seats:40,cap:60},
+  {s:'futfem',hk:'vdnf',ak:'norbf',inH:26,o:6,max:50,seats:40,cap:60},
+  {s:'futfem',hk:'marf',ak:'norf',inH:52,o:14,max:50,seats:50,cap:80},
+  {s:'futfem',hk:'vdnf',ak:'brub',inH:100,o:6,max:50,seats:45,cap:60},
+  {s:'futfem',hk:'pclf',ak:'litb',inH:118,o:6,max:50,seats:45,cap:60},
+  {s:'futfem',hk:'marf',ak:'bruf',inH:146,o:10,max:50,seats:50,cap:80}
 ].map(p=>({...p,h:CLUBS[p.hk].n,a:RIVALES[p.ak].n,w:CLUBS[p.hk].w,he:CLUBS[p.hk].e,ae:RIVALES[p.ak].e}));
 
 /* Camiseta como <img>; si no hay archivo, iniciales en un círculo */
