@@ -8,6 +8,7 @@ Maqueta web de ZasFan: entradas oficiales de última hora para eventos deportivo
 - `clubes.html`: página para clubes. El formulario de propuesta envía de verdad a acuerdos@zasfan.es con la función de Supabase `supabase/functions/propuesta`, que además guarda cada propuesta en la tabla `propuestas`. Necesita el secreto `SMTP_PASS` (contraseña del buzón).
 - `panel-clubes.html`: panel de clubes. Con sesión iniciada lee y guarda en Supabase (cada club ve solo lo suyo); «Ver una demostración» usa datos inventados. El primer acceso de un club se da añadiendo el club en `clubes` y el email en `invitaciones`.
 - `index.html`, formulario «Avísame»: función `supabase/functions/aviso`, con confirmación por email y baja.
+- `privacidad.html`, `aviso-legal.html` y `cookies.html`: textos legales, con `legal.css`. Los plazos de borrado se cumplen solos con las tareas de `supabase/migrations/*_borrado_automatico.sql`.
 - `inicio-clasica.html`: versión anterior de la portada.
 
 ## Datos de ejemplo
