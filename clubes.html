@@ -327,9 +327,13 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 .proto{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--zf-marino);color:var(--zf-niebla);font:600 .62rem var(--zf-sans);letter-spacing:.14em;padding:7px 10px;border-radius:8px;opacity:.9}
 
 
-.socios-strip{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;justify-content:center}
-.socios-strip a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font:600 .8rem var(--zf-sans);color:var(--zf-pizarra);transition:transform .2s}
-.socios-strip a:hover{transform:translateY(-3px);color:var(--zf-marino)}
+.pronto{display:flex;align-items:center;gap:20px;background:var(--zf-marino);color:#fff;border-radius:22px;padding:28px 30px}
+.pronto-dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--zf-coral,#FF6B5B);box-shadow:0 0 0 6px rgba(255,107,91,.25);animation:prontoPulse 1.8s ease-in-out infinite}
+@keyframes prontoPulse{50%{box-shadow:0 0 0 12px rgba(255,107,91,0)}}
+.pronto>div{flex:1}
+.pronto-t{font:800 1.35rem/1.2 var(--zf-display);letter-spacing:-.01em;margin:0 0 6px}
+.pronto-s{margin:0;color:rgba(255,255,255,.72);font-size:.95rem}
+@media (max-width:640px){.pronto{flex-direction:column;align-items:flex-start;padding:24px 22px;gap:14px}.pronto-t{font-size:1.15rem}}
 
 /* aviso de web de muestra */
 .demo-bar{position:sticky;top:0;z-index:60;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--zf-coral);color:var(--zf-marino);font:500 .8rem/1 var(--zf-sans);padding:0 var(--pad);white-space:nowrap;overflow:hidden;text-align:center}
@@ -512,12 +516,17 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 </section>
 
 
-<!-- CLUBES QUE YA TRABAJAN CON ZASFAN -->
+<!-- Aviso temporal: sustituye a la franja de clubes hasta cerrar acuerdos -->
 <section class="bg-white" style="padding:40px 0;border-bottom:1px solid var(--zf-linea)">
-  <div class="wrap" style="text-align:center">
-    <span class="lab az">Ya llenan la grada con ZasFan</span> <span class="tag tinte" style="margin-left:6px;vertical-align:2px">Ejemplo</span>
-    <div class="socios-strip" id="sociosStrip" style="margin-top:22px"></div>
-    <p class="note" style="margin-top:18px">Convenios supuestos para esta demo. Los nombres pertenecen a cada club.</p>
+  <div class="wrap">
+    <div class="pronto">
+      <span class="pronto-dot" aria-hidden="true"></span>
+      <div>
+        <p class="pronto-t">Ya estamos en conversaciones con clubes de máximo nivel de los diferentes deportes.</p>
+        <p class="pronto-s">¿Quieres que el tuyo sea de los primeros? Cuéntanos qué partidos te cuesta llenar.</p>
+      </div>
+      <a class="btn sm" href="#propuesta">Pide una propuesta</a>
+    </div>
   </div>
 </section>
 
@@ -698,9 +707,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 </footer>
 
 
-<script src="js/zasfan-datos.js"></script>
 <script>
-document.getElementById('sociosStrip').innerHTML=Object.entries(CLUBS).filter(([k,c])=>!c.fem).map(([k,c])=>`<a href="comprar.html?club=${k}" title="${c.n} · ${c.comp}">${crest(c.e,c.n,64)}${c.n}</a>`).join('');
 const hdr=document.querySelector('header.site'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
