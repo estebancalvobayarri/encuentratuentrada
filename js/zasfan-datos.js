@@ -3,7 +3,7 @@
    Cada equipo se identifica con una camiseta plana de colores aproximados, sin escudos ni patrocinadores.
    Los nombres pertenecen a sus clubes. Revisar con un abogado antes de publicar en abierto. */
 const ESC_DIR='img/equipos/';
-/* Logos de ligas retirados de momento: para recuperarlos, añade cl:'archivo' (y clh: alto) a cada club. */
+/* La web no usa logos de ligas. Con permiso, se guardan en esta carpeta y se añade cl:'archivo' (y clh: alto) a cada club. */
 const LIGA_DIR='img/ligas/';
 const ligaLogo=(c,h=22)=>c&&c.cl?`<img class="liga" src="${LIGA_DIR}${c.cl}" alt="${c.comp}" height="${h}" style="height:${h}px;width:auto;vertical-align:middle" loading="lazy">`:'';
 
