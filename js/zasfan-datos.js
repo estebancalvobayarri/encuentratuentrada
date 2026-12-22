@@ -3,6 +3,7 @@
    Cada equipo se identifica con una camiseta plana de colores aproximados, sin escudos ni patrocinadores.
    Los nombres pertenecen a sus clubes. Revisar con un abogado antes de publicar en abierto. */
 const ESC_DIR='img/equipos/';
+/* Logos de ligas retirados de momento: para recuperarlos, añade cl:'archivo' (y clh: alto) a cada club. */
 const LIGA_DIR='img/ligas/';
 const ligaLogo=(c,h=22)=>c&&c.cl?`<img class="liga" src="${LIGA_DIR}${c.cl}" alt="${c.comp}" height="${h}" style="height:${h}px;width:auto;vertical-align:middle" loading="lazy">`:'';
 
@@ -15,12 +16,12 @@ const CLUBS={
   cas:{n:'Castellón',corto:'Castellón',s:'futbol',comp:'LaLiga Hypermotion',e:'castellon.svg',w:'Estadio Castalia',ciudad:'Castellón'},
   vbc:{n:'Valencia Basket',corto:'Valencia Basket',s:'baloncesto',comp:'Liga Endesa',e:'valencia-basket.svg',w:'Roig Arena',ciudad:'Valencia'},
   /* Equipos femeninos en categoría nacional, temporada 2026-27 (confirmado en ligaf.es, BeSoccer y feb.es, dic. 2026) */
-  vcff:{n:'Valencia Fem.',corto:'Valencia Fem.',s:'futfem',comp:'Liga F',cl:'liga-f.png',e:'fem/valencia-fem.svg',w:'Estadio Antonio Puchades',ciudad:'Paterna',fem:true},
-  ludf:{n:'Levante Fem.',corto:'Levante Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/levante-fem.svg',w:'Ciudad Deportiva de Buñol',ciudad:'Buñol',fem:true},
-  vilf:{n:'Villarreal Fem.',corto:'Villarreal Fem.',s:'futfem',comp:'Primera Federación Femenina',cl:'primera-federacion-femenina.png',e:'fem/villarreal-fem.svg',w:'Ciudad Deportiva del Villarreal',ciudad:'Vila-real',fem:true},
-  pen:{n:'Peñíscola FS',corto:'Peñíscola FS',s:'futsal',comp:'Liga Prime Futsal',cl:'liga-prime-futsal.png',clh:13,fs:true,e:'fs/peniscola.svg',w:'Pabellón Municipal de Peñíscola',ciudad:'Peñíscola'},
-  alz:{n:'Alzira FS',corto:'Alzira FS',s:'futsal',comp:'Segunda División Futsal',cl:'segunda-division-futsal.svg',clh:30,fs:true,e:'fs/alzira.svg',w:'Pabellón Municipal de Alzira',ciudad:'Alzira'},
-  vbcf:{n:'Valencia Basket Fem.',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',cl:'liga-femenina-endesa.png',clh:18,e:'fem/valencia-basket-fem.svg',w:'Roig Arena',ciudad:'Valencia',fem:true}
+  vcff:{n:'Valencia Fem.',corto:'Valencia Fem.',s:'futfem',comp:'Liga F',e:'fem/valencia-fem.svg',w:'Estadio Antonio Puchades',ciudad:'Paterna',fem:true},
+  ludf:{n:'Levante Fem.',corto:'Levante Fem.',s:'futfem',comp:'Primera Federación Femenina',e:'fem/levante-fem.svg',w:'Ciudad Deportiva de Buñol',ciudad:'Buñol',fem:true},
+  vilf:{n:'Villarreal Fem.',corto:'Villarreal Fem.',s:'futfem',comp:'Primera Federación Femenina',e:'fem/villarreal-fem.svg',w:'Ciudad Deportiva del Villarreal',ciudad:'Vila-real',fem:true},
+  pen:{n:'Peñíscola FS',corto:'Peñíscola FS',s:'futsal',comp:'Liga Prime Futsal',fs:true,e:'fs/peniscola.svg',w:'Pabellón Municipal de Peñíscola',ciudad:'Peñíscola'},
+  alz:{n:'Alzira FS',corto:'Alzira FS',s:'futsal',comp:'Segunda División Futsal',fs:true,e:'fs/alzira.svg',w:'Pabellón Municipal de Alzira',ciudad:'Alzira'},
+  vbcf:{n:'Valencia Basket Fem.',corto:'Valencia Basket Fem.',s:'baloncesto',comp:'Liga Femenina Endesa',e:'fem/valencia-basket-fem.svg',w:'Roig Arena',ciudad:'Valencia',fem:true}
 };
 
 /* Rivales que visitan a los socios */
