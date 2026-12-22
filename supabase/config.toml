@@ -1,0 +1,8 @@
+project_id = "cwgzizzuktuhrskbpfze"
+
+# El formulario es público: la función comprueba origen, trampa y límite de envíos.
+[functions.propuesta]
+verify_jwt = false
+
+[functions.aviso]
+verify_jwt = false

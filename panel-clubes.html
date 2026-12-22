@@ -105,6 +105,9 @@ footer.site .legal{border-top:1px solid #2C3070;margin-top:48px;padding-top:22px
 .demo-bar{position:sticky;top:0;z-index:60;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--zf-coral);color:var(--zf-marino);font:500 .8rem/1 var(--zf-sans);padding:0 var(--pad);white-space:nowrap;overflow:hidden;text-align:center}
 .demo-bar b{font-weight:700}
 .demo-bar .short{display:none}
+.demo-bar[hidden]{display:none}
+.demo-bar[hidden] ~ header.site{top:0}
+.real .solo-demo,.lectura .escribe{display:none!important}
 @media (max-width:640px){.demo-bar .long{display:none}.demo-bar .short{display:inline}}
 header.site{top:34px}
 html{scroll-padding-top:110px}
@@ -209,7 +212,7 @@ html{scroll-padding-top:110px}
 .step{counter-increment:paso}
 .step h2::before{content:counter(paso);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--zf-azul);color:#fff;font:700 .8rem var(--zf-sans);margin-right:10px;vertical-align:2px}
 label.f{display:block;font-weight:600;font-size:.88rem;margin:16px 0 6px}
-select,input[type=text],input[type=email],input[type=password],input[type=number]{width:100%;max-width:440px;padding:12px 14px;border:1.5px solid var(--zf-linea);border-radius:10px;font:500 1rem var(--zf-sans);color:var(--zf-marino);background:var(--zf-blanco)}
+select,input[type=text],input[type=email],input[type=password],input[type=number],input[type=datetime-local]{width:100%;max-width:440px;padding:12px 14px;border:1.5px solid var(--zf-linea);border-radius:10px;font:500 1rem var(--zf-sans);color:var(--zf-marino);background:var(--zf-blanco)}
 select:focus,input:focus{outline:none;border-color:var(--zf-azul)}
 .drop{display:block;margin-top:14px;border:2px dashed var(--zf-niebla);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--zf-arena)}
 .drop:hover,.drop.over{border-color:var(--zf-azul);background:var(--zf-azul-tinte)}
@@ -266,7 +269,7 @@ footer.site{padding:32px 0 24px}
 <path id="bt" d="M27 6 L12 27 H22 L19 42 L36 19 H26 Z"/>
 </defs></svg>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="demo-bar" role="note"><b>Web de muestra.</b><span class="long">Los clubes, partidos, precios y cifras no son reales, y nada de lo que hagas aquí se guarda.</span><span class="short">Datos no reales · nada se guarda.</span></div>
+<div class="demo-bar" id="demoBar" role="note" hidden><b>Web de muestra.</b><span class="long">Los clubes, partidos, precios y cifras no son reales, y nada de lo que hagas aquí se guarda.</span><span class="short">Datos no reales · nada se guarda.</span></div>
 
 <header class="site">
   <div class="wrap">
@@ -291,7 +294,9 @@ footer.site{padding:32px 0 24px}
     <input type="password" id="lPass" autocomplete="current-password" placeholder="••••••••">
     <button class="btn block" type="submit">Entrar</button>
     <p class="alt">¿Sin contraseña? <button type="button" id="magic">Recibe un enlace de acceso por email</button></p>
-    <p class="note">En la maqueta puedes entrar sin rellenar nada.</p>
+    <div id="loginMsg" role="status"></div>
+    <button class="btn ghost block" type="button" id="verDemo">Ver una demostración</button>
+    <p class="note">La demostración usa datos inventados y no guarda nada.</p>
   </form>
 </section>
 
@@ -299,16 +304,16 @@ footer.site{padding:32px 0 24px}
   <nav class="side" aria-label="Secciones del panel">
     <a href="#resumen" data-v="resumen"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v8H3zM11 3h6v5h-6zM11 10h6v7h-6zM3 13h6v4H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Resumen</a>
     <a href="#partidos" data-v="partidos"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><use href="#tk" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>Partidos y cupos</a>
-    <a href="#subir" data-v="subir"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 14V3M5.5 7.5 10 3l4.5 4.5M3 13v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ceder entradas</a>
+    <a href="#subir" data-v="subir" class="escribe"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 14V3M5.5 7.5 10 3l4.5 4.5M3 13v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ceder entradas</a>
     <a href="#liquidaciones" data-v="liquidaciones"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h12v16l-3-2-3 2-3-2-3 2zM7 7h6M7 10h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Liquidaciones</a>
     <a href="#equipo" data-v="equipo"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 17c0-3 2.2-5 5-5s5 2 5 5M13 4.5a3 3 0 0 1 0 5.5M15 12c1.8.6 3 2.4 3 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Equipo y acceso</a>
-    <div class="canal"><b>Canal de cesión</b>Panel de ZasFan. También puedes enviar el cupo por SFTP o email desde «Equipo y acceso».</div>
+    <div class="canal solo-demo"><b>Canal de cesión</b>Panel de ZasFan. También puedes enviar el cupo por SFTP o email desde «Equipo y acceso».</div>
   </nav>
 
   <div>
     <!-- RESUMEN -->
     <section class="view" id="v-resumen" aria-labelledby="h-resumen">
-      <div class="vhead"><div><p class="lab az" id="hoyLab"></p><h1 id="h-resumen">Resumen</h1></div><a class="btn sm" href="#subir">Ceder entradas</a></div>
+      <div class="vhead"><div><p class="lab az" id="hoyLab"></p><h1 id="h-resumen">Resumen</h1></div><a class="btn sm escribe" href="#subir">Ceder entradas</a></div>
       <div class="kpis" id="kpis"></div>
       <div class="grid2">
         <div class="next" id="nextCard"></div>
@@ -318,7 +323,7 @@ footer.site{padding:32px 0 24px}
 
     <!-- PARTIDOS -->
     <section class="view" id="v-partidos" aria-labelledby="h-partidos">
-      <div class="vhead"><div><p class="lab az">Temporada 2026-27</p><h1 id="h-partidos">Partidos y cupos</h1></div><a class="btn sm ghost" href="#subir">Añadir cupo</a></div>
+      <div class="vhead"><div><p class="lab az">Temporada 2026-27</p><h1 id="h-partidos">Partidos y cupos</h1></div><a class="btn sm ghost escribe" href="#subir">Añadir cupo</a></div>
       <div class="mlist" id="mlist"></div>
     </section>
 
@@ -330,11 +335,17 @@ footer.site{padding:32px 0 24px}
           <h2>Elige el partido</h2>
           <label class="f" for="uMatch">Partido</label>
           <select id="uMatch"></select>
+          <div id="uNuevo" hidden>
+            <label class="f" for="nRival">Rival</label><input type="text" id="nRival" maxlength="80">
+            <label class="f" for="nFecha">Fecha y hora</label><input type="datetime-local" id="nFecha">
+            <label class="f" for="nComp">Competición</label><input type="text" id="nComp" maxlength="80">
+            <label class="f" for="nRecinto">Recinto</label><input type="text" id="nRecinto" maxlength="120">
+          </div>
         </div>
         <div class="card step">
           <h2>Sube la plantilla con las butacas</h2>
           <p class="sub">Una fila por butaca. Descarga la plantilla, rellénala con tu ticketera o en Excel y súbela aquí en CSV.</p>
-          <div class="acts" style="margin-top:14px"><button class="btn sm ghost" type="button" id="dlTpl">Descargar plantilla</button><button class="btn sm ghost" type="button" id="loadSample">Probar con un ejemplo</button></div>
+          <div class="acts" style="margin-top:14px"><button class="btn sm ghost" type="button" id="dlTpl">Descargar plantilla</button><button class="btn sm ghost solo-demo" type="button" id="loadSample">Probar con un ejemplo</button></div>
           <label class="drop" id="dropCsv"><input type="file" id="fCsv" accept=".csv,text/csv"><b>Arrastra aquí el CSV</b><span>o haz clic para elegirlo</span></label>
           <div class="res" id="csvRes"></div>
         </div>
@@ -366,7 +377,7 @@ footer.site{padding:32px 0 24px}
       <div class="vhead"><div><p class="lab az">Partidos jugados</p><h1 id="h-liq">Liquidaciones</h1></div><button class="btn sm ghost" type="button" id="dlLiq">Descargar CSV</button></div>
       <div class="kpis" id="liqKpis"></div>
       <div class="card"><div class="tbl-wrap"><table class="tbl" id="liqTbl"></table></div>
-      <p class="note">Comisión de ZasFan del 12 %: cifra de ejemplo, pendiente de acordar con cada club. Las butacas no vendidas se devuelven al club y no generan coste.</p></div>
+      <p class="note"><span id="liqNota">Comisión de ZasFan del 12 %: cifra de ejemplo, pendiente de acordar con cada club.</span> Las butacas no vendidas se devuelven al club y no generan coste.</p></div>
     </section>
 
     <!-- EQUIPO Y ACCESO -->
@@ -381,7 +392,7 @@ footer.site{padding:32px 0 24px}
           <button class="btn sm" type="submit" style="margin-bottom:3px">Invitar</button>
         </form>
       </div>
-      <div class="card">
+      <div class="card solo-demo">
         <h2>Otras formas de enviarnos el cupo</h2>
         <p class="sub">Usa la misma plantilla. Todo lo que llegue por estos canales aparece también en este panel.</p>
         <h3 class="h3" style="font-size:1rem;margin-top:20px">SFTP (por ejemplo, con FileZilla)</h3>
@@ -396,7 +407,7 @@ footer.site{padding:32px 0 24px}
         <h3 class="h3" style="font-size:1rem;margin-top:24px">Email</h3>
         <p class="small" style="margin-top:6px">Envía la plantilla y el ZIP a <a class="code" href="mailto:acuerdos@zasfan.es">acuerdos@zasfan.es</a> desde una dirección autorizada.</p>
       </div>
-      <div class="card">
+      <div class="card solo-demo">
         <h2>Avisos</h2>
         <div class="sw"><span>Email con el informe al terminar cada partido</span><input type="checkbox" checked aria-label="Email con el informe al terminar cada partido"></div>
         <div class="sw"><span>Aviso si un cupo se agota antes del último tramo</span><input type="checkbox" checked aria-label="Aviso si un cupo se agota antes del último tramo"></div>
@@ -411,17 +422,20 @@ footer.site{padding:32px 0 24px}
   <div class="wrap">
     <div class="legal" style="margin-top:0;border-top:0;padding-top:0">
       <span>ZasFan vende entradas oficiales en nombre de los clubes. No hay reventa entre usuarios.</span>
-      <span>Panel de clubes · maqueta</span>
+      <span>Panel de clubes</span>
     </div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/zasfan-datos.js"></script>
+<script src="js/zasfan-conexion.js"></script>
+<script src="js/supabase-2.121.0.js"></script>
 <script>
-/* Panel de clubes · maqueta con datos de ejemplo. Nada se guarda. */
+/* Panel de clubes. Con sesión iniciada lee y guarda en Supabase; la demostración usa datos inventados y no guarda nada. */
+let REAL=false,FEED=[];
 const FOOT=['futbol','futfem'];
-const COMISION=.12; /* cifra de ejemplo, por acordar */
+let COMISION=.12; /* cifra de ejemplo, por acordar */
 const $=id=>document.getElementById(id);
 const r50=v=>Math.round(v*2)/2;
 const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
@@ -435,8 +449,8 @@ function download(name,text){const a=document.createElement('a');a.href=URL.crea
 
 /* club activo: ?club=lud (por defecto, el primero con más partidos) */
 const params=new URLSearchParams(location.search);
-const CK=CLUBS[params.get('club')]?params.get('club'):'vcf';
-const CLUB=CLUBS[CK];
+let CK=CLUBS[params.get('club')]?params.get('club'):'vcf';
+let CLUB=CLUBS[CK];
 
 function tierOf(h){return h>48?0:h>24?1:h>3?2:3}
 function discOf(m,h){const t=tierOf(h);return [0,Math.round(m.max*.4),Math.round(m.max*.7),m.max][t]}
@@ -444,7 +458,7 @@ const hLeft=m=>(m.ko-Date.now())/3600e3;
 
 /* partidos del club con su cupo por zonas y ventas simuladas */
 const SOLD_BY_TIER=[.12,.32,.55,.74];
-const M=PARTIDOS.map((p,i)=>({...p,id:'p'+i})).filter(p=>p.hk===CK).sort((a,b)=>a.inH-b.inH).map((p,j)=>{
+let M=PARTIDOS.map((p,i)=>({...p,id:'p'+i})).filter(p=>p.hk===CK).sort((a,b)=>a.inH-b.inH).map((p,j)=>{
   const ko=new Date(Date.now()+p.inH*3600e3);ko.setMinutes(Math.round(ko.getMinutes()/15)*15,0,0);
   const f=FOOT.includes(p.s);const names=f?['Tribuna','Preferencia','Gol']:['Tribuna','Lateral','Fondo'];
   const fac=[1.3,1,.7],parts=[.2,.45,.35],r=rnd(j+3),t=tierOf(p.inH);
@@ -453,12 +467,13 @@ const M=PARTIDOS.map((p,i)=>({...p,id:'p'+i})).filter(p=>p.hk===CK).sort((a,b)=>
 });
 const cedidas=m=>m.zonas.reduce((a,z)=>a+z.ced-z.ret,0);
 const vendidas=m=>m.zonas.reduce((a,z)=>a+z.sold,0);
-const priceZ=(m,z,h=hLeft(m))=>r50(m.o*z.f*(1-discOf(m,h)/100));
-const ingresos=m=>m.zonas.reduce((a,z)=>a+z.sold*priceZ(m,z,Math.max(hLeft(m),3.5)),0);
+const baseZ=(m,z)=>REAL?z.base:r50(m.o*z.f);
+const priceZ=(m,z,h=hLeft(m))=>{const d=discOf(m,h);return REAL?(d?Math.min(z.base,Math.max(z.min,r50(z.base*(1-d/100)))):z.base):r50(m.o*z.f*(1-d/100))};
+const ingresos=m=>REAL?m.zonas.reduce((a,z)=>a+z.ing,0):m.zonas.reduce((a,z)=>a+z.sold*priceZ(m,z,Math.max(hLeft(m),3.5)),0);
 function estado(m){if(m.paused)return ['pausa','En pausa'];const h=hLeft(m);if(h<=3)return ['ultima','Último tramo'];if(h<=48)return ['venta','En venta'];return ['prog','Bajada programada']}
 
 /* partidos ya jugados (para liquidaciones) */
-const PAST=(()=>{const rv=Object.keys(RIVALES).filter(k=>!RIVALES[k].e.includes('/')||CLUB.fs&&RIVALES[k].e.startsWith('fs/')||CLUB.fem&&RIVALES[k].e.startsWith('fem/'));
+let PAST=(()=>{const rv=Object.keys(RIVALES).filter(k=>!RIVALES[k].e.includes('/')||CLUB.fs&&RIVALES[k].e.startsWith('fs/')||CLUB.fem&&RIVALES[k].e.startsWith('fem/'));
   const r=rnd(CK.length*7);const base=M[0]||{o:20,seats:60,s:CLUB.s};
   return [6,13,20,27,34].map((d,i)=>{const ak=rv[(i*5+CK.length)%rv.length];const seats=Math.round(base.seats*(.8+r()*.4));const sold=Math.round(seats*(.55+r()*.35));const avg=r50(base.o*.72);
     const ko=new Date(Date.now()-d*864e5);ko.setHours(i%2?18:21,i%2?30:0,0,0);const bruto=sold*avg;
@@ -477,10 +492,9 @@ function route(){
   ({resumen:renderResumen,partidos:renderPartidos,subir:renderSubir,liquidaciones:renderLiq,equipo:renderEquipo})[v]();
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();logged=true;if(!location.hash)location.hash='#resumen';route()});
-$('magic').addEventListener('click',()=>toast('Te hemos enviado un enlace de acceso (demostración).'));
-function renderWho(){$('who').innerHTML=`${crest(CLUB.e,CLUB.n,30)}<span class="nm">${esc(CLUB.n)}</span><button type="button" id="logout">Salir</button>`;
-  $('logout').addEventListener('click',()=>{logged=false;history.replaceState(null,'',location.pathname+location.search);route()})}
+$('verDemo').addEventListener('click',()=>{logged=true;$('demoBar').hidden=false;if(!location.hash)location.hash='#resumen';renderWho();route()});
+function renderWho(){$('who').innerHTML=`${crest(CLUB.e,esc(CLUB.n),30)}<span class="nm">${esc(CLUB.n)}</span><button type="button" id="logout">Salir</button>`;
+  $('logout').addEventListener('click',async()=>{if(REAL){await sb.auth.signOut({scope:'local'});location.replace(location.pathname);return}logged=false;$('demoBar').hidden=true;history.replaceState(null,'',location.pathname+location.search);route()})}
 
 /* ---------- resumen ---------- */
 function renderResumen(){
@@ -491,13 +505,13 @@ function renderResumen(){
     ['Entradas cedidas',num(ced),`${act.length} partidos en venta`],
     ['Vendidas',num(ven),'en los partidos en curso'],
     ['Ocupación del cupo',(ced?Math.round(ven/ced*100):0)+' %','vendidas sobre cedidas'],
-    ['Para el club',eur(Math.round(ing*(1-COMISION))),'neto estimado tras comisión']
+    ['Para el club',eur(Math.round(ing*(1-(COMISION||0)))),COMISION==null?'comisión por acordar, sin descontar':'neto estimado tras comisión']
   ].map(([a,b,c])=>`<div class="kpi"><p>${a}</p><p class="v">${b}</p><p class="n">${c}</p></div>`).join('');
   const m=act[0];
   if(!m){$('nextCard').innerHTML='<p class="lab">Próximo partido</p><p style="margin-top:12px">No tienes partidos con cupo. Cede entradas para empezar.</p>'}
   else{const h=hLeft(m),[cls,lab]=estado(m),c=cedidas(m),v=vendidas(m);
     $('nextCard').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="lab">Próximo partido</p><span class="st ${cls}">${lab}</span></div>
-    <div class="match"><div>${crest(m.he,m.h,52)}<p>${esc(CLUB.corto)}</p></div><span class="vs">VS</span><div>${crest(m.ae,m.a,52)}<p>${esc(m.a)}</p></div></div>
+    <div class="match"><div>${crest(m.he,esc(m.h),52)}<p>${esc(CLUB.corto)}</p></div><span class="vs">VS</span><div>${crest(m.ae,esc(m.a),52)}<p>${esc(m.a)}</p></div></div>
     <div class="clock"><p class="mono" id="cd"></p><p class="lab">${fecha(m.ko)} · ${hm(m.ko)} · ${esc(m.w)}</p></div>
     <hr class="perf">
     <div class="row"><span>Vendidas</span><b>${v} de ${c}</b></div>
@@ -508,9 +522,9 @@ function renderResumen(){
     tickCD();
   }
   const r=rnd(5),feed=[];
-  act.filter(m=>hLeft(m)<72).forEach(m=>m.zonas.forEach(z=>{if(z.sold)feed.push({m,z,n:1+Math.floor(r()*3),min:Math.floor(r()*90)+1})}));
+  if(REAL)feed.push(...FEED);else act.filter(m=>hLeft(m)<72).forEach(m=>m.zonas.forEach(z=>{if(z.sold)feed.push({m,z,n:1+Math.floor(r()*3),min:Math.floor(r()*90)+1})}));
   feed.sort((a,b)=>a.min-b.min);
-  $('feed').innerHTML=feed.slice(0,7).map(f=>`<li><span>${f.n} × ${esc(f.z.n)} · ${esc(f.m.a)}<br><span class="mono">${eur(priceZ(f.m,f.z)*f.n)}</span></span><span class="mono">hace ${f.min} min</span></li>`).join('')||'<li>Aún no hay ventas.</li>';
+  $('feed').innerHTML=feed.slice(0,7).map(f=>`<li><span>${f.n} × ${esc(f.z.n)} · ${esc(f.m.a)}<br><span class="mono">${eur(f.eur??priceZ(f.m,f.z)*f.n)}</span></span><span class="mono">${f.hace||`hace ${f.min} min`}</span></li>`).join('')||'<li>Aún no hay ventas.</li>';
 }
 function tickCD(){const e=$('cd');const m=M.find(x=>hLeft(x)>0);if(!e||!m)return;let s=Math.max(0,(m.ko-Date.now())/1e3);const d=Math.floor(s/86400);s%=86400;
   e.textContent=(d?d+'d ':'')+[Math.floor(s/3600),Math.floor(s%3600/60),Math.floor(s%60)].map(x=>String(x).padStart(2,'0')).join(':')}
@@ -521,10 +535,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if
 let openId=null;
 function renderPartidos(){
   $('mlist').innerHTML=M.map(m=>{const [cls,lab]=estado(m),c=cedidas(m),v=vendidas(m),open=openId===m.id;
-    return `<div><button class="mrow" type="button" data-id="${m.id}" aria-expanded="${open}">${crest(m.ae,m.a,40)}
+    return `<div><button class="mrow" type="button" data-id="${m.id}" aria-expanded="${open}">${crest(m.ae,esc(m.a),40)}
       <div><p class="t">${esc(CLUB.corto)} – ${esc(m.a)}</p><p class="d">${fecha(m.ko)} · ${hm(m.ko)} · ${esc(m.comp||CLUB.comp)}</p></div>
       <div class="r"><div><div class="bar"><i style="width:${c?v/c*100:0}%"></i></div><p class="cnt">${v} vendidas de ${c} cedidas</p></div></div>
-      <span class="st ${cls}">${lab}</span></button>${open?detailHTML(m):''}</div>`}).join('')||'<div class="card">Todavía no has cedido entradas. <a href="#subir">Cede tu primer cupo</a>.</div>';
+      <span class="st ${cls}">${lab}</span></button>${open?detailHTML(m):''}</div>`}).join('')||'<div class="card">Todavía no has cedido entradas. <a class="escribe" href="#subir">Cede tu primer cupo</a></div>';
   document.querySelectorAll('.mrow').forEach(b=>b.addEventListener('click',()=>{openId=openId===b.dataset.id?null:b.dataset.id;renderPartidos()}));
   const m=M.find(x=>x.id===openId);if(m)bindDetail(m);
 }
@@ -533,39 +547,40 @@ function detailHTML(m){const h=hLeft(m),t=tierOf(h);
   return `<div class="detail">
     <h3>Butacas por zona</h3>
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Zona</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Libres</th><th class="num">Taquilla</th><th class="num">Ahora</th><th class="num">Retirar</th></tr></thead><tbody>
-    ${m.zonas.map((z,k)=>{const lib=z.ced-z.ret-z.sold;return `<tr><td>${esc(z.n)}</td><td class="num">${z.ced-z.ret}</td><td class="num">${z.sold}</td><td class="num">${lib}</td><td class="num">${eur(r50(m.o*z.f))}</td><td class="num"><b>${eur(priceZ(m,z))}</b></td><td class="num"><input class="ret" type="number" min="0" max="${lib}" value="0" data-z="${k}" aria-label="Butacas de ${esc(z.n)} a retirar"></td></tr>`}).join('')}
+    ${m.zonas.map((z,k)=>{const lib=z.ced-z.ret-z.sold;return `<tr><td>${esc(z.n)}</td><td class="num">${z.ced-z.ret}</td><td class="num">${z.sold}</td><td class="num">${lib}</td><td class="num">${eur(baseZ(m,z))}</td><td class="num"><b>${eur(priceZ(m,z))}</b></td><td class="num"><input class="ret" type="number" min="0" max="${lib}" value="0" data-z="${k}" aria-label="Butacas de ${esc(z.n)} a retirar"></td></tr>`}).join('')}
     </tbody></table></div>
     <h3>Tramos de precio</h3>
     <div class="tiers">${lims.map(([l,d],k)=>`<div class="tier ${k===t?'now':k<t?'past':''}"><b>${d?'−'+d+' %':'Taquilla'}</b>${l}</div>`).join('')}</div>
     <p class="note">Cupo ${m.uso==='excl'?'exclusivo de ZasFan':'compartido con tu ticketera'} · recibido por ${m.canal} · venta hasta el inicio del partido.</p>
     <div class="acts">
-      <button class="btn sm" type="button" data-act="ret">Retirar butacas</button>
-      <button class="btn sm ghost" type="button" data-act="pause">${m.paused?'Reanudar venta':'Pausar venta'}</button>
+      <button class="btn sm escribe" type="button" data-act="ret">Retirar butacas</button>
+      <button class="btn sm ghost escribe" type="button" data-act="pause">${m.paused?'Reanudar venta':'Pausar venta'}</button>
       <button class="btn sm ghost" type="button" data-act="csv">Descargar informe</button>
-      <a class="btn sm ghost" href="#subir" data-act="add">Añadir butacas</a>
+      <a class="btn sm ghost escribe" href="#subir" data-act="add">Añadir butacas</a>
     </div></div>`}
 function bindDetail(m){
   const d=document.querySelector('.detail');
-  d.querySelector('[data-act=ret]').addEventListener('click',()=>{let n=0;d.querySelectorAll('.ret').forEach(i=>{const z=m.zonas[+i.dataset.z];const v=Math.max(0,Math.min(+i.value||0,z.ced-z.ret-z.sold));z.ret+=v;n+=v});
+  d.querySelector('[data-act=ret]').addEventListener('click',()=>{if(REAL)return retirarReal(m,d);let n=0;d.querySelectorAll('.ret').forEach(i=>{const z=m.zonas[+i.dataset.z];const v=Math.max(0,Math.min(+i.value||0,z.ced-z.ret-z.sold));z.ret+=v;n+=v});
     toast(n?`${n} butacas retiradas. Ya no se venden en ZasFan.`:'Indica cuántas butacas quieres retirar.');renderPartidos()});
-  d.querySelector('[data-act=pause]').addEventListener('click',()=>{m.paused=!m.paused;toast(m.paused?'Venta en pausa.':'Venta reanudada.');renderPartidos()});
+  d.querySelector('[data-act=pause]').addEventListener('click',()=>{if(REAL)return pausarReal(m);m.paused=!m.paused;toast(m.paused?'Venta en pausa.':'Venta reanudada.');renderPartidos()});
   d.querySelector('[data-act=csv]').addEventListener('click',()=>{
     const rows=[['partido','fecha_hora','zona','cedidas','vendidas','retiradas','libres','precio_taquilla_eur','precio_actual_eur']];
-    m.zonas.forEach(z=>rows.push([`${CLUB.n} - ${m.a}`,m.ko.toISOString().slice(0,16),z.n,z.ced,z.sold,z.ret,z.ced-z.ret-z.sold,r50(m.o*z.f),priceZ(m,z)]));
+    m.zonas.forEach(z=>rows.push([`${CLUB.n} - ${m.a}`,m.ko.toISOString().slice(0,16),z.n,z.ced,z.sold,z.ret,z.ced-z.ret-z.sold,baseZ(m,z),priceZ(m,z)]));
     download(`informe_${m.ko.toISOString().slice(0,10)}_${CK}.csv`,rows.map(r=>r.join(';')).join('\n'))});
   d.querySelector('[data-act=add]').addEventListener('click',()=>{preMatch=m.id});
 }
 
 /* ---------- ceder entradas ---------- */
 const COLS=['partido_id','fecha_hora','competicion','zona','fila','butaca','precio_base_eur','precio_minimo_eur','codigo_entrada','fichero_pdf','estado'];
-let preMatch=null,parsed=null,zipN=0;
+let preMatch=null,parsed=null,zipN=0,ficheros=[];
 function renderSubir(){
-  $('uMatch').innerHTML=M.map(m=>`<option value="${m.id}">${esc(CLUB.corto)} – ${esc(m.a)} · ${fecha(m.ko)}</option>`).join('')+'<option value="nuevo">Otro partido (lo damos de alta nosotros)</option>';
+  $('uMatch').innerHTML=M.map(m=>`<option value="${m.id}">${esc(CLUB.corto)} – ${esc(m.a)} · ${fecha(m.ko)}</option>`).join('')+`<option value="nuevo">${REAL?'Partido nuevo':'Otro partido (lo damos de alta nosotros)'}</option>`;
   if(preMatch)$('uMatch').value=preMatch;preMatch=null;
-  const m=M.find(x=>x.id===$('uMatch').value);$('uMin').value=m?m.max:40;$('uMinV').textContent=$('uMin').value+' %';
+  const m=M.find(x=>x.id===$('uMatch').value);$('uMin').value=m?m.max:40;$('uMinV').textContent=$('uMin').value+' %';verNuevo();
 }
+function verNuevo(){$('uNuevo').hidden=!(REAL&&$('uMatch').value==='nuevo')}
 $('uMin').addEventListener('input',()=>$('uMinV').textContent=$('uMin').value+' %');
-$('uMatch').addEventListener('change',()=>{const m=M.find(x=>x.id===$('uMatch').value);if(m){$('uMin').value=m.max;$('uMinV').textContent=m.max+' %'}});
+$('uMatch').addEventListener('change',()=>{verNuevo();const m=M.find(x=>x.id===$('uMatch').value);if(m){$('uMin').value=m.max;$('uMinV').textContent=m.max+' %'}});
 function sampleCSV(){const m=M.find(x=>x.id===$('uMatch').value)||M[0]||{o:20,s:CLUB.s,ko:new Date(),comp:CLUB.comp};
   const f=FOOT.includes(m.s);const zs=f?[['Tribuna',1.3],['Preferencia',1],['Gol',.7]]:[['Tribuna',1.3],['Lateral',1],['Fondo',.7]];
   const id=`${CK.toUpperCase()}-${m.ko.toISOString().slice(0,10)}`;const rows=[COLS.join(',')];let n=0;
@@ -577,15 +592,16 @@ $('loadSample').addEventListener('click',()=>checkCSV(sampleCSV(),'ejemplo.csv')
 function checkCSV(text,name){
   const lines=text.replace(/^\ufeff/,'').trim().split(/\r?\n/).filter(Boolean);const sep=lines[0]&&lines[0].includes(';')?';':',';
   const head=(lines[0]||'').split(sep).map(s=>s.trim().toLowerCase());const miss=COLS.filter(c=>c!=='estado'&&!head.includes(c));
-  const errs=[],seen=new Set(),byZ={};let ok=0;
+  const errs=[],seen=new Set(),byZ={},filas=[];let ok=0;const eurCsv=t=>parseFloat(sep===';'?t.replace(',','.'):t);
   if(miss.length)errs.push('Faltan columnas: '+miss.join(', '));
-  else lines.slice(1).forEach((l,i)=>{const v=l.split(sep);const g=c=>(v[head.indexOf(c)]||'').trim();const key=g('zona')+'|'+g('fila')+'|'+g('butaca');const b=parseFloat(g('precio_base_eur')),mn=parseFloat(g('precio_minimo_eur'));
+  else lines.slice(1).forEach((l,i)=>{const v=l.split(sep);const g=c=>(v[head.indexOf(c)]||'').trim();const key=g('zona')+'|'+g('fila')+'|'+g('butaca');const b=eurCsv(g('precio_base_eur')),mn=eurCsv(g('precio_minimo_eur'));
     if(!g('zona')||!g('butaca'))errs.push(`Fila ${i+2}: falta la zona o la butaca`);
     else if(seen.has(key))errs.push(`Fila ${i+2}: butaca repetida (${g('zona')}, fila ${g('fila')}, butaca ${g('butaca')})`);
     else if(!(b>0))errs.push(`Fila ${i+2}: precio base no válido`);
     else if(mn>b)errs.push(`Fila ${i+2}: el precio mínimo es mayor que el base`);
-    else{seen.add(key);ok++;const z=g('zona');byZ[z]=byZ[z]||{n:0,b};byZ[z].n++}});
-  parsed=errs.length?null:{ok,byZ};
+    else{seen.add(key);ok++;filas.push({zona:g('zona'),fila:g('fila'),butaca:g('butaca'),precio_base:b,precio_minimo:mn||0,codigo_entrada:g('codigo_entrada'),fichero_pdf:g('fichero_pdf')});const z=g('zona');byZ[z]=byZ[z]||{n:0,b};byZ[z].n++}});
+  if(!errs.length&&!ok)errs.push('La plantilla no tiene butacas.');
+  parsed=errs.length?null:{ok,byZ,filas};
   $('csvRes').innerHTML=`<p class="small"><b>${esc(name)}</b> · ${lines.length-1} filas</p>`+(Object.keys(byZ).length?`<div class="tbl-wrap"><table class="tbl" style="margin-top:8px"><thead><tr><th>Zona</th><th class="num">Butacas</th><th class="num">Precio base</th></tr></thead><tbody>${Object.entries(byZ).map(([z,o])=>`<tr><td>${esc(z)}</td><td class="num">${o.n}</td><td class="num">${eur(o.b)}</td></tr>`).join('')}</tbody></table></div>`:'')+
     (errs.length?`<div class="msg err">${errs.slice(0,6).map(esc).join('<br>')}${errs.length>6?`<br>y ${errs.length-6} errores más`:''}</div>`:`<div class="msg ok">${ok} butacas listas para publicar.</div>`);
   zipCheck();
@@ -594,10 +610,11 @@ function zipCheck(){if(!zipN){$('zipRes').innerHTML='';return}$('zipRes').innerH
 function bindDrop(lbl,inp,fn){['dragover','dragenter'].forEach(ev=>lbl.addEventListener(ev,e=>{e.preventDefault();lbl.classList.add('over')}));['dragleave','drop'].forEach(ev=>lbl.addEventListener(ev,()=>lbl.classList.remove('over')));
   lbl.addEventListener('drop',e=>{e.preventDefault();fn(e.dataTransfer.files)});inp.addEventListener('change',()=>fn(inp.files))}
 bindDrop($('dropCsv'),$('fCsv'),fs=>{const f=fs[0];if(!f)return;f.text().then(t=>checkCSV(t,f.name))});
-bindDrop($('dropZip'),$('fZip'),fs=>{if(!fs.length)return;zipN=fs.length===1&&/\.zip$/i.test(fs[0].name)?1:fs.length;zipCheck()});
+bindDrop($('dropZip'),$('fZip'),fs=>{if(!fs.length)return;ficheros=[...fs];zipN=fs.length===1&&/\.zip$/i.test(fs[0].name)?1:fs.length;zipCheck()});
 $('publish').addEventListener('click',()=>{
   if(!parsed){$('pubRes').innerHTML='<div class="msg err">Antes sube una plantilla sin errores (o prueba con el ejemplo).</div>';return}
   const m=M.find(x=>x.id===$('uMatch').value);const uso=document.querySelector('input[name=uso]:checked').value;
+  if(REAL)return publicarReal(m,uso);
   if(m){Object.entries(parsed.byZ).forEach(([z,o])=>{const zz=m.zonas.find(x=>x.n.toLowerCase()===z.toLowerCase());if(zz)zz.ced+=o.n;else m.zonas.push({n:z,f:o.b/m.o,ced:o.n,sold:0,ret:0})});m.max=+$('uMin').value;m.uso=uso;m.canal='Panel'}
   $('pubRes').innerHTML=`<div class="msg ok">${parsed.ok} butacas publicadas${m?` para ${esc(CLUB.corto)} – ${esc(m.a)}`:''}. Ya están a la venta en ZasFan.</div>`;
   toast('Cupo publicado.');parsed=null;zipN=0;$('csvRes').innerHTML='';$('zipRes').innerHTML='';
@@ -606,24 +623,109 @@ $('publish').addEventListener('click',()=>{
 /* ---------- liquidaciones ---------- */
 function renderLiq(){
   const t=PAST.reduce((a,p)=>({s:a.s+p.sold,b:a.b+p.bruto,n:a.n+p.neto,pend:a.pend+(p.pagada?0:p.neto)}),{s:0,b:0,n:0,pend:0});
-  $('liqKpis').innerHTML=[['Entradas vendidas',num(t.s),'últimos 5 partidos'],['Ventas',eur(Math.round(t.b)),'importe cobrado al público'],['Para el club',eur(Math.round(t.n)),'tras la comisión de ejemplo'],['Pendiente de pago',eur(Math.round(t.pend)),'se paga a 7 días (ejemplo)']]
+  $('liqKpis').innerHTML=[['Entradas vendidas',num(t.s),REAL?'partidos jugados':'últimos 5 partidos'],['Ventas',eur(Math.round(t.b)),'importe cobrado al público'],['Para el club',eur(Math.round(t.n)),REAL?(COMISION==null?'comisión por acordar, sin descontar':'tras la comisión'):'tras la comisión de ejemplo'],['Pendiente de pago',eur(Math.round(t.pend)),REAL?'':'se paga a 7 días (ejemplo)']]
     .map(([a,b,c])=>`<div class="kpi"><p>${a}</p><p class="v">${b}</p><p class="n">${c}</p></div>`).join('');
-  $('liqTbl').innerHTML=`<thead><tr><th>Partido</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Ventas</th><th class="num">Comisión</th><th class="num">Para el club</th><th>Estado</th></tr></thead><tbody>${PAST.map(p=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${crest(p.re,p.rival,28)}<span>${esc(p.rival)}<br><span class="small">${fecha(p.ko)}</span></span></div></td><td class="num">${p.seats}</td><td class="num">${p.sold}</td><td class="num">${eur(Math.round(p.bruto))}</td><td class="num">${eur(Math.round(p.com))}</td><td class="num"><b>${eur(Math.round(p.neto))}</b></td><td><span class="st ${p.pagada?'ok':'prog'}">${p.pagada?'Pagada':'Pendiente'}</span></td></tr>`).join('')}</tbody>`;
+  $('liqTbl').innerHTML=`<thead><tr><th>Partido</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Ventas</th><th class="num">Comisión</th><th class="num">Para el club</th><th>Estado</th></tr></thead><tbody>${PAST.map(p=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${crest(p.re,esc(p.rival),28)}<span>${esc(p.rival)}<br><span class="small">${fecha(p.ko)}</span></span></div></td><td class="num">${p.seats}</td><td class="num">${p.sold}</td><td class="num">${eur(Math.round(p.bruto))}</td><td class="num">${eur(Math.round(p.com))}</td><td class="num"><b>${eur(Math.round(p.neto))}</b></td><td><span class="st ${p.pagada?'ok':'prog'}">${p.pagada?'Pagada':'Pendiente'}</span></td></tr>`).join('')}</tbody>`;
 }
 $('dlLiq').addEventListener('click',()=>{const rows=[['partido','fecha','cedidas','vendidas','ventas_eur','comision_eur','neto_club_eur','estado']];
   PAST.forEach(p=>rows.push([`${CLUB.n} - ${p.rival}`,p.ko.toISOString().slice(0,10),p.seats,p.sold,p.bruto.toFixed(2),p.com.toFixed(2),p.neto.toFixed(2),p.pagada?'pagada':'pendiente']));
   download(`liquidaciones_${CK}.csv`,rows.map(r=>r.join(';')).join('\n'))});
 
 /* ---------- equipo ---------- */
-const USERS=[{e:'taquilla@[DOMINIO DEL CLUB]',r:'Taquilla',s:'Activo'},{e:'administracion@[DOMINIO DEL CLUB]',r:'Administración',s:'Activo'}];
+let USERS=[{e:'taquilla@[DOMINIO DEL CLUB]',r:'Taquilla',s:'Activo'},{e:'administracion@[DOMINIO DEL CLUB]',r:'Administración',s:'Activo'}];
 function renderEquipo(){
   $('usrTbl').innerHTML=`<thead><tr><th>Email</th><th>Rol</th><th>Estado</th></tr></thead><tbody>${USERS.map(u=>`<tr><td>${esc(u.e)}</td><td>${esc(u.r)}</td><td><span class="st ${u.s==='Activo'?'ok':'prog'}">${u.s}</span></td></tr>`).join('')}</tbody>`;
   $('sftpUser').textContent='club_'+CK;
 }
-$('invForm').addEventListener('submit',e=>{e.preventDefault();USERS.push({e:$('invEmail').value,r:$('invRol').value,s:'Invitado'});$('invEmail').value='';renderEquipo();toast('Invitación enviada (demostración).')});
+$('invForm').addEventListener('submit',e=>{e.preventDefault();if(REAL)return invitarReal();USERS.push({e:$('invEmail').value,r:$('invRol').value,s:'Invitado'});$('invEmail').value='';renderEquipo();toast('Invitación enviada (demostración).')});
 $('sshKey').addEventListener('click',()=>toast('En la versión real podrás pegar o subir tu llave pública aquí.'));
 
+/* ---------- modo real: Supabase ---------- */
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit'}});
+const ROLES={admin:'Administración',taquilla:'Taquilla',lectura:'Solo lectura'};
+const siFalla=r=>{if(r.error)throw r.error;return r.data};
+const loginMsg=(t,ok)=>{$('loginMsg').innerHTML=t?`<div class="msg ${ok?'ok':'err'}">${esc(t)}</div>`:''};
+const falla=x=>{console.warn('Panel:',x);toast('No se ha podido guardar. Inténtalo de nuevo.')};
+let ROL='lectura';
+
+async function cargar(){
+  const [ps,cs,ms,inv,ult]=(await Promise.all([
+    sb.from('partidos').select('*').eq('club_id',CK).order('inicio'),
+    sb.from('cupos').select('*, partidos!inner(club_id)').eq('partidos.club_id',CK).order('zona').order('precio_base',{ascending:false}),
+    sb.from('miembros').select('email,rol').eq('club_id',CK).order('email'),
+    ROL==='admin'?sb.from('invitaciones').select('email,rol').eq('club_id',CK).order('email'):{data:[]},
+    sb.from('butacas').select('zona,precio_venta,vendida_en,partidos!inner(rival,club_id)').eq('partidos.club_id',CK).eq('estado','vendida').order('vendida_en',{ascending:false}).limit(7)
+  ])).map(siFalla);
+  const todos=ps.map(p=>({id:String(p.id),s:CLUB.s,h:CLUB.n,he:CLUB.e,a:p.rival,ae:p.rival_camiseta,comp:p.competicion,w:p.recinto||CLUB.w,ko:new Date(p.inicio),max:p.descuento_max,uso:p.uso,paused:p.pausado,canal:'panel',o:20,
+    zonas:cs.filter(c=>c.partido_id===p.id).map(c=>({n:c.zona,base:+c.precio_base,min:+c.precio_minimo,ced:c.cedidas,sold:c.vendidas,ret:c.retiradas,ing:+c.ingresos}))}));
+  M=todos.filter(m=>hLeft(m)>0);
+  PAST=todos.filter(m=>hLeft(m)<=0&&m.zonas.length).reverse().map(m=>{const bruto=ingresos(m),com=bruto*(COMISION||0);return {rival:m.a,re:m.ae,ko:m.ko,seats:cedidas(m),sold:vendidas(m),bruto,com,neto:bruto-com,pagada:false}});
+  USERS=[...ms.map(u=>({e:u.email,r:ROLES[u.rol],s:'Activo'})),...inv.map(u=>({e:u.email,r:ROLES[u.rol],s:'Invitado'}))];
+  FEED=ult.map(b=>({n:1,z:{n:b.zona},m:{a:b.partidos.rival},min:0,eur:+b.precio_venta,hace:new Date(b.vendida_en).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}));
+}
+async function entrar(){
+  const {data:{user}}=await sb.auth.getUser();if(!user)return false;
+  siFalla(await sb.rpc('aceptar_invitaciones'));
+  const mios=siFalla(await sb.from('miembros').select('rol,clubes(*)').eq('user_id',user.id).order('club_id'));
+  if(!mios.length){await sb.auth.signOut({scope:'local'});loginMsg('Tu email todavía no tiene acceso a ningún club. Escríbenos a acuerdos@zasfan.es.');return false}
+  const {rol,clubes:c}=mios.find(x=>x.clubes.id===params.get('club'))||mios[0];
+  ROL=rol;CK=c.id;COMISION=c.comision==null?null:+c.comision;
+  CLUB={n:c.nombre,corto:c.corto,s:c.deporte,comp:c.competicion,e:c.camiseta,w:c.recinto,ciudad:c.ciudad};
+  REAL=true;await cargar();
+  document.body.classList.add('real');document.body.classList.toggle('lectura',rol==='lectura');
+  $('invForm').hidden=rol!=='admin';if(rol!=='admin')$('invForm').style.display='none';
+  $('liqNota').textContent=COMISION==null?'La comisión de ZasFan está por acordar y no se ha descontado.':`Comisión de ZasFan: ${(COMISION*100).toLocaleString('es-ES')} %.`;
+  $('nComp').value=CLUB.comp;$('nRecinto').value=CLUB.w;
+  logged=true;renderWho();route();return true;
+}
+const intentar=async(boton,fn)=>{boton.disabled=true;loginMsg('');try{await fn()}catch(x){console.warn('Acceso:',x);REAL=false;loginMsg('No hemos podido conectar. Inténtalo de nuevo en un momento.')}finally{boton.disabled=false}};
+const emailLogin=()=>{const e=$('lEmail');if(e.value.trim()&&e.checkValidity())return e.value.trim();e.focus();loginMsg('Escribe el email de tu club.');return null};
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const email=emailLogin(),password=$('lPass').value;if(!email)return;
+  if(!password){$('lPass').focus();loginMsg('Escribe tu contraseña o pide un enlace de acceso.');return}
+  intentar(e.submitter||$('magic'),async()=>{const {error}=await sb.auth.signInWithPassword({email,password});
+    if(error){if(error.status===400){loginMsg('El email o la contraseña no son correctos.');return}throw error}await entrar()})});
+$('magic').addEventListener('click',e=>{const email=emailLogin();if(!email)return;
+  intentar(e.target,async()=>{siFalla(await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}}));loginMsg('Te hemos enviado un enlace de acceso. Mira tu correo.',true)})});
+
+async function retirarReal(m,d){
+  let n=0;
+  try{for(const i of d.querySelectorAll('.ret')){const v=Math.floor(+i.value||0),z=m.zonas[+i.dataset.z];if(v>0)n+=siFalla(await sb.rpc('retirar_butacas',{p_partido:+m.id,p_zona:z.n,p_base:z.base,p_minimo:z.min,p_cuantas:v}))}
+    await cargar();renderPartidos();toast(n?`${n} butacas retiradas.`:'Indica cuántas butacas quieres retirar.')}catch(x){falla(x)}
+}
+async function pausarReal(m){
+  try{siFalla(await sb.from('partidos').update({pausado:!m.paused}).eq('id',m.id));await cargar();renderPartidos();toast(m.paused?'Venta reanudada.':'Venta en pausa.')}catch(x){falla(x)}
+}
+async function invitarReal(){
+  const email=$('invEmail').value.trim().toLowerCase(),rol=Object.keys(ROLES).find(k=>ROLES[k]===$('invRol').value);
+  const {error}=await sb.from('invitaciones').insert({club_id:CK,email,rol});
+  if(error){if(error.code==='23505')toast('Esa persona ya está invitada.');else falla(error);return}
+  $('invEmail').value='';try{await cargar()}catch(x){falla(x)}renderEquipo();toast('Acceso creado. Dile que entre aquí con su email y pida el enlace.');
+}
+async function publicarReal(m,uso){
+  const mal=t=>{$('pubRes').innerHTML=`<div class="msg err">${esc(t)}</div>`},b=$('publish');
+  let id=m&&m.id,rival=m&&m.a;const descuento_max=+$('uMin').value;
+  if(!m){rival=$('nRival').value.trim();const f=new Date($('nFecha').value);
+    if(!rival||isNaN(f))return mal('Escribe el rival y la fecha del partido nuevo.');
+    if(f<=Date.now())return mal('La fecha del partido ya ha pasado.')}
+  b.disabled=true;$('pubRes').innerHTML='';
+  try{
+    if(!m){const r=await sb.from('partidos').insert({club_id:CK,rival,inicio:new Date($('nFecha').value).toISOString(),competicion:$('nComp').value.trim(),recinto:$('nRecinto').value.trim(),descuento_max,uso}).select('id').single();
+      if(r.error&&r.error.code==='23505')return mal('Ese partido ya existe. Elígelo en la lista.');id=String(siFalla(r).id)}
+    const r=await sb.from('butacas').insert(parsed.filas.map(f=>({...f,partido_id:+id})));
+    if(r.error){await cargar();preMatch=id;renderSubir();
+      if(r.error.code==='23505')return mal('Alguna de estas butacas ya estaba cedida para este partido. No se ha guardado ninguna.');throw r.error}
+    if(m)siFalla(await sb.from('partidos').update({descuento_max,uso}).eq('id',id));
+    let sinSubir=0;for(const f of ficheros){const nombre=f.name.normalize('NFD').replace(/[^\w.-]+/g,'_');
+      const s=await sb.storage.from('entradas').upload(`${CK}/${id}/${Date.now()}-${nombre}`,f);if(s.error){console.warn('Fichero:',s.error);sinSubir++}}
+    const n=parsed.ok;parsed=null;zipN=0;ficheros=[];$('fCsv').value='';$('fZip').value='';$('csvRes').innerHTML='';$('zipRes').innerHTML='';
+    await cargar();preMatch=id;renderSubir();
+    $('pubRes').innerHTML=`<div class="msg ok">${n} butacas guardadas para ${esc(CLUB.corto)} – ${esc(rival)}.</div>`+(sinSubir?`<div class="msg err">${sinSubir} ficheros no se han podido subir. Envíalos a acuerdos@zasfan.es.</div>`:'');
+    toast('Cupo guardado.');
+  }catch(x){console.warn('Panel:',x);mal('No se ha podido guardar. Inténtalo de nuevo.')}finally{b.disabled=false}
+}
+
 renderWho();route();
+sb.auth.getSession().then(({data})=>data.session&&entrar()).catch(x=>{console.warn('Acceso:',x);REAL=false;loginMsg('No hemos podido conectar. Inténtalo de nuevo en un momento.')});
 
 </script>
 </body>
