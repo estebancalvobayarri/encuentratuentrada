@@ -300,6 +300,7 @@ section.block{padding:72px 0}
 .alert input:focus,.alert select:focus{outline:2px solid var(--zf-blanco);outline-offset:2px}
 .alert .ok{display:none;background:var(--zf-marino);border-radius:12px;padding:14px 16px;font-weight:500}
 .alert.done .ok{display:block}
+.alert .err{background:#fff;color:var(--zf-coral-txt);border-radius:12px;padding:12px 16px;font-weight:600;font-size:.92rem}
 .alert.done form .fields,.alert.done form .btn{display:none}
 .alert svg.bolt-bg{position:absolute;right:-60px;bottom:-80px;width:340px;opacity:.12;pointer-events:none}
 
@@ -519,7 +520,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 <!-- Aviso temporal: sustituye a la franja de clubes hasta cerrar acuerdos -->
 <section class="bg-white" style="padding:40px 0;border-bottom:1px solid var(--zf-linea)">
   <div class="wrap">
-    <p style="text-align:center;margin-bottom:22px"><span class="lab az">Llenan la grada con ZasFan</span> <span class="tag tinte" style="margin-left:6px;vertical-align:2px">Ejemplo</span></p>
+    <p style="text-align:center;margin-bottom:22px"><span class="lab az">Llenan la grada con ZasFan</span></p>
     <div class="pronto">
       <span class="pronto-dot" aria-hidden="true"></span>
       <div>
@@ -670,16 +671,18 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       </div>
       <form id="alertForm" novalidate>
         <div class="fields">
-          <label><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">Club</span><input type="text" placeholder="Nombre del club"></label>
+          <label><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">Club</span><input type="text" name="Club" id="fClub" required maxlength="120" autocomplete="organization" placeholder="Nombre del club"></label>
           <label><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">Deporte</span>
-            <select><option>Fútbol</option><option>Baloncesto</option><option>Balonmano</option><option>Fútbol sala</option><option>Voleibol</option><option>Fútbol femenino</option><option>Hockey patines</option><option>Otro</option></select></label>
-          <label><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">Tu nombre y cargo</span><input type="text" placeholder="Nombre · Gerencia, taquilla…"></label>
-          <label><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">Email</span><input type="email" required placeholder="club@email.com" id="alertEmail"></label>
-          <label class="wide"><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">¿Qué partidos te cuesta llenar?</span><textarea placeholder="Por ejemplo: los partidos entre semana, aforo de 1.200 y solemos tener unas 700 personas."></textarea></label>
+            <select name="Deporte"><option>Fútbol</option><option>Baloncesto</option><option>Balonmano</option><option>Fútbol sala</option><option>Voleibol</option><option>Fútbol femenino</option><option>Hockey patines</option><option>Otro</option></select></label>
+          <label><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">Tu nombre y cargo</span><input type="text" name="Nombre y cargo" maxlength="120" placeholder="Nombre · Gerencia, taquilla…"></label>
+          <label><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">Email</span><input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="club@email.com" id="alertEmail"></label>
+          <label class="wide"><span class="lab" style="color:#E4E6F7;display:block;margin-bottom:6px">¿Qué partidos te cuesta llenar?</span><textarea name="Partidos que cuesta llenar" maxlength="3000" placeholder="Por ejemplo: los partidos entre semana, aforo de 1.200 y solemos tener unas 700 personas."></textarea></label>
         </div>
-        <button class="btn light block" type="submit">Quiero mi propuesta</button>
-        <p class="ok" role="status">Esto es una web de muestra: el formulario no envía nada. Para hablar con nosotros, escribe a <a href="mailto:acuerdos@zasfan.es" style="color:#fff">acuerdos@zasfan.es</a> o por <a href="https://wa.me/34653803390" target="_blank" rel="noopener" style="color:#fff">WhatsApp</a>.</p>
-        <p class="full" style="font-size:.78rem;color:#E4E6F7"><b>Formulario de demostración: no se envía nada.</b> Escríbenos a acuerdos@zasfan.es o por WhatsApp al 653 80 33 90.</p>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <button class="btn light block" type="submit" id="alertBtn">Quiero mi propuesta</button>
+        <p class="err" role="alert" id="alertErr" hidden></p>
+        <p class="ok" role="status">¡Recibido! Te contestaremos por email. Si te corre prisa, escríbenos por <a href="https://wa.me/34653803390" target="_blank" rel="noopener" style="color:#fff">WhatsApp</a>.</p>
+        <p class="full" style="font-size:.78rem;color:#E4E6F7">Usaremos tus datos solo para responder a tu solicitud. El envío se hace a través de FormSubmit, un servicio externo. Si lo prefieres, escríbenos a <a href="mailto:acuerdos@zasfan.es" style="color:#fff">acuerdos@zasfan.es</a> o por WhatsApp al 653 80 33 90.</p>
       </form>
     </div>
   </div>
@@ -724,8 +727,25 @@ function calc(){
   $('vRev').textContent=eur(Math.round(avg*sold));$('vFill').textContent='+'+sold;
 }
 ['rSeats','rPrice','rMax','rSell'].forEach(i=>$(i).addEventListener('input',calc));calc();
-document.getElementById('alertForm').addEventListener('submit',e=>{e.preventDefault();const em=$('alertEmail');
-  if(!em.value||!em.checkValidity()){em.focus();em.style.borderColor='#FF6B5B';return}$('alertBox').classList.add('done')});
+/* Formulario de propuesta: llega a acuerdos@zasfan.es a través de FormSubmit.
+   El primer envío hay que confirmarlo desde el email que manda FormSubmit a ese buzón. */
+const FORM_URL='https://formsubmit.co/ajax/acuerdos@zasfan.es';
+document.getElementById('alertForm').addEventListener('submit',async e=>{e.preventDefault();
+  const f=e.target,err=$('alertErr'),btn=$('alertBtn'),fallo=t=>{err.textContent=t;err.hidden=false};
+  err.hidden=true;
+  for(const c of [$('fClub'),$('alertEmail')]){const mal=!c.value.trim()||!c.checkValidity();c.style.borderColor=mal?'#FF6B5B':'';c.setAttribute('aria-invalid',mal);
+    if(mal){c.focus();fallo(c.id==='fClub'?'Dinos el nombre del club.':'Escribe un email válido para poder contestarte.');return}}
+  const d=Object.fromEntries(new FormData(f));
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({...d,_subject:'Propuesta para '+d.Club.trim(),_replyto:d.email,_template:'table'}),signal:AbortSignal.timeout(20000)});
+    const j=await r.json();
+    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+    $('alertBox').classList.add('done');
+  }catch(x){console.warn('Formulario:',x);fallo('No hemos podido enviar el formulario. Escríbenos a acuerdos@zasfan.es o por WhatsApp al 653 80 33 90.')}
+  finally{btn.disabled=false;btn.textContent='Quiero mi propuesta'}
+});
 </script>
 </body>
 </html>
