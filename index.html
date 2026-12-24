@@ -448,7 +448,7 @@ html{scroll-padding-top:110px}
     <div>
       <span class="tag coral"><span class="pulse"></span>Hoy en tu ciudad · 7 partidos</span>
       <h1 class="disp">El partido de tu equipo, <em>a precio de última hora.</em></h1>
-      <p class="lead">Entradas oficiales de los clubes de tu ciudad. Cuanto más se acerca el partido, menos pagas: hasta un 50 % menos en fútbol, baloncesto, balonmano, fútbol sala, voleibol y más.</p>
+      <p class="lead">Entradas oficiales de los clubes de tu ciudad. Cuanto más se acerca el partido, menos pagas: hasta un 40 % menos en fútbol, baloncesto, balonmano, fútbol sala, voleibol y más.</p>
       <div class="ctas">
         <a class="btn" href="comprar.html">Comprar entradas
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -475,16 +475,16 @@ html{scroll-padding-top:110px}
         <div class="clock"><p class="mono" id="heroClock">02:14:59</p><p class="lab">Para el salto inicial</p></div>
         <hr class="perf">
         <div class="price-row">
-          <div><p class="lab" style="color:#AEB2D6">Pabellón de la Bruma · Anillo superior</p><p style="margin-top:6px"><span class="price">21 €</span><s class="was">35 €</s></p></div>
+          <div><p class="lab" style="color:#AEB2D6">Pabellón de la Bruma · Anillo superior</p><p style="margin-top:6px"><span class="price">22 €</span><s class="was">35 €</s></p></div>
           <a class="btn light sm" href="comprar.html">Comprar</a>
         </div>
         <div class="tramos" aria-hidden="true"><span class="on"></span><span class="now"></span><span></span></div>
         <div class="tramos-lab"><span>Tramo 1</span><span>Tramo 2 · ahora</span><span>Tramo 3</span></div>
       </div>
       <div class="tiles">
-        <div class="tile"><p>Fútbol</p><p>−40 %</p></div>
-        <div class="tile"><p>Baloncesto</p><p>−40 %</p></div>
-        <div class="tile"><p>Balonmano</p><p>−50 %</p></div>
+        <div class="tile"><p>Fútbol</p><p data-dto="futbol"></p></div>
+        <div class="tile"><p>Baloncesto</p><p data-dto="baloncesto"></p></div>
+        <div class="tile"><p>Balonmano</p><p data-dto="balonmano"></p></div>
       </div>
     </div>
   </div>
@@ -511,9 +511,9 @@ html{scroll-padding-top:110px}
         </svg>
         <div class="track-head"><span class="lab">Tiempo hasta el partido</span><span class="mono" style="font-size:.8rem;color:#AEB2D6">Precio taquilla · 15 €</span></div>
         <div class="tier-btns" role="group" aria-label="Tramos de precio">
-          <button class="tier-btn" aria-pressed="false" data-t="0"><span class="mono">48 h antes</span><strong>−20 %</strong><small>Tramo 1</small></button>
-          <button class="tier-btn" aria-pressed="true" data-t="1"><span class="mono">24 h antes</span><strong>−35 %</strong><small>Tramo 2</small></button>
-          <button class="tier-btn" aria-pressed="false" data-t="2"><span class="mono">3 h antes</span><strong>−50 %</strong><small>Tramo 3</small></button>
+          <button class="tier-btn" aria-pressed="false" data-t="0"><span class="mono">48 h antes</span><strong>−13 %</strong><small>Tramo 1</small></button>
+          <button class="tier-btn" aria-pressed="true" data-t="1"><span class="mono">24 h antes</span><strong>−28 %</strong><small>Tramo 2</small></button>
+          <button class="tier-btn" aria-pressed="false" data-t="2"><span class="mono">3 h antes</span><strong>−43 %</strong><small>Tramo 3</small></button>
         </div>
         <div class="runner" aria-hidden="true">
           <span class="line"></span><span class="fill" id="runFill"></span>
@@ -526,20 +526,20 @@ html{scroll-padding-top:110px}
         <div class="art" style="background:#4B64E0">
           <svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#c-baloncesto" opacity=".55"/></svg>
           <div class="tags"><span class="tag coral">● Bajando</span><span class="tag blanco" id="exTramo">Tramo 2 de 3</span></div>
-          <span class="pct" id="exPct">−35 %</span>
+          <span class="pct" id="exPct">−28 %</span>
         </div>
         <div class="body">
           <span class="lab az">Ejemplo · Liga de baloncesto</span>
           <span class="duo" style="margin-top:4px"><img src="img/equipos/36.svg" alt="Camiseta de Marbruma Basket" width="30" height="30" style="width:30px;height:30px;object-fit:contain"><img src="img/equipos/35.svg" alt="Camiseta de Bahíalta" width="30" height="30" style="width:30px;height:30px;object-fit:contain"></span>
           <h3>Marbruma Basket vs. Bahíalta</h3>
           <p class="where">Pabellón de la Bruma · Grada lateral</p>
-          <div class="prices"><span class="now" id="exPrice">9,75 €</span><s>15 €</s></div>
+          <div class="prices"><span class="now" id="exPrice">10,75 €</span><s>15 €</s></div>
           <p class="drop mono" id="exDrop">Faltan 24 h · siguiente bajada a 3 h</p>
           <div class="foot"><span class="seats" id="exSeats">22 con descuento</span><a class="btn sm" href="comprar.html">Ver partidos</a></div>
         </div>
       </article>
     </div>
-    <p class="note">Precios y plazas de ejemplo. Los tramos y descuentos reales los fija cada club en cada partido.</p>
+    <p class="note">Precio final, con 1 € de gestión incluido. Precios y plazas de ejemplo. Los tramos y descuentos reales los fija cada club en cada partido.</p>
   </div>
 </section>
 
@@ -682,7 +682,7 @@ html{scroll-padding-top:110px}
       <details name="faq"><summary>¿Compro ya o espero a que baje más?<span class="pm" aria-hidden="true">+</span></summary><p>Depende de cuánto te importe el sitio. Cuanto más esperas, más barato, pero quedan menos entradas con descuento y las mejores zonas vuelan primero. Si es un partido grande, no esperes al último tramo.</p></details>
       <details name="faq"><summary>¿Las entradas son oficiales?<span class="pm" aria-hidden="true">+</span></summary><p>Sí, siempre. Las pone a la venta el propio club. En ZasFan no hay reventa entre usuarios.</p></details>
       <details name="faq"><summary>¿Cuándo empiezan los descuentos?<span class="pm" aria-hidden="true">+</span></summary><p>Lo decide cada club. Lo normal es que el primer tramo empiece dos días antes del partido y el último, unas horas antes.</p></details>
-      <details name="faq"><summary>¿Cuánto me puedo ahorrar?<span class="pm" aria-hidden="true">+</span></summary><p>Hasta un 50 % sobre el precio de taquilla, según el partido, la zona y el tramo. Siempre ves el precio final con gastos incluidos.</p></details>
+      <details name="faq"><summary>¿Cuánto me puedo ahorrar?<span class="pm" aria-hidden="true">+</span></summary><p>Hasta un 40 % sobre el precio de taquilla, según el partido, la zona y el tramo. Siempre ves el precio final, que ya incluye 1 € de gestión por entrada.</p></details>
       <details name="faq"><summary>¿Tengo que descargar una app?<span class="pm" aria-hidden="true">+</span></summary><p>No. ZasFan funciona desde el navegador del móvil. Si quieres, puedes añadirla a tu pantalla de inicio.</p></details>
           </div>
   </div>
@@ -724,22 +724,27 @@ html{scroll-padding-top:110px}
 </footer>
 
 
+<script src="js/zasfan-precio.js"></script>
 <script src="js/zasfan-datos.js"></script>
 <script>
 const AZ='#4B64E0',AZP='#3A50C2',MAR='#10123A';
 const SPORTS=[
-  {k:'futbol',c:'futbol',n:'Fútbol',bg:MAR,max:40,cnt:2},
-  {k:'baloncesto',n:'Baloncesto',bg:AZ,max:40,cnt:2},
-  {k:'balonmano',n:'Balonmano',bg:MAR,max:50,cnt:2},
-  {k:'futsal',n:'Fútbol sala',bg:AZP,max:45,cnt:1},
-  {k:'voleibol',n:'Voleibol',bg:MAR,max:50,cnt:1},
-  {k:'futfem',c:'futbol',n:'Fútbol femenino',bg:AZ,max:50,cnt:1},
-  {k:'hockey',n:'Hockey patines',bg:AZP,max:45,cnt:1}
+  {k:'futbol',c:'futbol',n:'Fútbol',bg:MAR},
+  {k:'baloncesto',n:'Baloncesto',bg:AZ},
+  {k:'balonmano',n:'Balonmano',bg:MAR},
+  {k:'futsal',n:'Fútbol sala',bg:AZP},
+  {k:'voleibol',n:'Voleibol',bg:MAR},
+  {k:'futfem',c:'futbol',n:'Fútbol femenino',bg:AZ},
+  {k:'hockey',n:'Hockey patines',bg:AZP}
 ];
-const TICK=[...PARTIDOS].sort((a,b)=>a.inH-b.inH).slice(0,10).map(p=>[{futbol:'Fútbol',futfem:'Fútbol femenino',futsal:'Fútbol sala',baloncesto:CLUBS[p.hk].fem?'Baloncesto femenino':'Baloncesto'}[p.s],p.h+' vs. '+p.a,p.o+' € → '+Math.round(p.o*(1-p.max/100))+' €',p.he,p.ae]);
+const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0})+' €';
+const TICK=[...PARTIDOS].sort((a,b)=>a.inH-b.inH).slice(0,10).map(p=>[{futbol:'Fútbol',futfem:'Fútbol femenino',futsal:'Fútbol sala',baloncesto:CLUBS[p.hk].fem?'Baloncesto femenino':'Baloncesto'}[p.s],p.h+' vs. '+p.a,p.o+' € → '+eur(precioFinal(r50(p.o*(1-p.max/100)))),p.he,p.ae]);
+
+/* mayor descuento real de cada deporte en el último tramo, sobre el precio final */
+const dtoMax=k=>Math.max(...[...PARTIDOS,...OTROS].filter(p=>p.s===k).flatMap(p=>ZONA_F.map(f=>descuentoReal(r50(p.o*f),precioFinal(r50(p.o*f*(1-p.max/100)))))));
+document.querySelectorAll('[data-dto]').forEach(e=>e.textContent=`−${dtoMax(e.dataset.dto)} %`);
 
 const hms=s=>{s=Math.max(0,s);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')};
-const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0})+' €';
 
 const hdr=document.querySelector('header.site'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
@@ -753,7 +758,7 @@ document.getElementById('ticker').innerHTML=tk+tk;
 
 document.getElementById('sports').innerHTML=SPORTS.map(S=>`<a class="sport" href="comprar.html?d=${S.k}">
   <svg class="c" viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g-${S.k}" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#10123A" stop-opacity="0"/><stop offset="1" stop-color="#10123A" stop-opacity=".85"/></linearGradient></defs><rect width="200" height="110" fill="${S.bg}"/><use href="#c-${S.c||S.k}" opacity=".45"/><rect width="200" height="110" fill="url(#g-${S.k})"/></svg>
-  <span class="tag coral ico">Hasta −${S.max} %</span>
+  <span class="tag coral ico">Hasta −${dtoMax(S.k)} %</span>
   <h3>${S.n}</h3><p>Ver partidos →</p></a>`).join('');
 
 let hero=2*3600+14*60+59;const hc=document.getElementById('heroClock');
@@ -762,8 +767,8 @@ setInterval(()=>{hero=hero>0?hero-1:2*3600+14*60+59;hc.textContent=hms(hero)},10
 const TIERS=[{pct:20,seats:40,lab:'Faltan 48 h · siguiente bajada a 24 h',pos:18},{pct:35,seats:22,lab:'Faltan 24 h · siguiente bajada a 3 h',pos:52},{pct:50,seats:8,lab:'Faltan 3 h · último tramo',pos:86}];
 function setTier(i){const T=TIERS[i];
   document.querySelectorAll('.tier-btn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===i));
-  document.getElementById('exPrice').textContent=eur(15*(1-T.pct/100));
-  document.getElementById('exPct').textContent='−'+T.pct+' %';
+  document.getElementById('exPrice').textContent=eur(precioFinal(15*(1-T.pct/100)));
+  document.getElementById('exPct').textContent='−'+descuentoReal(15,precioFinal(15*(1-T.pct/100)))+' %';
   document.getElementById('exTramo').textContent=`Tramo ${i+1} de 3`;
   document.getElementById('exDrop').textContent=T.lab;
   document.getElementById('exSeats').textContent=T.seats+' con descuento';

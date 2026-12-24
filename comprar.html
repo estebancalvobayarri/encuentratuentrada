@@ -629,6 +629,7 @@ body{background:var(--zf-arena)}
 <div class="toast" id="toast"></div>
 
 
+<script src="js/zasfan-precio.js"></script>
 <script src="js/zasfan-datos.js"></script>
 <script>
 const AZ='#4B64E0',AZP='#3A50C2',MAR='#10123A',COR='#FF6B5B';
@@ -637,29 +638,28 @@ const FOOT=['futbol','futfem'];
 /* inH = horas hasta el partido desde que se abre la página */
 const RAW=[
  ...PARTIDOS,
- {s:'balonmano',h:'BM Ciudad',a:'BM Costa',w:'Pabellón Norte',inH:1.2,o:12,max:50,seats:8,cap:50},
- {s:'voleibol',h:'Vóley Ciudad',a:'CV Ribera',w:'Pabellón Universitario',inH:0.7,o:8,max:50,seats:5,cap:40},
- {s:'hockey',h:'HC Ciudad',a:'CP Mar',w:'Pista Municipal',inH:6,o:9,max:45,seats:16,cap:40},
- {s:'balonmano',h:'BM Ciudad B',a:'BM Río',w:'Pabellón Norte',inH:54,o:8,max:50,seats:30,cap:40}
+ ...OTROS
 ];
 const T0=Date.now();
 const M=RAW.map((m,i)=>{const k=new Date(T0+m.inH*3600e3);k.setMinutes(Math.round(k.getMinutes()/15)*15,0,0);return {...m,id:i,ko:k}});
 const $=id=>document.getElementById(id);
 const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
-const r50=v=>Math.round(v*2)/2;
 const hm=d=>d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
 const hms=s=>{s=Math.max(0,Math.floor(s));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')};
 const hLeft=m=>(m.ko-Date.now())/3600e3;
 function tierOf(h){return h>48?0:h>24?1:h>3?2:3}
 function discOf(m,h=hLeft(m)){const t=tierOf(h);return [0,Math.round(m.max*.4),Math.round(m.max*.7),m.max][t]}
 function nextDrop(m){const h=hLeft(m),t=tierOf(h);const at=[48,24,3][t];return t>=3?null:(h-at)*3600}
-function zonesOf(m){const f=FOOT.includes(m.s);const names=f?['Tribuna','Preferencia','Gol']:['Tribuna','Lateral','Fondo'];const fac=[1.3,1,.7];
-  const parts=[.2,.45,.35];return names.map((n,i)=>({n,f:fac[i],left:Math.round(m.seats*parts[i])}))}
-function priceZ(m,z,h){return r50(m.o*z.f*(1-discOf(m,h)/100))}
+function zonesOf(m){const f=FOOT.includes(m.s);const names=f?['Tribuna','Preferencia','Gol']:['Tribuna','Lateral','Fondo'];
+  const parts=[.2,.45,.35];return names.map((n,i)=>({n,f:ZONA_F[i],left:Math.round(m.seats*parts[i])}))}
+/* precio del club en una zona y precio final que ve y paga el aficionado */
+function clubZ(m,z,h){return r50(m.o*z.f*(1-discOf(m,h)/100))}
+function priceZ(m,z,h){return precioFinal(clubZ(m,z,h))}
 /* zona más barata con sitio para el grupo (si ninguna tiene sitio, la más barata de todas) */
 function cheapZ(m){const zs=zonesOf(m);const ok=zs.filter(z=>z.left>=st.qty);return (ok.length?ok:zs).reduce((a,b)=>b.f<a.f?b:a)}
 function base(m){return priceZ(m,cheapZ(m))}
 function baseO(m){return r50(m.o*cheapZ(m).f)}
+function dtoOf(m){return descuentoReal(baseO(m),base(m))}
 function dayKey(m){const d=new Date(m.ko),t=new Date();t.setHours(0,0,0,0);const diff=Math.floor((new Date(d).setHours(0,0,0,0)-t)/864e5);return diff<=0?'hoy':diff===1?'manana':'otro'}
 function dayLabel(m){const k=dayKey(m);return k==='hoy'?'Hoy':k==='manana'?'Mañana':m.ko.toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})}
 
@@ -688,18 +688,18 @@ function visible(){
   if(st.club)L=L.filter(m=>m.hk===st.club);
   if(st.budget<60)L=L.filter(m=>base(m)<=st.budget);
   L=L.filter(m=>m.seats>=st.qty);
-  const by={time:(a,b)=>a.ko-b.ko,price:(a,b)=>base(a)-base(b),disc:(a,b)=>discOf(b)-discOf(a)}[st.sort];
+  const by={time:(a,b)=>a.ko-b.ko,price:(a,b)=>base(a)-base(b),disc:(a,b)=>dtoOf(b)-dtoOf(a)}[st.sort];
   return L.sort(by);
 }
 function courtSVG(m,op=.45){const S=SPORTS[m.s];return `<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="110" fill="${S.bg}"/><use href="#c-${S.c}" opacity="${op}"/></svg>`}
-function row(m){const d=discOf(m),nd=nextDrop(m),low=m.seats<=12;
-  const tag=d===0?'<span class="tag tinte">Aún sin descuento</span>':low?`<span class="tag marino">Últimas ${m.seats}</span>`:`<span class="tag coral">−${d} %</span>`;
+function row(m){const d=discOf(m),dto=dtoOf(m),nd=nextDrop(m),low=m.seats<=12;
+  const tag=dto===0?'<span class="tag tinte">Aún sin descuento</span>':low?`<span class="tag marino">Últimas ${m.seats}</span>`:`<span class="tag coral">−${dto} %</span>`;
   return `<button class="row-m ${st.sel===m.id?'on':''}" data-id="${m.id}">
   <span class="t">${courtSVG(m)}<b>${hm(m.ko)}</b><small>${SPORTS[m.s].n.toUpperCase()}</small></span>
   <span>${m.he?`<span class="duo">${crest(m.he,m.h,26)}${crest(m.ae,m.a,26)}${m.hk&&CLUBS[m.hk].cl?`<span style="margin-left:6px;display:inline-flex">${ligaLogo(CLUBS[m.hk],Math.round((CLUBS[m.hk].clh||28)*.7))}</span>`:''}</span>`:''}<h3>${m.h} vs. ${m.a}</h3><span class="meta">${m.hk?CLUBS[m.hk].comp+' · ':''}${m.w} · ${dayLabel(m)}</span>
   <span class="bar ${low?'low':''}" title="${m.seats} entradas con descuento"><span style="width:${Math.max(6,100-m.seats/m.cap*100)}%"></span></span>
   <span class="meta">${low?'Se está llenando':m.seats+' con descuento'}</span></span>
-  <span class="px"><span class="lab" style="font-size:.6rem">desde</span><div class="now">${eur(base(m))}</div>${d?`<s>${eur(baseO(m))}</s>`:''}
+  <span class="px"><span class="lab" style="font-size:.6rem">desde</span><div class="now">${eur(base(m))}</div>${dto?`<s>${eur(baseO(m))}</s>`:''}
   ${nd!=null&&d<m.max?`<span class="cd" data-nd="${m.id}">${d===0?'Empieza a bajar en':'Baja en'} ${hms(nd)}</span>`:'<span class="cd">Último precio</span>'}
   ${tag}</span></button>`}
 function render(){
@@ -710,7 +710,7 @@ function render(){
   else{let html='',last='';L.forEach(m=>{const dl=st.sort==='time'?dayLabel(m):'';if(dl&&dl!==last){html+=`<p class="day">${dl}</p>`;last=dl}html+=row(m)});$('list').innerHTML=html}
   renderTL();
 }
-window.resetF=()=>{st.when='todo';st.sport='all';st.budget=20;st.qty=1;$('qN').textContent=1;$('budget').value=20;$('budgetV').textContent='Todo';$('sportSel').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==='all'));render()};
+window.resetF=()=>{st.when='todo';st.sport='all';st.budget=60;st.qty=1;$('qN').textContent=1;$('budget').value=60;$('budgetV').textContent='Todo';$('sportSel').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==='all'));render()};
 $('list').addEventListener('click',e=>{const b=e.target.closest('.row-m');if(b)openM(+b.dataset.id)});
 
 /* parrilla */
@@ -735,7 +735,7 @@ function curve(m){const W=360,Hh=124,pad=22,h=hLeft(m);
   let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(m.o*(1-dv[p[1]]/100)).toFixed(1)});
   const nx=x(h),ny=y(m.o*(1-discOf(m)/100));
   const labs=[[48,'48 h','middle'],[24,'24 h','middle'],[3,'3 h','middle'],[0,'Partido','end']].map(l=>`<text x="${x(l[0])}" y="${Hh-4}" text-anchor="${l[2]}" font-family="JetBrains Mono" font-size="9" fill="#4D5070">${l[1]}</text>`).join('');
-  const prices=dv.map((v,i)=>{const xs=[54,36,13.5,1.5][i];return `<text x="${x(xs)}" y="${y(m.o*(1-v/100))-7}" text-anchor="middle" font-family="Momo Trust Display" font-weight="800" font-size="11" fill="${i===tierOf(h)?COR:'#3A50C2'}">${eur(r50(m.o*(1-v/100)))}</text>`}).join('');
+  const prices=dv.map((v,i)=>{const xs=[54,36,13.5,1.5][i];return `<text x="${x(xs)}" y="${y(m.o*(1-v/100))-7}" text-anchor="middle" font-family="Momo Trust Display" font-weight="800" font-size="11" fill="${i===tierOf(h)?COR:'#3A50C2'}">${eur(precioFinal(r50(m.o*(1-v/100))))}</text>`}).join('');
   return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Evolución del precio hasta el partido">
   <defs><clipPath id="past"><rect x="0" y="0" width="${nx}" height="${Hh}"/></clipPath></defs>
   <line x1="${pad}" y1="${Hh-18}" x2="${W-pad}" y2="${Hh-18}" stroke="#E3E1DA"/>
@@ -744,11 +744,11 @@ function curve(m){const W=360,Hh=124,pad=22,h=hLeft(m);
   <line x1="${nx}" y1="10" x2="${nx}" y2="${Hh-18}" stroke="${COR}" stroke-width="1.5"/>
   <circle cx="${nx}" cy="${ny}" r="6" fill="${COR}" stroke="#fff" stroke-width="2"/>
   <text x="${nx+(nx>W-70?-6:6)}" y="${Hh-24}" text-anchor="${nx>W-70?'end':'start'}" font-family="Inter" font-weight="700" font-size="9" fill="${COR}" letter-spacing="1">AHORA</text>${labs}</svg>`}
-function meter(m){const nd=nextDrop(m),d=discOf(m);
+function meter(m,z){const nd=nextDrop(m),d=discOf(m),dto=descuentoReal(r50(m.o*z.f),priceZ(m,z));
   if(m.seats<=12)return {c:'buy',t:'Compra ya',s:`Quedan ${m.seats} entradas con descuento y se están yendo rápido.`,i:'⚡'};
   if(d===0)return {c:'wait',t:'Mejor espera',s:`Empieza a bajar en ${hms(nd)}. Te avisamos si quieres.`,i:'⏳'};
   if(nd!=null&&nd<5400&&m.seats>25)return {c:'wait',t:'Puedes esperar un poco',s:`En ${Math.ceil(nd/60)} min baja al siguiente tramo y aún quedan ${m.seats}.`,i:'⏳'};
-  return {c:'ok',t:'Buen momento para comprar',s:`Ya tienes un −${d} % y hay sitio para ${st.qty>1?'ir juntos':'elegir zona'}.`,i:'👍'}}
+  return {c:'ok',t:'Buen momento para comprar',s:`${dto?`Ya tienes un −${dto} %`:'El precio ya está bajando'} y hay sitio para ${st.qty>1?'ir juntos':'elegir zona'}.`,i:'👍'}}
 
 /* panel */
 const panel=$('panel');
@@ -757,7 +757,7 @@ function emptyPanel(){panel.innerHTML=`<div class="p-empty"><svg width="64" heig
 function openM(id){st.sel=id;const m=M.find(x=>x.id===id);const zs=zonesOf(m);st.zone=zs.findIndex(z=>z.n===cheapZ(m).n);if(zs[st.zone].left<st.qty)st.zone=zs.findIndex(z=>z.left>=st.qty);if(st.zone<0)st.zone=1;
   drawPanel(m);render();panel.classList.add('open');$('scrim').classList.add('show');
   if(innerWidth>=1080)panel.scrollTop=0}
-function drawPanel(m){const zs=zonesOf(m),z=zs[st.zone],pz=priceZ(m,z),tot=pz*st.qty,save=(r50(m.o*z.f)-pz)*st.qty,me=meter(m);
+function drawPanel(m){const zs=zonesOf(m),z=zs[st.zone],pz=priceZ(m,z),tot=pz*st.qty,save=(r50(m.o*z.f)-pz)*st.qty,me=meter(m,z);
   panel.innerHTML=`<div class="p-head">${courtSVG(m,.6).replace('<svg','<svg class="c"')}
     <button class="p-close" aria-label="Cerrar" id="pClose">✕</button>
     <span class="tag coral">${SPORTS[m.s].n} · ${dayLabel(m)} ${hm(m.ko)}</span>${m.he?`<br><span class="duo">${crest(m.he,m.h,44)}<i>VS</i>${crest(m.ae,m.a,44)}</span>`:''}<h2>${m.h} vs. ${m.a}</h2><p>${m.hk&&CLUBS[m.hk].cl?`<span style="display:inline-flex;background:#fff;border-radius:6px;padding:3px 7px;margin:4px 8px 4px 0;vertical-align:middle">${ligaLogo(CLUBS[m.hk],Math.round((CLUBS[m.hk].clh||28)*.7))}</span>`:''}${m.hk?CLUBS[m.hk].comp+' · ':''}${m.w}${m.hk?' · '+CLUBS[m.hk].ciudad:' · [Dirección]'}</p></div>
@@ -768,7 +768,7 @@ function drawPanel(m){const zs=zonesOf(m),z=zs[st.zone],pz=priceZ(m,z),tot=pz*st
   <div class="p-sec"><span class="lab">1 · Elige zona</span><div class="zones2">${zs.map((q,i)=>{const off=q.left<st.qty;return `<label class="zone2 ${i===st.zone?'on':''} ${off?'off':''}"><input type="radio" name="z" value="${i}" ${i===st.zone?'checked':''} ${off?'disabled':''}><span><span class="zn">${q.n}</span><br><span class="zl">${off?'No quedan '+st.qty+' juntas':q.left+' libres'}</span></span><span class="zp">${eur(priceZ(m,q))}</span></label>`}).join('')}</div></div>
   <div class="p-sec qtyrow"><span><span class="lab">2 · Cuántas</span><br><span class="small">${st.qty>1?'Os sentaréis juntos':'Una entrada'}</span></span><span class="stepper"><button id="pm" aria-label="Una menos">−</button><b>${st.qty}</b><button id="pp" aria-label="Una más">+</button></span></div>
   <div class="p-sec"><span class="lab">3 · Paga</span>
-    <div class="total" style="margin-top:10px"><span><span class="big">${eur(tot)}</span><br><span class="small">${st.qty} × ${eur(pz)} · precio final, sin gastos ocultos</span></span>${save>0?`<span class="save">Ahorras ${eur(save)}</span>`:''}</div>
+    <div class="total" style="margin-top:10px"><span><span class="big">${eur(tot)}</span><br><span class="small">${st.qty} × ${eur(pz)} · precio final, gastos de gestión incluidos</span><br><span class="small" style="font-size:.8rem">Cada una: entrada ${eur(clubZ(m,z))} + gestión ${eur(GESTION)}, IVA incluido</span></span>${save>0?`<span class="save" style="white-space:nowrap">Ahorras ${eur(save)}</span>`:''}</div>
     <div class="pay"><div class="opts" role="group" aria-label="Forma de pago">${[['bizum','Bizum'],['wallet','Apple / Google Pay'],['card','Tarjeta']].map(p=>`<button class="opt" data-p="${p[0]}" aria-pressed="${st.pay===p[0]}">${p[1]}</button>`).join('')}</div>
     <button class="btn block" id="payBtn" style="padding:16px">Pagar ${eur(tot)} con ${{bizum:'Bizum',wallet:'el móvil',card:'tarjeta'}[st.pay]}</button>
     <p class="small" style="font-size:.74rem;text-align:center">Entradas oficiales de ${m.h}. Demo: no se cobra nada.</p></div></div>`;
@@ -804,7 +804,7 @@ window.toast=toast;
 
 /* sorpréndeme: mejor relación descuento/precio en las próximas horas */
 $('surprise').onclick=()=>{let L=M.filter(m=>hLeft(m)>0&&hLeft(m)<12&&m.seats>=st.qty&&base(m)<=st.budget);if(!L.length)L=M.filter(m=>hLeft(m)>0&&m.seats>=st.qty);
-  L.sort((a,b)=>(discOf(b)-discOf(a))||(base(a)-base(b)));const pick=L[Math.floor(Math.random()*Math.min(3,L.length))];
+  L.sort((a,b)=>(dtoOf(b)-dtoOf(a))||(base(a)-base(b)));const pick=L[Math.floor(Math.random()*Math.min(3,L.length))];
   st.when='todo';st.sport='all';$('sportSel').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==='all'));openM(pick.id);
   const r=document.querySelector(`.row-m[data-id="${pick.id}"]`);if(r){r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('flash')}
   toast(`¡Zas! ${SPORTS[pick.s].n} a ${eur(base(pick))}: ${pick.h} vs. ${pick.a}`)};

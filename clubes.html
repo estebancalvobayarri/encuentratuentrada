@@ -597,7 +597,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div class="res">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="lab">Tus tramos de precio</span><span class="tag tinte">Ejemplo</span></div>
         <table>
-          <thead><tr><th>Tramo</th><th>Empieza</th><th>Descuento</th><th>Precio</th></tr></thead>
+          <thead><tr><th>Tramo</th><th>Rebaja</th><th>Tu precio</th><th>En la web</th></tr></thead>
           <tbody id="tBody"></tbody>
         </table>
         <div class="floor"><span>Precio mínimo garantizado</span><b class="mono" id="vFloor">7,50 €</b></div>
@@ -605,7 +605,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
           <div><span class="lab">Ingresos extra estimados</span><b id="vRev">—</b></div>
           <div><span class="lab">Asientos que se llenan</span><b id="vFill">—</b></div>
         </div>
-        <p class="small" style="margin-top:14px;font-size:.8rem">Calculado con el precio medio de los tres tramos, antes de la comisión de ZasFan, que es del 15 %.</p>
+        <p class="small" style="margin-top:14px;font-size:.8rem">Calculado con el precio medio de los tres tramos, antes de la comisión de ZasFan, que es del 15 %. «En la web» es lo que paga el aficionado: tu precio más 1 € de gestión por entrada.</p>
       </div>
     </div>
   </div>
@@ -663,7 +663,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <details name="faq"><summary>¿Quién cobra y cuándo?<span class="pm" aria-hidden="true">+</span></summary><p>El aficionado paga en ZasFan y tú recibes la liquidación del partido, descontada nuestra comisión, en las 48 horas siguientes al partido.</p></details>
       <details name="faq"><summary>¿Cómo entran al campo o al pabellón?<span class="pm" aria-hidden="true">+</span></summary><p>Con una entrada oficial en el móvil y un código QR, por el acceso que tú indiques. Te damos la lista de entradas vendidas para tu control de acceso.</p></details>
       <details name="faq"><summary>¿Puedo cambiar el cupo o parar la venta?<span class="pm" aria-hidden="true">+</span></summary><p>Sí, en cualquier momento antes del partido. Las entradas ya vendidas se respetan.</p></details>
-      <details name="faq"><summary>¿Qué cuesta?<span class="pm" aria-hidden="true">+</span></summary><p>No hay coste de alta ni cuota fija. Solo una comisión del 15 % por entrada vendida. Si no se vende, no pagas nada.</p></details>
+      <details name="faq"><summary>¿Qué cuesta?<span class="pm" aria-hidden="true">+</span></summary><p>No hay coste de alta ni cuota fija. Solo una comisión del 15 % por entrada vendida. Si no se vende, no pagas nada. El aficionado paga además 1 € de gestión por entrada, ya incluido en el precio que ve. Ese euro es de ZasFan y no sale de tu parte.</p></details>
       <details name="faq"><summary>¿Qué datos recibo de los compradores?<span class="pm" aria-hidden="true">+</span></summary><p>Cuántos compran, cuándo y en qué zona. Los datos de contacto, solo de quien acepte recibir comunicaciones de tu club.</p></details>
     </div>
   </div>
@@ -721,6 +721,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 </footer>
 
 
+<script src="js/zasfan-precio.js"></script>
 <script>
 const hdr=document.querySelector('header.site'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
@@ -731,7 +732,7 @@ function calc(){
   const seats=+$('rSeats').value,price=+$('rPrice').value,max=+$('rMax').value,sell=+$('rSell').value;
   $('vSeats').textContent=seats;$('vPrice').textContent=eur(price);$('vMax').textContent=max+' %';$('vSell').textContent=sell+' %';
   const tiers=[['Tramo 1','48 h antes',Math.round(max*0.4)],['Tramo 2','24 h antes',Math.round(max*0.7)],['Tramo 3','3 h antes',max]];
-  $('tBody').innerHTML=tiers.map(t=>{const p=Math.round(price*(1-t[2]/100)*100)/100;return `<tr><td><b>${t[0]}</b></td><td class="mono">${t[1]}</td><td class="mono">−${t[2]} %</td><td><b>${eur(p)}</b></td></tr>`}).join('');
+  $('tBody').innerHTML=tiers.map(t=>{const p=Math.round(price*(1-t[2]/100)*100)/100;return `<tr><td><b style="white-space:nowrap">${t[0]}</b><br><span class="mono" style="font-size:.8rem;white-space:nowrap">${t[1]}</span></td><td class="mono">−${t[2]} %</td><td style="white-space:nowrap"><b>${eur(p)}</b></td><td style="white-space:nowrap">${eur(precioFinal(p))}</td></tr>`}).join('');
   $('vFloor').textContent=eur(Math.round(price*(1-max/100)*100)/100);
   const avg=tiers.reduce((a,t)=>a+price*(1-t[2]/100),0)/3,sold=Math.round(seats*sell/100);
   $('vRev').textContent=eur(Math.round(avg*sold));$('vFill').textContent='+'+sold;
