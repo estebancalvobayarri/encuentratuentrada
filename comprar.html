@@ -595,7 +595,7 @@ body{background:var(--zf-arena)}
   <div class="filters2">
     <div class="wrap">
       <div class="seg" role="group" aria-label="Cuándo" id="when">
-        <button aria-pressed="true" data-w="hoy">Hoy</button><button aria-pressed="false" data-w="manana">Mañana</button><button aria-pressed="false" data-w="todo">Esta semana</button>
+        <button aria-pressed="true" data-w="hoy">Hoy</button><button aria-pressed="false" data-w="manana">Mañana</button><button aria-pressed="false" data-w="todo">Próximas 48 h</button>
       </div>
       <div class="fbox"><span class="lab">Vamos</span><span class="stepper"><button id="qMinus" aria-label="Una persona menos">−</button><b id="qN">2</b><button id="qPlus" aria-label="Una persona más">+</button></span></div>
       <div class="fbox"><span class="lab">Hasta</span><input type="range" id="budget" min="5" max="60" value="60" aria-label="Precio máximo por entrada"><b class="mono" id="budgetV" style="min-width:44px">20 €</b></div>
@@ -613,6 +613,7 @@ body{background:var(--zf-arena)}
     <div class="shop">
       <section aria-label="Partidos">
         <div class="list-head"><p class="small"><b id="count">0</b> <span id="countW">partidos</span> para ti</p><p class="small" id="perHint"></p></div>
+        <p class="small" style="margin:-4px 0 12px;font-size:.8rem">El descuento se aplica a la entrada. El precio que ves es el final y ya incluye 1 € de gestión.</p>
         <div id="list"></div>
       </section>
       <div class="scrim" id="scrim"></div>
@@ -647,26 +648,28 @@ const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigi
 const hm=d=>d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
 const hms=s=>{s=Math.max(0,Math.floor(s));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')};
 const hLeft=m=>(m.ko-Date.now())/3600e3;
-function tierOf(h){return h>48?0:h>24?1:h>3?2:3}
-function discOf(m,h=hLeft(m)){const t=tierOf(h);return [0,Math.round(m.max*.4),Math.round(m.max*.7),m.max][t]}
-function nextDrop(m){const h=hLeft(m),t=tierOf(h);const at=[48,24,3][t];return t>=3?null:(h-at)*3600}
+const discOf=m=>dtoDe(hLeft(m));
+const enVenta=m=>hLeft(m)>0&&tramoDe(hLeft(m))>=0&&zonesOf(m).length>0;
+function nextDrop(m){const h=hLeft(m),s=TRAMOS[tramoDe(h)+1];return s?(h-s.h)*3600:null}
+/* zonas a la venta: solo las que cuestan menos que en taquilla con la gestión incluida */
 function zonesOf(m){const f=FOOT.includes(m.s);const names=f?['Tribuna','Preferencia','Gol']:['Tribuna','Lateral','Fondo'];
-  const parts=[.2,.45,.35];return names.map((n,i)=>({n,f:ZONA_F[i],left:Math.round(m.seats*parts[i])}))}
+  const parts=[.2,.45,.35];return names.map((n,i)=>({n,f:ZONA_F[i],left:Math.round(m.seats*parts[i])})).filter(z=>priceZ(m,z)<baseZ(m,z))}
+const libres=m=>zonesOf(m).reduce((a,z)=>a+z.left,0);
+const baseZ=(m,z)=>r50(m.o*z.f);
 /* precio del club en una zona y precio final que ve y paga el aficionado */
-function clubZ(m,z,h){return r50(m.o*z.f*(1-discOf(m,h)/100))}
-function priceZ(m,z,h){return precioFinal(clubZ(m,z,h))}
+function clubZ(m,z){return precioClub(baseZ(m,z),discOf(m))}
+function priceZ(m,z){return precioFinal(clubZ(m,z))}
 /* zona más barata con sitio para el grupo (si ninguna tiene sitio, la más barata de todas) */
 function cheapZ(m){const zs=zonesOf(m);const ok=zs.filter(z=>z.left>=st.qty);return (ok.length?ok:zs).reduce((a,b)=>b.f<a.f?b:a)}
 function base(m){return priceZ(m,cheapZ(m))}
-function baseO(m){return r50(m.o*cheapZ(m).f)}
-function dtoOf(m){return descuentoReal(baseO(m),base(m))}
+function baseO(m){return baseZ(m,cheapZ(m))}
 function dayKey(m){const d=new Date(m.ko),t=new Date();t.setHours(0,0,0,0);const diff=Math.floor((new Date(d).setHours(0,0,0,0)-t)/864e5);return diff<=0?'hoy':diff===1?'manana':'otro'}
 function dayLabel(m){const k=dayKey(m);return k==='hoy'?'Hoy':k==='manana'?'Mañana':m.ko.toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})}
 
 /* estado */
 const params=new URLSearchParams(location.search);
 const st={when:'hoy',qty:2,budget:60,sort:'time',sport:params.get('d')||'all',club:CLUBS[params.get('club')]?params.get('club'):null,sel:null,zone:1,pay:'bizum',mine:[]};
-if(st.sport!=='all'&&!M.some(m=>m.s===st.sport&&dayKey(m)==='hoy'))st.when='todo';
+if(st.sport!=='all'&&!M.some(m=>m.s===st.sport&&enVenta(m)&&dayKey(m)==='hoy'))st.when='todo';
 
 /* deportes */
 if(st.club){st.when='todo';const c=CLUBS[st.club];$('clubFilter').innerHTML=`<span class="club-filter">${crest(c.e,c.n,30)}Partidos de ${c.n}<a href="comprar.html">Ver todos ✕</a></span>`}
@@ -682,31 +685,31 @@ $('budgetV').textContent='Todo';
 $('sort').onchange=e=>{st.sort=e.target.value;render()};
 
 function visible(){
-  let L=M.filter(m=>hLeft(m)>0);
+  let L=M.filter(enVenta);
   if(st.when!=='todo')L=L.filter(m=>dayKey(m)===st.when);
   if(st.sport!=='all')L=L.filter(m=>m.s===st.sport);
   if(st.club)L=L.filter(m=>m.hk===st.club);
   if(st.budget<60)L=L.filter(m=>base(m)<=st.budget);
-  L=L.filter(m=>m.seats>=st.qty);
-  const by={time:(a,b)=>a.ko-b.ko,price:(a,b)=>base(a)-base(b),disc:(a,b)=>dtoOf(b)-dtoOf(a)}[st.sort];
+  L=L.filter(m=>zonesOf(m).some(z=>z.left>=st.qty));
+  const by={time:(a,b)=>a.ko-b.ko,price:(a,b)=>base(a)-base(b),disc:(a,b)=>discOf(b)-discOf(a)}[st.sort];
   return L.sort(by);
 }
 function courtSVG(m,op=.45){const S=SPORTS[m.s];return `<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="110" fill="${S.bg}"/><use href="#c-${S.c}" opacity="${op}"/></svg>`}
-function row(m){const d=discOf(m),dto=dtoOf(m),nd=nextDrop(m),low=m.seats<=12;
-  const tag=dto===0?'<span class="tag tinte">Aún sin descuento</span>':low?`<span class="tag marino">Últimas ${m.seats}</span>`:`<span class="tag coral">−${dto} %</span>`;
+function row(m){const d=discOf(m),nd=nextDrop(m),n=libres(m),low=n<=12;
+  const tag=`<span class="tag coral">Entrada −${d} %</span>`;
   return `<button class="row-m ${st.sel===m.id?'on':''}" data-id="${m.id}">
   <span class="t">${courtSVG(m)}<b>${hm(m.ko)}</b><small>${SPORTS[m.s].n.toUpperCase()}</small></span>
   <span>${m.he?`<span class="duo">${crest(m.he,m.h,26)}${crest(m.ae,m.a,26)}${m.hk&&CLUBS[m.hk].cl?`<span style="margin-left:6px;display:inline-flex">${ligaLogo(CLUBS[m.hk],Math.round((CLUBS[m.hk].clh||28)*.7))}</span>`:''}</span>`:''}<h3>${m.h} vs. ${m.a}</h3><span class="meta">${m.hk?CLUBS[m.hk].comp+' · ':''}${m.w} · ${dayLabel(m)}</span>
-  <span class="bar ${low?'low':''}" title="${m.seats} entradas con descuento"><span style="width:${Math.max(6,100-m.seats/m.cap*100)}%"></span></span>
-  <span class="meta">${low?'Se está llenando':m.seats+' con descuento'}</span></span>
-  <span class="px"><span class="lab" style="font-size:.6rem">desde</span><div class="now">${eur(base(m))}</div>${dto?`<s>${eur(baseO(m))}</s>`:''}
-  ${nd!=null&&d<m.max?`<span class="cd" data-nd="${m.id}">${d===0?'Empieza a bajar en':'Baja en'} ${hms(nd)}</span>`:'<span class="cd">Último precio</span>'}
+  <span class="bar ${low?'low':''}" title="${n} entradas con descuento"><span style="width:${Math.max(6,100-n/m.cap*100)}%"></span></span>
+  <span class="meta">${low?`Últimas ${n} entradas`:n+' con descuento'}</span></span>
+  <span class="px"><span class="lab" style="font-size:.6rem">desde</span><div class="now">${eur(base(m))}</div><s>${eur(baseO(m))}</s>
+  ${nd!=null?`<span class="cd" data-nd="${m.id}">Baja en ${hms(nd)}</span>`:'<span class="cd">Último precio</span>'}
   ${tag}</span></button>`}
 function render(){
   syncWhen();
   const L=visible();$('count').textContent=L.length;$('countW').textContent=L.length===1?'partido':'partidos';
   $('perHint').textContent=st.qty>1?`Precios por persona · ${st.qty} entradas juntas`:'';
-  if(!L.length){$('list').innerHTML=`<div class="empty"><p class="h3" style="color:var(--zf-marino)">No hay partidos con esos filtros</p><p style="margin-top:6px">Prueba con otro día, más presupuesto o menos personas.</p><button class="btn sm" style="margin-top:14px" onclick="resetF()">Quitar filtros</button></div>`}
+  if(!L.length){$('list').innerHTML=`<div class="empty"><p class="h3" style="color:var(--zf-marino)">No hay partidos con esos filtros</p><p style="margin-top:6px">Las entradas salen a la venta 48 horas antes de cada partido. Prueba con otro deporte, más presupuesto o menos personas.</p><button class="btn sm" style="margin-top:14px" onclick="resetF()">Quitar filtros</button></div>`}
   else{let html='',last='';L.forEach(m=>{const dl=st.sort==='time'?dayLabel(m):'';if(dl&&dl!==last){html+=`<p class="day">${dl}</p>`;last=dl}html+=row(m)});$('list').innerHTML=html}
   renderTL();
 }
@@ -718,7 +721,7 @@ function renderTL(){const H=8,now=Date.now(),start=new Date(now);start.setMinute
   const px=t=>((t-start)/span*100);
   let h='';for(let i=0;i<=H;i++){const t=new Date(+start+i*3600e3);h+=`<span class="hr" style="left:${px(+t)}%"><span>${hm(t)}</span></span>`}
   h+=`<span class="now" style="left:${px(now)}%"><span>AHORA</span></span>`;
-  const L=M.filter(m=>m.ko>now&&m.ko-start<span);const lanes=[];
+  const L=M.filter(m=>enVenta(m)&&m.ko-start<span);const lanes=[];
   L.sort((a,b)=>a.ko-b.ko).forEach(m=>{const x=px(+m.ko);let lane=lanes.findIndex(e=>x>e+19);if(lane<0){lane=lanes.length;lanes.push(0)}lanes[lane]=x;
     const vis=visible().some(v=>v.id===m.id);
     h+=`<button class="pill ${st.sel===m.id?'on':''}" data-id="${m.id}" style="left:${x}%;top:${8+lane*32}px;background:${SPORTS[m.s].bg===MAR?AZP:SPORTS[m.s].bg};opacity:${vis?1:.35}" title="${m.h} vs. ${m.a}"><b>${eur(base(m))}</b>${SPORTS[m.s].n}</button>`});
@@ -727,15 +730,15 @@ $('tl').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)open
 
 /* curva de precio */
 function curve(m){const W=360,Hh=124,pad=22,h=hLeft(m);
-  const seg=[[60,48,.12],[48,24,.3],[24,3,.33],[3,0,.25]];
-  const x=t=>{t=Math.min(60,Math.max(0,t));let acc=0;for(const [a,b,w] of seg){if(t<=a&&t>=b)return pad+(acc+(a-t)/(a-b)*w)*(W-pad*2);acc+=w}return W-pad};
-  const y=p=>16+(1-p/m.o)/(m.max/100)*(Hh-56);
-  const dv=[0,Math.round(m.max*.4),Math.round(m.max*.7),m.max];
-  const pts=[[60,0],[48,0],[48,1],[24,1],[24,2],[3,2],[3,3],[0,3]];
+  const dv=TRAMOS.map(t=>t.d),dmax=dv[dv.length-1];
+  const seg=[[48,24,.36],[24,3,.38],[3,0,.26]];
+  const x=t=>{t=Math.min(48,Math.max(0,t));let acc=0;for(const [a,b,w] of seg){if(t<=a&&t>=b)return pad+(acc+(a-t)/(a-b)*w)*(W-pad*2);acc+=w}return W-pad};
+  const y=p=>20+((1-p/m.o)*100-dv[0])/(dmax-dv[0])*(Hh-60);
+  const pts=[[48,0],[24,0],[24,1],[3,1],[3,2],[0,2]];
   let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(m.o*(1-dv[p[1]]/100)).toFixed(1)});
   const nx=x(h),ny=y(m.o*(1-discOf(m)/100));
-  const labs=[[48,'48 h','middle'],[24,'24 h','middle'],[3,'3 h','middle'],[0,'Partido','end']].map(l=>`<text x="${x(l[0])}" y="${Hh-4}" text-anchor="${l[2]}" font-family="JetBrains Mono" font-size="9" fill="#4D5070">${l[1]}</text>`).join('');
-  const prices=dv.map((v,i)=>{const xs=[54,36,13.5,1.5][i];return `<text x="${x(xs)}" y="${y(m.o*(1-v/100))-7}" text-anchor="middle" font-family="Momo Trust Display" font-weight="800" font-size="11" fill="${i===tierOf(h)?COR:'#3A50C2'}">${eur(precioFinal(r50(m.o*(1-v/100))))}</text>`}).join('');
+  const labs=[[48,'48 h','start'],[24,'24 h','middle'],[3,'3 h','middle'],[0,'Partido','end']].map(l=>`<text x="${x(l[0])}" y="${Hh-4}" text-anchor="${l[2]}" font-family="JetBrains Mono" font-size="9" fill="#4D5070">${l[1]}</text>`).join('');
+  const prices=dv.map((v,i)=>{const xs=[36,13.5,1.5][i];if(precioFinal(precioClub(m.o,v))>=m.o)return '';return `<text x="${x(xs)}" y="${y(m.o*(1-v/100))-7}" text-anchor="middle" font-family="Momo Trust Display" font-weight="800" font-size="11" fill="${i===tramoDe(h)?COR:'#3A50C2'}">${eur(precioFinal(precioClub(m.o,v)))}</text>`}).join('');
   return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Evolución del precio hasta el partido">
   <defs><clipPath id="past"><rect x="0" y="0" width="${nx}" height="${Hh}"/></clipPath></defs>
   <line x1="${pad}" y1="${Hh-18}" x2="${W-pad}" y2="${Hh-18}" stroke="#E3E1DA"/>
@@ -744,31 +747,30 @@ function curve(m){const W=360,Hh=124,pad=22,h=hLeft(m);
   <line x1="${nx}" y1="10" x2="${nx}" y2="${Hh-18}" stroke="${COR}" stroke-width="1.5"/>
   <circle cx="${nx}" cy="${ny}" r="6" fill="${COR}" stroke="#fff" stroke-width="2"/>
   <text x="${nx+(nx>W-70?-6:6)}" y="${Hh-24}" text-anchor="${nx>W-70?'end':'start'}" font-family="Inter" font-weight="700" font-size="9" fill="${COR}" letter-spacing="1">AHORA</text>${labs}</svg>`}
-function meter(m,z){const nd=nextDrop(m),d=discOf(m),dto=descuentoReal(r50(m.o*z.f),priceZ(m,z));
-  if(m.seats<=12)return {c:'buy',t:'Compra ya',s:`Quedan ${m.seats} entradas con descuento y se están yendo rápido.`,i:'⚡'};
-  if(d===0)return {c:'wait',t:'Mejor espera',s:`Empieza a bajar en ${hms(nd)}. Te avisamos si quieres.`,i:'⏳'};
-  if(nd!=null&&nd<5400&&m.seats>25)return {c:'wait',t:'Puedes esperar un poco',s:`En ${Math.ceil(nd/60)} min baja al siguiente tramo y aún quedan ${m.seats}.`,i:'⏳'};
-  return {c:'ok',t:'Buen momento para comprar',s:`${dto?`Ya tienes un −${dto} %`:'El precio ya está bajando'} y hay sitio para ${st.qty>1?'ir juntos':'elegir zona'}.`,i:'👍'}}
+function meter(m){const nd=nextDrop(m),n=libres(m);
+  if(n<=12)return {c:'buy',t:'Compra ya',s:`Quedan ${n} entradas con descuento y se están yendo rápido.`,i:'⚡'};
+  if(nd!=null&&nd<5400&&n>25)return {c:'wait',t:'Puedes esperar un poco',s:`En ${Math.ceil(nd/60)} min baja al siguiente tramo y aún quedan ${n}.`,i:'⏳'};
+  return {c:'ok',t:'Buen momento para comprar',s:`Ya tienes un ${discOf(m)} % de descuento en la entrada y hay sitio para ${st.qty>1?'ir juntos':'elegir zona'}.`,i:'👍'}}
 
 /* panel */
 const panel=$('panel');
 function emptyPanel(){panel.innerHTML=`<div class="p-empty"><svg width="64" height="64" viewBox="0 0 48 48" style="margin:0 auto" aria-hidden="true"><use href="#tk" fill="#E6E9FB"/><use href="#bt" fill="#4B64E0" transform="translate(24 24) scale(0.62) translate(-24 -24)"/></svg>
   <p class="h3" style="margin-top:14px">Elige un partido</p><p class="small" style="margin-top:6px">Aquí verás cómo va a bajar el precio, si te conviene comprar ya y podrás pagar en un toque.</p></div>`}
-function openM(id){st.sel=id;const m=M.find(x=>x.id===id);const zs=zonesOf(m);st.zone=zs.findIndex(z=>z.n===cheapZ(m).n);if(zs[st.zone].left<st.qty)st.zone=zs.findIndex(z=>z.left>=st.qty);if(st.zone<0)st.zone=1;
+function openM(id){st.sel=id;const m=M.find(x=>x.id===id);const zs=zonesOf(m);st.zone=zs.findIndex(z=>z.n===cheapZ(m).n);if(zs[st.zone].left<st.qty)st.zone=zs.findIndex(z=>z.left>=st.qty);if(st.zone<0)st.zone=0;
   drawPanel(m);render();panel.classList.add('open');$('scrim').classList.add('show');
   if(innerWidth>=1080)panel.scrollTop=0}
-function drawPanel(m){const zs=zonesOf(m),z=zs[st.zone],pz=priceZ(m,z),tot=pz*st.qty,save=(r50(m.o*z.f)-pz)*st.qty,me=meter(m,z);
+function drawPanel(m){const zs=zonesOf(m),z=zs[st.zone],pz=priceZ(m,z),tot=pz*st.qty,save=(baseZ(m,z)-pz)*st.qty,me=meter(m);
   panel.innerHTML=`<div class="p-head">${courtSVG(m,.6).replace('<svg','<svg class="c"')}
     <button class="p-close" aria-label="Cerrar" id="pClose">✕</button>
     <span class="tag coral">${SPORTS[m.s].n} · ${dayLabel(m)} ${hm(m.ko)}</span>${m.he?`<br><span class="duo">${crest(m.he,m.h,44)}<i>VS</i>${crest(m.ae,m.a,44)}</span>`:''}<h2>${m.h} vs. ${m.a}</h2><p>${m.hk&&CLUBS[m.hk].cl?`<span style="display:inline-flex;background:#fff;border-radius:6px;padding:3px 7px;margin:4px 8px 4px 0;vertical-align:middle">${ligaLogo(CLUBS[m.hk],Math.round((CLUBS[m.hk].clh||28)*.7))}</span>`:''}${m.hk?CLUBS[m.hk].comp+' · ':''}${m.w}${m.hk?' · '+CLUBS[m.hk].ciudad:' · [Dirección]'}</p></div>
   <div class="p-sec"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span class="lab" style="white-space:nowrap">Así va el precio · ${z.n}</span><span class="mono small" style="font-size:.72rem;text-align:right" data-nd="${m.id}" data-long="1"></span></div>
-    <div class="curve">${curve({...m,o:m.o*z.f})}</div>
+    <div class="curve">${curve({...m,o:baseZ(m,z)})}</div>
     <div class="meter ${me.c}"><span class="ic" aria-hidden="true">${me.i}</span><span><b>${me.t}</b>${me.s}</span></div>
-    <div class="watch"><span>Avísame si baja de</span><input type="number" min="1" step=".5" value="${Math.max(1,pz-1)}" id="wv" aria-label="Precio objetivo"><span>€</span><button id="wBtn">Activar aviso</button></div></div>
+    <div class="watch"><span>Avísame si baja de</span><input type="number" min="1" step=".5" value="${Math.max(1,Math.floor(pz-1))}" id="wv" aria-label="Precio objetivo"><span>€</span><button id="wBtn">Activar aviso</button></div></div>
   <div class="p-sec"><span class="lab">1 · Elige zona</span><div class="zones2">${zs.map((q,i)=>{const off=q.left<st.qty;return `<label class="zone2 ${i===st.zone?'on':''} ${off?'off':''}"><input type="radio" name="z" value="${i}" ${i===st.zone?'checked':''} ${off?'disabled':''}><span><span class="zn">${q.n}</span><br><span class="zl">${off?'No quedan '+st.qty+' juntas':q.left+' libres'}</span></span><span class="zp">${eur(priceZ(m,q))}</span></label>`}).join('')}</div></div>
   <div class="p-sec qtyrow"><span><span class="lab">2 · Cuántas</span><br><span class="small">${st.qty>1?'Os sentaréis juntos':'Una entrada'}</span></span><span class="stepper"><button id="pm" aria-label="Una menos">−</button><b>${st.qty}</b><button id="pp" aria-label="Una más">+</button></span></div>
   <div class="p-sec"><span class="lab">3 · Paga</span>
-    <div class="total" style="margin-top:10px"><span><span class="big">${eur(tot)}</span><br><span class="small">${st.qty} × ${eur(pz)} · precio final, gastos de gestión incluidos</span><br><span class="small" style="font-size:.8rem">Cada una: entrada ${eur(clubZ(m,z))} + gestión ${eur(GESTION)}, IVA incluido</span></span>${save>0?`<span class="save" style="white-space:nowrap">Ahorras ${eur(save)}</span>`:''}</div>
+    <div class="total" style="margin-top:10px"><span><span class="big">${eur(tot)}</span><br><span class="small">${st.qty} × ${eur(pz)} · precio final, gastos de gestión incluidos</span><br><span class="small" style="font-size:.8rem">Cada una: entrada ${eur(clubZ(m,z))} (−${discOf(m)} %) + gestión ${eur(GESTION)}, IVA incluido</span></span>${save>0?`<span class="save" style="white-space:nowrap">Ahorras ${eur(save)}</span>`:''}</div>
     <div class="pay"><div class="opts" role="group" aria-label="Forma de pago">${[['bizum','Bizum'],['wallet','Apple / Google Pay'],['card','Tarjeta']].map(p=>`<button class="opt" data-p="${p[0]}" aria-pressed="${st.pay===p[0]}">${p[1]}</button>`).join('')}</div>
     <button class="btn block" id="payBtn" style="padding:16px">Pagar ${eur(tot)} con ${{bizum:'Bizum',wallet:'el móvil',card:'tarjeta'}[st.pay]}</button>
     <p class="small" style="font-size:.74rem;text-align:center">Entradas oficiales de ${m.h}. Demo: no se cobra nada.</p></div></div>`;
@@ -803,8 +805,8 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');cle
 window.toast=toast;
 
 /* sorpréndeme: mejor relación descuento/precio en las próximas horas */
-$('surprise').onclick=()=>{let L=M.filter(m=>hLeft(m)>0&&hLeft(m)<12&&m.seats>=st.qty&&base(m)<=st.budget);if(!L.length)L=M.filter(m=>hLeft(m)>0&&m.seats>=st.qty);
-  L.sort((a,b)=>(dtoOf(b)-dtoOf(a))||(base(a)-base(b)));const pick=L[Math.floor(Math.random()*Math.min(3,L.length))];
+$('surprise').onclick=()=>{let L=M.filter(m=>enVenta(m)&&hLeft(m)<12&&libres(m)>=st.qty&&base(m)<=st.budget);if(!L.length)L=M.filter(m=>enVenta(m)&&libres(m)>=st.qty);if(!L.length)return toast('Ahora mismo no hay entradas a la venta');
+  L.sort((a,b)=>(discOf(b)-discOf(a))||(base(a)-base(b)));const pick=L[Math.floor(Math.random()*Math.min(3,L.length))];
   st.when='todo';st.sport='all';$('sportSel').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==='all'));openM(pick.id);
   const r=document.querySelector(`.row-m[data-id="${pick.id}"]`);if(r){r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('flash')}
   toast(`¡Zas! ${SPORTS[pick.s].n} a ${eur(base(pick))}: ${pick.h} vs. ${pick.a}`)};
@@ -816,9 +818,10 @@ $('drawer').addEventListener('click',e=>{if(e.target.hasAttribute('data-close'))
 
 /* cuentas atrás */
 function tick(){document.querySelectorAll('[data-nd]').forEach(el=>{const m=M.find(x=>x.id===+el.dataset.nd),nd=nextDrop(m);
-  if(el.dataset.long)el.textContent=nd!=null&&discOf(m)<m.max?'Próxima bajada en '+hms(nd):'Ya está en el precio más bajo';
-  else if(nd!=null)el.textContent=(discOf(m)===0?'Empieza a bajar en ':'Baja en ')+hms(nd)})}
+  if(el.dataset.long)el.textContent=nd!=null?'Próxima bajada en '+hms(nd):'Ya está en el precio más bajo';
+  else if(nd!=null)el.textContent='Baja en '+hms(nd)})}
 setInterval(tick,1000);
+setInterval(render,60000); /* entran los partidos que llegan a 48 h y cambian los tramos */
 $('nowLab').textContent='Ahora mismo · '+new Date().toLocaleDateString('es-ES',{weekday:'long',hour:'2-digit',minute:'2-digit'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();$('drawer').classList.remove('open')}});
 emptyPanel();render();
