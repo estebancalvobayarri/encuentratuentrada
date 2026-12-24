@@ -496,7 +496,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     <div>
       <span class="lab">ZasFan para clubes</span>
       <h1 class="disp">Llena la grada <em>sin tocar tu precio de taquilla.</em></h1>
-      <p class="lead">Pon en ZasFan las entradas que no vas a vender y nosotros se las ofrecemos a quien decide el plan a última hora. Tú eliges cuántas, en qué zonas y hasta dónde puede bajar el precio.</p>
+      <p class="lead">Pon en ZasFan las entradas que no vas a vender y nosotros se las ofrecemos a quien decide el plan a última hora. Tú eliges cuántas, en qué zonas y tu precio mínimo. Tu partido no aparece hasta 48 horas antes.</p>
       <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
         <a class="btn light" href="#propuesta">Pide una propuesta para tu club</a>
         <a class="btn" href="#simulador">Calcula tu partido</a>
@@ -568,8 +568,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     </div>
     <div class="flow">
       <div class="fstep"><span class="n">01</span><h3>Eliges partido y cupo</h3><p>Cuántas entradas y en qué zonas. El resto lo sigues vendiendo como siempre.</p><span class="tag tinte who">Lo haces tú</span></div>
-      <div class="fstep"><span class="n">02</span><h3>Fijas tramos y precio mínimo</h3><p>Cuándo empieza a bajar el precio y hasta dónde. De ahí no baja nunca.</p><span class="tag tinte who">Lo haces tú</span></div>
-      <div class="fstep"><span class="n">03</span><h3>Lo movemos</h3><p>Tu partido sale en ZasFan y en el aviso por email a aficionados de tu deporte.</p><span class="tag coral who">Lo hacemos nosotros</span></div>
+      <div class="fstep"><span class="n">02</span><h3>Fijas tu precio mínimo</h3><p>Los descuentos son iguales para todos: 20 % a 48 h, 35 % a 24 h y 50 % a 3 h. Si marcas un mínimo, de ahí no baja nunca.</p><span class="tag tinte who">Lo haces tú</span></div>
+      <div class="fstep"><span class="n">03</span><h3>Lo movemos</h3><p>Tu partido aparece en ZasFan 48 horas antes, nunca antes, y en el aviso por email a aficionados de tu deporte.</p><span class="tag coral who">Lo hacemos nosotros</span></div>
       <div class="fstep"><span class="n">04</span><h3>Cobras y ves los datos</h3><p>Recibes la liquidación de cada partido y un resumen de quién ha venido y cuándo compró.</p><span class="tag coral who">Lo hacemos nosotros</span></div>
     </div>
     <div class="callout">
@@ -591,7 +591,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div class="ctrl">
         <label><span class="row"><span>Entradas que pones en ZasFan</span><span class="val" id="vSeats">80</span></span><input type="range" id="rSeats" min="10" max="400" step="10" value="80"></label>
         <label><span class="row"><span>Precio de taquilla</span><span class="val" id="vPrice">15 €</span></span><input type="range" id="rPrice" min="3" max="40" step="1" value="15"></label>
-        <label><span class="row"><span>Descuento máximo que aceptas</span><span class="val" id="vMax">50 %</span></span><input type="range" id="rMax" min="10" max="70" step="5" value="50"></label>
         <label><span class="row"><span>Entradas que esperas vender</span><span class="val" id="vSell">60 %</span></span><input type="range" id="rSell" min="10" max="100" step="5" value="60"></label>
       </div>
       <div class="res">
@@ -600,7 +599,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
           <thead><tr><th>Tramo</th><th>Rebaja</th><th>Tu precio</th><th>En la web</th></tr></thead>
           <tbody id="tBody"></tbody>
         </table>
-        <div class="floor"><span>Precio mínimo garantizado</span><b class="mono" id="vFloor">7,50 €</b></div>
+        <div class="floor"><span>Tu precio más bajo</span><b class="mono" id="vFloor">7,50 €</b></div>
         <div class="total">
           <div><span class="lab">Ingresos extra estimados</span><b id="vRev">—</b></div>
           <div><span class="lab">Asientos que se llenan</span><b id="vFill">—</b></div>
@@ -637,7 +636,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     </div>
     <div class="pilot">
       <div class="pcard"><span class="n">01 · 20 MINUTOS</span><h3>Hablamos</h3><p>Una llamada para conocer tu campo o pabellón, tus precios y qué partidos te cuesta más llenar.</p></div>
-      <div class="pcard"><span class="n">02 · UNA SEMANA</span><h3>Preparamos el partido</h3><p>Elegimos juntos el partido, el cupo y los tramos. Nosotros lo publicamos y lo movemos.</p></div>
+      <div class="pcard"><span class="n">02 · UNA SEMANA</span><h3>Preparamos el partido</h3><p>Elegimos juntos el partido, el cupo y tu precio mínimo. Nosotros lo publicamos y lo movemos.</p></div>
       <div class="pcard"><span class="n">03 · DESPUÉS DEL PARTIDO</span><h3>Vemos los resultados</h3><p>Te enseñamos cuántas entradas se vendieron, a qué precio y quién vino. Tú decides si seguimos.</p></div>
     </div>
   </div>
@@ -659,7 +658,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       </div>
     </div>
     <div>
-      <details name="faq"><summary>¿No dejará la gente de comprar a precio normal?<span class="pm" aria-hidden="true">+</span></summary><p>El descuento solo existe en las entradas que tú pones en ZasFan y solo en las últimas horas. Quien quiere asegurarse su sitio sigue comprando antes y a precio normal.</p></details>
+      <details name="faq"><summary>¿No dejará la gente de comprar a precio normal?<span class="pm" aria-hidden="true">+</span></summary><p>El descuento solo existe en las entradas que tú pones en ZasFan y solo en las últimas 48 horas. Hasta entonces el partido no aparece en la web ni anunciamos que vaya a haber descuento. Quien quiere asegurarse su sitio sigue comprando antes y a precio normal.</p></details>
       <details name="faq"><summary>¿Quién cobra y cuándo?<span class="pm" aria-hidden="true">+</span></summary><p>El aficionado paga en ZasFan y tú recibes la liquidación del partido, descontada nuestra comisión, en las 48 horas siguientes al partido.</p></details>
       <details name="faq"><summary>¿Cómo entran al campo o al pabellón?<span class="pm" aria-hidden="true">+</span></summary><p>Con una entrada oficial en el móvil y un código QR, por el acceso que tú indiques. Te damos la lista de entradas vendidas para tu control de acceso.</p></details>
       <details name="faq"><summary>¿Puedo cambiar el cupo o parar la venta?<span class="pm" aria-hidden="true">+</span></summary><p>Sí, en cualquier momento antes del partido. Las entradas ya vendidas se respetan.</p></details>
@@ -729,15 +728,15 @@ document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',
 const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
 const $=id=>document.getElementById(id);
 function calc(){
-  const seats=+$('rSeats').value,price=+$('rPrice').value,max=+$('rMax').value,sell=+$('rSell').value;
-  $('vSeats').textContent=seats;$('vPrice').textContent=eur(price);$('vMax').textContent=max+' %';$('vSell').textContent=sell+' %';
-  const tiers=[['Tramo 1','48 h antes',Math.round(max*0.4)],['Tramo 2','24 h antes',Math.round(max*0.7)],['Tramo 3','3 h antes',max]];
-  $('tBody').innerHTML=tiers.map(t=>{const p=Math.round(price*(1-t[2]/100)*100)/100;return `<tr><td><b style="white-space:nowrap">${t[0]}</b><br><span class="mono" style="font-size:.8rem;white-space:nowrap">${t[1]}</span></td><td class="mono">−${t[2]} %</td><td style="white-space:nowrap"><b>${eur(p)}</b></td><td style="white-space:nowrap">${eur(precioFinal(p))}</td></tr>`}).join('');
-  $('vFloor').textContent=eur(Math.round(price*(1-max/100)*100)/100);
+  const seats=+$('rSeats').value,price=+$('rPrice').value,sell=+$('rSell').value;
+  $('vSeats').textContent=seats;$('vPrice').textContent=eur(price);$('vSell').textContent=sell+' %';
+  const tiers=TRAMOS.map((t,i)=>[`Tramo ${i+1}`,`${t.h} h antes`,t.d]);
+  $('tBody').innerHTML=tiers.map(t=>{const p=precioClub(price,t[2]);return `<tr><td><b style="white-space:nowrap">${t[0]}</b><br><span class="mono" style="font-size:.8rem;white-space:nowrap">${t[1]}</span></td><td class="mono">−${t[2]} %</td><td style="white-space:nowrap"><b>${eur(p)}</b></td><td style="white-space:nowrap">${eur(precioFinal(p))}</td></tr>`}).join('');
+  $('vFloor').textContent=eur(precioClub(price,TRAMOS[TRAMOS.length-1].d));
   const avg=tiers.reduce((a,t)=>a+price*(1-t[2]/100),0)/3,sold=Math.round(seats*sell/100);
   $('vRev').textContent=eur(Math.round(avg*sold));$('vFill').textContent='+'+sold;
 }
-['rSeats','rPrice','rMax','rSell'].forEach(i=>$(i).addEventListener('input',calc));calc();
+['rSeats','rPrice','rSell'].forEach(i=>$(i).addEventListener('input',calc));calc();
 /* Formulario de propuesta: la función supabase/functions/propuesta lo guarda y avisa a acuerdos@zasfan.es. */
 const FORM_URL='https://cwgzizzuktuhrskbpfze.supabase.co/functions/v1/propuesta';
 document.getElementById('alertForm').addEventListener('submit',async e=>{e.preventDefault();

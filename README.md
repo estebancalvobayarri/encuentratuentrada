@@ -16,11 +16,17 @@ Los clubes, los rivales y los partidos están en `js/zasfan-datos.js` y son inve
 ## Condiciones para clubes
 Comisión del 15 % por entrada vendida y pago al club en las 48 horas siguientes al partido. Aparecen en `clubes.html` y en la demostración de `panel-clubes.html`.
 
+## Tramos
+Iguales en todos los partidos (`TRAMOS` en `js/zasfan-precio.js`): 20 % a 48 h, 35 % a 24 h y 50 % a 3 h, sobre el precio de la entrada.
+- Hasta que faltan 48 h, un partido no se muestra ni se anuncia en la web pública. El panel del club sí lo enseña.
+- Una zona solo se vende si el precio final es menor que el de taquilla.
+- El mínimo del club (`precio_minimo_eur`) manda sobre el tramo. `partidos.descuento_max` ya no se usa en la web.
+
 ## Precio final
 El aficionado ve un único precio en toda la web: el del club más 1 € de gestión por entrada (`GESTION` en `js/zasfan-precio.js`).
 - El euro se suma después del descuento del tramo y del mínimo del club, así que no baja con los tramos.
 - La comisión y la liquidación se calculan sobre el precio del club, sin el euro. En Supabase, `butacas.precio_venta` es el precio del club.
-- El porcentaje anunciado se calcula sobre el precio final y se redondea hacia abajo.
+- El porcentaje anunciado es el del tramo, sobre la entrada. Donde aparece se aclara que el precio incluye 1 € de gestión.
 - El detalle de compra desglosa la entrada y la gestión.
 
 ## Imágenes para compartir

@@ -367,11 +367,10 @@ footer.site{padding:32px 0 24px}
         </div>
         <div class="card step">
           <h2>Reglas de venta</h2>
-          <label class="f" for="uMin">Descuento máximo en el último tramo: <span id="uMinV" class="mono"></span></label>
-          <input type="range" id="uMin" min="10" max="60" step="5" value="40">
-          <div class="rng"><span>10 %</span><span>60 %</span></div>
-          <p class="note">El precio baja en cuatro tramos: más de 48 h, de 48 h a 24 h, de 24 h a 3 h y las 3 últimas horas. Nunca baja de lo que fijes aquí.</p>
-          <p class="f" style="margin-bottom:0">Uso del cupo</p>
+          <p class="f" style="margin-bottom:0">Tramos de precio</p>
+          <div class="tiers" style="margin-top:8px"><div class="tier"><b>No visible</b>Más de 48 h</div><div class="tier"><b>−20 %</b>48 h a 24 h</div><div class="tier"><b>−35 %</b>24 h a 3 h</div><div class="tier"><b>−50 %</b>Últimas 3 h</div></div>
+          <p class="note">Son iguales en todos los partidos. Hasta que falten 48 h, el partido no aparece en la web. El precio nunca baja del mínimo que pongas en la columna <span class="code">precio_minimo_eur</span>.</p>
+          <p class="f" style="margin:16px 0 0">Uso del cupo</p>
           <div class="opts">
             <label class="opt"><input type="radio" name="uso" value="excl" checked><div><b>Exclusivo de ZasFan</b><span>Bloqueas estas butacas en tu ticketera. Sin riesgo de vender dos veces.</span></div></label>
             <label class="opt"><input type="radio" name="uso" value="comp"><div><b>Compartido</b><span>Tu ticketera sigue vendiéndolas y nos envía su estado cada pocos minutos.</span></div></label>
@@ -462,30 +461,29 @@ const params=new URLSearchParams(location.search);
 let CK=CLUBS[params.get('club')]?params.get('club'):'mar';
 let CLUB=CLUBS[CK];
 
-function tierOf(h){return h>48?0:h>24?1:h>3?2:3}
-function discOf(m,h){const t=tierOf(h);return [0,Math.round(m.max*.4),Math.round(m.max*.7),m.max][t]}
 const hLeft=m=>(m.ko-Date.now())/3600e3;
 
 /* partidos del club con su cupo por zonas y ventas simuladas */
-const SOLD_BY_TIER=[.12,.32,.55,.74];
+const SOLD_BY_TIER=[.32,.55,.74];
 let M=PARTIDOS.map((p,i)=>({...p,id:'p'+i})).filter(p=>p.hk===CK).sort((a,b)=>a.inH-b.inH).map((p,j)=>{
   const ko=new Date(Date.now()+p.inH*3600e3);ko.setMinutes(Math.round(ko.getMinutes()/15)*15,0,0);
   const f=FOOT.includes(p.s);const names=f?['Tribuna','Preferencia','Gol']:['Tribuna','Lateral','Fondo'];
-  const parts=[.2,.45,.35],r=rnd(j+3),t=tierOf(p.inH);
-  const zonas=names.map((n,k)=>{const ced=Math.round(p.seats*parts[k]);const sold=Math.min(ced,Math.round(ced*SOLD_BY_TIER[t]*(.75+r()*.5)));return {n,f:ZONA_F[k],ced,sold,ret:0}});
+  const parts=[.2,.45,.35],r=rnd(j+3),t=tramoDe(p.inH);
+  const zonas=names.map((n,k)=>{const ced=Math.round(p.seats*parts[k]);const sold=Math.min(ced,Math.round(ced*(SOLD_BY_TIER[t]||0)*(.75+r()*.5)));return {n,f:ZONA_F[k],ced,sold,ret:0}});
   return {...p,ko,zonas,paused:false,uso:'excl',canal:j%3===2?'SFTP':'Panel'};
 });
 const cedidas=m=>m.zonas.reduce((a,z)=>a+z.ced-z.ret,0);
 const vendidas=m=>m.zonas.reduce((a,z)=>a+z.sold,0);
 const baseZ=(m,z)=>REAL?z.base:r50(m.o*z.f);
-const priceZ=(m,z,h=hLeft(m))=>{const d=discOf(m,h);return REAL?(d?Math.min(z.base,Math.max(z.min,r50(z.base*(1-d/100)))):z.base):r50(m.o*z.f*(1-d/100))};
+const enVenta=m=>tramoDe(hLeft(m))>=0;
+const priceZ=(m,z,h=hLeft(m))=>precioClub(baseZ(m,z),dtoDe(h),REAL?z.min:0);
 const ingresos=m=>REAL?m.zonas.reduce((a,z)=>a+z.ing,0):m.zonas.reduce((a,z)=>a+z.sold*priceZ(m,z,Math.max(hLeft(m),3.5)),0);
-function estado(m){if(m.paused)return ['pausa','En pausa'];const h=hLeft(m);if(h<=3)return ['ultima','Último tramo'];if(h<=48)return ['venta','En venta'];return ['prog','Bajada programada']}
+function estado(m){if(m.paused)return ['pausa','En pausa'];const h=hLeft(m);const t=tramoDe(h);if(t===TRAMOS.length-1)return ['ultima','Último tramo'];return t<0?['prog','Sale 48 h antes']:['venta','En venta']}
 
 /* partidos ya jugados (para liquidaciones) */
 let PAST=(()=>{const rv=PARTIDOS.filter(p=>p.s===CLUB.s&&!CLUBS[p.hk].fem===!CLUB.fem).map(p=>p.ak);
   const r=rnd(CK.length*7);const base=M[0]||{o:20,seats:60,s:CLUB.s};
-  return [1,8,15,22,29].map((d,i)=>{const ak=rv[(i+CK.length)%rv.length];const seats=Math.round(base.seats*(.8+r()*.4));const sold=Math.round(seats*(.55+r()*.35));const avg=r50(base.o*.72);
+  return [1,8,15,22,29].map((d,i)=>{const ak=rv[(i+CK.length)%rv.length];const seats=Math.round(base.seats*(.8+r()*.4));const sold=Math.round(seats*(.55+r()*.35));const avg=r50(base.o*.65);
     const ko=new Date(Date.now()-d*864e5);ko.setHours(i%2?18:21,i%2?30:0,0,0);const bruto=sold*avg;
     return {rival:RIVALES[ak].n,re:RIVALES[ak].e,ko,seats,sold,bruto,com:bruto*COMISION,neto:bruto*(1-COMISION),pagada:d>2}});
 })();
@@ -512,7 +510,7 @@ function renderResumen(){
   const act=M.filter(m=>hLeft(m)>0);
   const ced=act.reduce((a,m)=>a+cedidas(m),0),ven=act.reduce((a,m)=>a+vendidas(m),0),ing=act.reduce((a,m)=>a+ingresos(m),0);
   $('kpis').innerHTML=[
-    ['Entradas cedidas',num(ced),`${act.length} partidos en venta`],
+    ['Entradas cedidas',num(ced),`${act.filter(enVenta).length} en venta · ${act.filter(m=>!enVenta(m)).length} por salir`],
     ['Vendidas',num(ven),'en los partidos en curso'],
     ['Ocupación del cupo',(ced?Math.round(ven/ced*100):0)+' %','vendidas sobre cedidas'],
     ['Para el club',eur(Math.round(ing*(1-(COMISION||0)))),COMISION==null?'comisión por acordar, sin descontar':'neto estimado tras comisión']
@@ -526,9 +524,9 @@ function renderResumen(){
     <hr class="perf">
     <div class="row"><span>Vendidas</span><b>${v} de ${c}</b></div>
     <div class="bar"><i class="c" style="width:${c?v/c*100:0}%"></i></div>
-    <div class="row" style="margin-top:14px"><span>Descuento ahora</span><b>${discOf(m,h)} %</b></div>
+    ${enVenta(m)?`<div class="row" style="margin-top:14px"><span>Descuento ahora</span><b>${dtoDe(h)} %</b></div>
     <div class="row" style="margin-top:6px"><span>Tu precio más bajo ahora</span><b>${eur(Math.min(...m.zonas.map(z=>priceZ(m,z))))}</b></div>
-    <div class="row" style="margin-top:6px"><span>En la web, con ${eur(GESTION)} de gestión</span><b>${eur(precioFinal(Math.min(...m.zonas.map(z=>priceZ(m,z)))))}</b></div>
+    <div class="row" style="margin-top:6px"><span>En la web, con ${eur(GESTION)} de gestión</span><b>${eur(precioFinal(Math.min(...m.zonas.map(z=>priceZ(m,z)))))}</b></div>`:'<p class="small" style="margin-top:14px;color:#AEB2D6">Sale a la venta 48 horas antes del partido. Hasta entonces no aparece en la web.</p>'}
     <div class="acts"><a class="btn sm light" href="#partidos" data-open="${m.id}">Ver el partido</a></div>`;
     tickCD();
   }
@@ -553,17 +551,17 @@ function renderPartidos(){
   document.querySelectorAll('.mrow').forEach(b=>b.addEventListener('click',()=>{openId=openId===b.dataset.id?null:b.dataset.id;renderPartidos()}));
   const m=M.find(x=>x.id===openId);if(m)bindDetail(m);
 }
-function detailHTML(m){const h=hLeft(m),t=tierOf(h);
-  const lims=[['Más de 48 h',0],['48 h a 24 h',Math.round(m.max*.4)],['24 h a 3 h',Math.round(m.max*.7)],['Últimas 3 h',m.max]];
+function detailHTML(m){const h=hLeft(m),t=tramoDe(h)+1;
+  const lims=[['Más de 48 h',0],...TRAMOS.map((x,i)=>[TRAMOS[i+1]?`${x.h} h a ${TRAMOS[i+1].h} h`:`Últimas ${x.h} h`,x.d])];
   return `<div class="detail">
     <h3>Butacas por zona</h3>
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Zona</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Libres</th><th class="num">Taquilla</th><th class="num">Tu precio</th><th class="num">En la web</th><th class="num">Retirar</th></tr></thead><tbody>
-    ${m.zonas.map((z,k)=>{const lib=z.ced-z.ret-z.sold;return `<tr><td>${esc(z.n)}</td><td class="num">${z.ced-z.ret}</td><td class="num">${z.sold}</td><td class="num">${lib}</td><td class="num">${eur(baseZ(m,z))}</td><td class="num"><b>${eur(priceZ(m,z))}</b></td><td class="num">${eur(precioFinal(priceZ(m,z)))}</td><td class="num"><input class="ret" type="number" min="0" max="${lib}" value="0" data-z="${k}" aria-label="Butacas de ${esc(z.n)} a retirar"></td></tr>`}).join('')}
+    ${m.zonas.map((z,k)=>{const v=enVenta(m),lib=z.ced-z.ret-z.sold;return `<tr><td>${esc(z.n)}</td><td class="num">${z.ced-z.ret}</td><td class="num">${z.sold}</td><td class="num">${lib}</td><td class="num">${eur(baseZ(m,z))}</td><td class="num"><b>${v?eur(priceZ(m,z)):'—'}</b></td><td class="num">${v?eur(precioFinal(priceZ(m,z))):'—'}</td><td class="num"><input class="ret" type="number" min="0" max="${lib}" value="0" data-z="${k}" aria-label="Butacas de ${esc(z.n)} a retirar"></td></tr>`}).join('')}
     </tbody></table></div>
     <p class="note">«En la web» es lo que paga el aficionado: tu precio más ${eur(GESTION)} de gestión por entrada, que es de ZasFan.</p>
     <h3>Descuento sobre tu precio</h3>
-    <div class="tiers">${lims.map(([l,d],k)=>`<div class="tier ${k===t?'now':k<t?'past':''}"><b>${d?'−'+d+' %':'Taquilla'}</b>${l}</div>`).join('')}</div>
-    <p class="note">Cupo ${m.uso==='excl'?'exclusivo de ZasFan':'compartido con tu ticketera'} · recibido por ${m.canal} · venta hasta el inicio del partido.</p>
+    <div class="tiers">${lims.map(([l,d],k)=>`<div class="tier ${k===t?'now':k<t?'past':''}"><b>${d?'−'+d+' %':'No visible'}</b>${l}</div>`).join('')}</div>
+    <p class="note">Cupo ${m.uso==='excl'?'exclusivo de ZasFan':'compartido con tu ticketera'} · recibido por ${m.canal} · venta desde 48 h antes hasta el inicio del partido.</p>
     <div class="acts">
       <button class="btn sm escribe" type="button" data-act="ret">Retirar butacas</button>
       <button class="btn sm ghost escribe" type="button" data-act="pause">${m.paused?'Reanudar venta':'Pausar venta'}</button>
@@ -577,7 +575,7 @@ function bindDetail(m){
   d.querySelector('[data-act=pause]').addEventListener('click',()=>{if(REAL)return pausarReal(m);m.paused=!m.paused;toast(m.paused?'Venta en pausa.':'Venta reanudada.');renderPartidos()});
   d.querySelector('[data-act=csv]').addEventListener('click',()=>{
     const rows=[['partido','fecha_hora','zona','cedidas','vendidas','retiradas','libres','precio_taquilla_eur','precio_club_eur','precio_web_eur']];
-    m.zonas.forEach(z=>rows.push([`${CLUB.n} - ${m.a}`,m.ko.toISOString().slice(0,16),z.n,z.ced,z.sold,z.ret,z.ced-z.ret-z.sold,baseZ(m,z),priceZ(m,z),precioFinal(priceZ(m,z))]));
+    m.zonas.forEach(z=>rows.push([`${CLUB.n} - ${m.a}`,m.ko.toISOString().slice(0,16),z.n,z.ced,z.sold,z.ret,z.ced-z.ret-z.sold,baseZ(m,z),...(enVenta(m)?[priceZ(m,z),precioFinal(priceZ(m,z))]:['',''])]));
     download(`informe_${m.ko.toISOString().slice(0,10)}_${CK}.csv`,rows.map(r=>r.join(';')).join('\n'))});
   d.querySelector('[data-act=add]').addEventListener('click',()=>{preMatch=m.id});
 }
@@ -588,16 +586,15 @@ let preMatch=null,parsed=null,zipN=0,ficheros=[];
 function renderSubir(){
   $('uMatch').innerHTML=M.map(m=>`<option value="${m.id}">${esc(CLUB.corto)} – ${esc(m.a)} · ${fecha(m.ko)}</option>`).join('')+`<option value="nuevo">${REAL?'Partido nuevo':'Otro partido (lo damos de alta nosotros)'}</option>`;
   if(preMatch)$('uMatch').value=preMatch;preMatch=null;
-  const m=M.find(x=>x.id===$('uMatch').value);$('uMin').value=m?m.max:40;$('uMinV').textContent=$('uMin').value+' %';verNuevo();
+  const m=M.find(x=>x.id===$('uMatch').value);verNuevo();
 }
 function verNuevo(){$('uNuevo').hidden=!(REAL&&$('uMatch').value==='nuevo')}
-$('uMin').addEventListener('input',()=>$('uMinV').textContent=$('uMin').value+' %');
-$('uMatch').addEventListener('change',()=>{verNuevo();const m=M.find(x=>x.id===$('uMatch').value);if(m){$('uMin').value=m.max;$('uMinV').textContent=m.max+' %'}});
+$('uMatch').addEventListener('change',verNuevo);
 function sampleCSV(){const m=M.find(x=>x.id===$('uMatch').value)||M[0]||{o:20,s:CLUB.s,ko:new Date(),comp:CLUB.comp};
   const f=FOOT.includes(m.s);const zs=f?[['Tribuna',1.3],['Preferencia',1],['Gol',.7]]:[['Tribuna',1.3],['Lateral',1],['Fondo',.7]];
   const id=`${CK.toUpperCase()}-${m.ko.toISOString().slice(0,10)}`;const rows=[COLS.join(',')];let n=0;
   zs.forEach(([z,fa],k)=>{for(let i=1;i<=[4,8,6][k];i++){n++;const code='QR'+(7340+n*37).toString(16).toUpperCase();
-    rows.push([id,m.ko.toISOString().slice(0,16),m.comp||CLUB.comp,z,10+k*3+Math.floor(i/5),i,r50(m.o*fa).toFixed(2),r50(m.o*fa*.55).toFixed(2),code,code+'.pdf','disponible'].join(','))}});
+    rows.push([id,m.ko.toISOString().slice(0,16),m.comp||CLUB.comp,z,10+k*3+Math.floor(i/5),i,r50(m.o*fa).toFixed(2),precioClub(r50(m.o*fa),50).toFixed(2),code,code+'.pdf','disponible'].join(','))}});
   return rows.join('\n')}
 $('dlTpl').addEventListener('click',()=>download('plantilla_cupo_zasfan.csv',COLS.join(',')+'\n'));
 $('loadSample').addEventListener('click',()=>checkCSV(sampleCSV(),'ejemplo.csv'));
@@ -627,8 +624,8 @@ $('publish').addEventListener('click',()=>{
   if(!parsed){$('pubRes').innerHTML='<div class="msg err">Antes sube una plantilla sin errores (o prueba con el ejemplo).</div>';return}
   const m=M.find(x=>x.id===$('uMatch').value);const uso=document.querySelector('input[name=uso]:checked').value;
   if(REAL)return publicarReal(m,uso);
-  if(m){Object.entries(parsed.byZ).forEach(([z,o])=>{const zz=m.zonas.find(x=>x.n.toLowerCase()===z.toLowerCase());if(zz)zz.ced+=o.n;else m.zonas.push({n:z,f:o.b/m.o,ced:o.n,sold:0,ret:0})});m.max=+$('uMin').value;m.uso=uso;m.canal='Panel'}
-  $('pubRes').innerHTML=`<div class="msg ok">${parsed.ok} butacas publicadas${m?` para ${esc(CLUB.corto)} – ${esc(m.a)}`:''}. Ya están a la venta en ZasFan.</div>`;
+  if(m){Object.entries(parsed.byZ).forEach(([z,o])=>{const zz=m.zonas.find(x=>x.n.toLowerCase()===z.toLowerCase());if(zz)zz.ced+=o.n;else m.zonas.push({n:z,f:o.b/m.o,ced:o.n,sold:0,ret:0})});m.uso=uso;m.canal='Panel'}
+  $('pubRes').innerHTML=`<div class="msg ok">${parsed.ok} butacas publicadas${m?` para ${esc(CLUB.corto)} – ${esc(m.a)}`:''}. Salen a la venta 48 horas antes del partido.</div>`;
   toast('Cupo publicado.');parsed=null;zipN=0;$('csvRes').innerHTML='';$('zipRes').innerHTML='';
 });
 
@@ -668,7 +665,7 @@ async function cargar(){
     ROL==='admin'?sb.from('invitaciones').select('email,rol').eq('club_id',CK).order('email'):{data:[]},
     sb.from('butacas').select('zona,precio_venta,vendida_en,partidos!inner(rival,club_id)').eq('partidos.club_id',CK).eq('estado','vendida').order('vendida_en',{ascending:false}).limit(7)
   ])).map(siFalla);
-  const todos=ps.map(p=>({id:String(p.id),s:CLUB.s,h:CLUB.n,he:CLUB.e,a:p.rival,ae:p.rival_camiseta,comp:p.competicion,w:p.recinto||CLUB.w,ko:new Date(p.inicio),max:p.descuento_max,uso:p.uso,paused:p.pausado,canal:'panel',o:20,
+  const todos=ps.map(p=>({id:String(p.id),s:CLUB.s,h:CLUB.n,he:CLUB.e,a:p.rival,ae:p.rival_camiseta,comp:p.competicion,w:p.recinto||CLUB.w,ko:new Date(p.inicio),uso:p.uso,paused:p.pausado,canal:'panel',o:20,
     zonas:cs.filter(c=>c.partido_id===p.id).map(c=>({n:c.zona,base:+c.precio_base,min:+c.precio_minimo,ced:c.cedidas,sold:c.vendidas,ret:c.retiradas,ing:+c.ingresos}))}));
   M=todos.filter(m=>hLeft(m)>0);
   PAST=todos.filter(m=>hLeft(m)<=0&&m.zonas.length).reverse().map(m=>{const bruto=ingresos(m),com=bruto*(COMISION||0);return {rival:m.a,re:m.ae,ko:m.ko,seats:cedidas(m),sold:vendidas(m),bruto,com,neto:bruto-com,pagada:false}});
@@ -715,23 +712,23 @@ async function invitarReal(){
 }
 async function publicarReal(m,uso){
   const mal=t=>{$('pubRes').innerHTML=`<div class="msg err">${esc(t)}</div>`},b=$('publish');
-  let id=m&&m.id,rival=m&&m.a;const descuento_max=+$('uMin').value;
+  let id=m&&m.id,rival=m&&m.a;
   if(!m){rival=$('nRival').value.trim();const f=new Date($('nFecha').value);
     if(!rival||isNaN(f))return mal('Escribe el rival y la fecha del partido nuevo.');
     if(f<=Date.now())return mal('La fecha del partido ya ha pasado.')}
   b.disabled=true;$('pubRes').innerHTML='';
   try{
-    if(!m){const r=await sb.from('partidos').insert({club_id:CK,rival,inicio:new Date($('nFecha').value).toISOString(),competicion:$('nComp').value.trim(),recinto:$('nRecinto').value.trim(),descuento_max,uso}).select('id').single();
+    if(!m){const r=await sb.from('partidos').insert({club_id:CK,rival,inicio:new Date($('nFecha').value).toISOString(),competicion:$('nComp').value.trim(),recinto:$('nRecinto').value.trim(),descuento_max:TRAMOS[TRAMOS.length-1].d,uso}).select('id').single();
       if(r.error&&r.error.code==='23505')return mal('Ese partido ya existe. Elígelo en la lista.');id=String(siFalla(r).id)}
     const r=await sb.from('butacas').insert(parsed.filas.map(f=>({...f,partido_id:+id})));
     if(r.error){await cargar();preMatch=id;renderSubir();
       if(r.error.code==='23505')return mal('Alguna de estas butacas ya estaba cedida para este partido. No se ha guardado ninguna.');throw r.error}
-    if(m)siFalla(await sb.from('partidos').update({descuento_max,uso}).eq('id',id));
+    if(m)siFalla(await sb.from('partidos').update({uso}).eq('id',id));
     let sinSubir=0;for(const f of ficheros){const nombre=f.name.normalize('NFD').replace(/[^\w.-]+/g,'_');
       const s=await sb.storage.from('entradas').upload(`${CK}/${id}/${Date.now()}-${nombre}`,f);if(s.error){console.warn('Fichero:',s.error);sinSubir++}}
     const n=parsed.ok;parsed=null;zipN=0;ficheros=[];$('fCsv').value='';$('fZip').value='';$('csvRes').innerHTML='';$('zipRes').innerHTML='';
     await cargar();preMatch=id;renderSubir();
-    $('pubRes').innerHTML=`<div class="msg ok">${n} butacas guardadas para ${esc(CLUB.corto)} – ${esc(rival)}.</div>`+(sinSubir?`<div class="msg err">${sinSubir} ficheros no se han podido subir. Envíalos a acuerdos@zasfan.es.</div>`:'');
+    $('pubRes').innerHTML=`<div class="msg ok">${n} butacas guardadas para ${esc(CLUB.corto)} – ${esc(rival)}. Salen a la venta 48 horas antes del partido.</div>`+(sinSubir?`<div class="msg err">${sinSubir} ficheros no se han podido subir. Envíalos a acuerdos@zasfan.es.</div>`:'');
     toast('Cupo guardado.');
   }catch(x){console.warn('Panel:',x);mal('No se ha podido guardar. Inténtalo de nuevo.')}finally{b.disabled=false}
 }
