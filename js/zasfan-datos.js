@@ -88,6 +88,17 @@ const PARTIDOS=[
   {s:'futfem',hk:'marf',ak:'bruf',inH:146,o:10,max:50,seats:50,cap:80}
 ].map(p=>({...p,h:CLUBS[p.hk].n,a:RIVALES[p.ak].n,w:CLUBS[p.hk].w,he:CLUBS[p.hk].e,ae:RIVALES[p.ak].e}));
 
+/* Partidos de ejemplo de otros deportes, sin ficha de club */
+const OTROS=[
+  {s:'balonmano',h:'BM Ciudad',a:'BM Costa',w:'Pabellón Norte',inH:1.2,o:12,max:50,seats:8,cap:50},
+  {s:'voleibol',h:'Vóley Ciudad',a:'CV Ribera',w:'Pabellón Universitario',inH:0.7,o:8,max:50,seats:5,cap:40},
+  {s:'hockey',h:'HC Ciudad',a:'CP Mar',w:'Pista Municipal',inH:6,o:9,max:45,seats:16,cap:40},
+  {s:'balonmano',h:'BM Ciudad B',a:'BM Río',w:'Pabellón Norte',inH:54,o:8,max:50,seats:30,cap:40}
+];
+
+/* Precio de cada zona respecto al de referencia: de la más cara a la más barata */
+const ZONA_F=[1.3,1,.7];
+
 /* Camiseta como <img>; si no hay archivo, iniciales en un círculo */
 function crest(file,name,size,cls=''){
   if(file)return `<img class="esc ${cls}" src="${ESC_DIR}${file}" alt="Camiseta de ${name}" width="${size}" height="${size}" loading="lazy" style="width:${size}px;height:${size}px;object-fit:contain">`;

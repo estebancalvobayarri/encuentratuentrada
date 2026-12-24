@@ -438,6 +438,7 @@ footer.site{padding:32px 0 24px}
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/zasfan-precio.js"></script>
 <script src="js/zasfan-datos.js"></script>
 <script src="js/zasfan-conexion.js"></script>
 <script src="js/supabase-2.121.0.js"></script>
@@ -447,7 +448,6 @@ let REAL=false,FEED=[];
 const FOOT=['futbol','futfem'];
 let COMISION=.15; /* en la demostración; con sesión iniciada, la de cada club */
 const $=id=>document.getElementById(id);
-const r50=v=>Math.round(v*2)/2;
 const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
 const num=v=>v.toLocaleString('es-ES');
 const hm=d=>d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
@@ -471,8 +471,8 @@ const SOLD_BY_TIER=[.12,.32,.55,.74];
 let M=PARTIDOS.map((p,i)=>({...p,id:'p'+i})).filter(p=>p.hk===CK).sort((a,b)=>a.inH-b.inH).map((p,j)=>{
   const ko=new Date(Date.now()+p.inH*3600e3);ko.setMinutes(Math.round(ko.getMinutes()/15)*15,0,0);
   const f=FOOT.includes(p.s);const names=f?['Tribuna','Preferencia','Gol']:['Tribuna','Lateral','Fondo'];
-  const fac=[1.3,1,.7],parts=[.2,.45,.35],r=rnd(j+3),t=tierOf(p.inH);
-  const zonas=names.map((n,k)=>{const ced=Math.round(p.seats*parts[k]);const sold=Math.min(ced,Math.round(ced*SOLD_BY_TIER[t]*(.75+r()*.5)));return {n,f:fac[k],ced,sold,ret:0}});
+  const parts=[.2,.45,.35],r=rnd(j+3),t=tierOf(p.inH);
+  const zonas=names.map((n,k)=>{const ced=Math.round(p.seats*parts[k]);const sold=Math.min(ced,Math.round(ced*SOLD_BY_TIER[t]*(.75+r()*.5)));return {n,f:ZONA_F[k],ced,sold,ret:0}});
   return {...p,ko,zonas,paused:false,uso:'excl',canal:j%3===2?'SFTP':'Panel'};
 });
 const cedidas=m=>m.zonas.reduce((a,z)=>a+z.ced-z.ret,0);
@@ -483,9 +483,9 @@ const ingresos=m=>REAL?m.zonas.reduce((a,z)=>a+z.ing,0):m.zonas.reduce((a,z)=>a+
 function estado(m){if(m.paused)return ['pausa','En pausa'];const h=hLeft(m);if(h<=3)return ['ultima','Último tramo'];if(h<=48)return ['venta','En venta'];return ['prog','Bajada programada']}
 
 /* partidos ya jugados (para liquidaciones) */
-let PAST=(()=>{const rv=Object.keys(RIVALES).filter(k=>!RIVALES[k].e.includes('/')||CLUB.fs&&RIVALES[k].e.startsWith('fs/')||CLUB.fem&&RIVALES[k].e.startsWith('fem/'));
+let PAST=(()=>{const rv=PARTIDOS.filter(p=>p.s===CLUB.s&&!CLUBS[p.hk].fem===!CLUB.fem).map(p=>p.ak);
   const r=rnd(CK.length*7);const base=M[0]||{o:20,seats:60,s:CLUB.s};
-  return [1,8,15,22,29].map((d,i)=>{const ak=rv[(i*5+CK.length)%rv.length];const seats=Math.round(base.seats*(.8+r()*.4));const sold=Math.round(seats*(.55+r()*.35));const avg=r50(base.o*.72);
+  return [1,8,15,22,29].map((d,i)=>{const ak=rv[(i+CK.length)%rv.length];const seats=Math.round(base.seats*(.8+r()*.4));const sold=Math.round(seats*(.55+r()*.35));const avg=r50(base.o*.72);
     const ko=new Date(Date.now()-d*864e5);ko.setHours(i%2?18:21,i%2?30:0,0,0);const bruto=sold*avg;
     return {rival:RIVALES[ak].n,re:RIVALES[ak].e,ko,seats,sold,bruto,com:bruto*COMISION,neto:bruto*(1-COMISION),pagada:d>2}});
 })();
@@ -527,7 +527,8 @@ function renderResumen(){
     <div class="row"><span>Vendidas</span><b>${v} de ${c}</b></div>
     <div class="bar"><i class="c" style="width:${c?v/c*100:0}%"></i></div>
     <div class="row" style="margin-top:14px"><span>Descuento ahora</span><b>${discOf(m,h)} %</b></div>
-    <div class="row" style="margin-top:6px"><span>Precio más bajo ahora</span><b>${eur(Math.min(...m.zonas.map(z=>priceZ(m,z))))}</b></div>
+    <div class="row" style="margin-top:6px"><span>Tu precio más bajo ahora</span><b>${eur(Math.min(...m.zonas.map(z=>priceZ(m,z))))}</b></div>
+    <div class="row" style="margin-top:6px"><span>En la web, con ${eur(GESTION)} de gestión</span><b>${eur(precioFinal(Math.min(...m.zonas.map(z=>priceZ(m,z)))))}</b></div>
     <div class="acts"><a class="btn sm light" href="#partidos" data-open="${m.id}">Ver el partido</a></div>`;
     tickCD();
   }
@@ -556,10 +557,11 @@ function detailHTML(m){const h=hLeft(m),t=tierOf(h);
   const lims=[['Más de 48 h',0],['48 h a 24 h',Math.round(m.max*.4)],['24 h a 3 h',Math.round(m.max*.7)],['Últimas 3 h',m.max]];
   return `<div class="detail">
     <h3>Butacas por zona</h3>
-    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Zona</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Libres</th><th class="num">Taquilla</th><th class="num">Ahora</th><th class="num">Retirar</th></tr></thead><tbody>
-    ${m.zonas.map((z,k)=>{const lib=z.ced-z.ret-z.sold;return `<tr><td>${esc(z.n)}</td><td class="num">${z.ced-z.ret}</td><td class="num">${z.sold}</td><td class="num">${lib}</td><td class="num">${eur(baseZ(m,z))}</td><td class="num"><b>${eur(priceZ(m,z))}</b></td><td class="num"><input class="ret" type="number" min="0" max="${lib}" value="0" data-z="${k}" aria-label="Butacas de ${esc(z.n)} a retirar"></td></tr>`}).join('')}
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Zona</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Libres</th><th class="num">Taquilla</th><th class="num">Tu precio</th><th class="num">En la web</th><th class="num">Retirar</th></tr></thead><tbody>
+    ${m.zonas.map((z,k)=>{const lib=z.ced-z.ret-z.sold;return `<tr><td>${esc(z.n)}</td><td class="num">${z.ced-z.ret}</td><td class="num">${z.sold}</td><td class="num">${lib}</td><td class="num">${eur(baseZ(m,z))}</td><td class="num"><b>${eur(priceZ(m,z))}</b></td><td class="num">${eur(precioFinal(priceZ(m,z)))}</td><td class="num"><input class="ret" type="number" min="0" max="${lib}" value="0" data-z="${k}" aria-label="Butacas de ${esc(z.n)} a retirar"></td></tr>`}).join('')}
     </tbody></table></div>
-    <h3>Tramos de precio</h3>
+    <p class="note">«En la web» es lo que paga el aficionado: tu precio más ${eur(GESTION)} de gestión por entrada, que es de ZasFan.</p>
+    <h3>Descuento sobre tu precio</h3>
     <div class="tiers">${lims.map(([l,d],k)=>`<div class="tier ${k===t?'now':k<t?'past':''}"><b>${d?'−'+d+' %':'Taquilla'}</b>${l}</div>`).join('')}</div>
     <p class="note">Cupo ${m.uso==='excl'?'exclusivo de ZasFan':'compartido con tu ticketera'} · recibido por ${m.canal} · venta hasta el inicio del partido.</p>
     <div class="acts">
@@ -574,8 +576,8 @@ function bindDetail(m){
     toast(n?`${n} butacas retiradas. Ya no se venden en ZasFan.`:'Indica cuántas butacas quieres retirar.');renderPartidos()});
   d.querySelector('[data-act=pause]').addEventListener('click',()=>{if(REAL)return pausarReal(m);m.paused=!m.paused;toast(m.paused?'Venta en pausa.':'Venta reanudada.');renderPartidos()});
   d.querySelector('[data-act=csv]').addEventListener('click',()=>{
-    const rows=[['partido','fecha_hora','zona','cedidas','vendidas','retiradas','libres','precio_taquilla_eur','precio_actual_eur']];
-    m.zonas.forEach(z=>rows.push([`${CLUB.n} - ${m.a}`,m.ko.toISOString().slice(0,16),z.n,z.ced,z.sold,z.ret,z.ced-z.ret-z.sold,baseZ(m,z),priceZ(m,z)]));
+    const rows=[['partido','fecha_hora','zona','cedidas','vendidas','retiradas','libres','precio_taquilla_eur','precio_club_eur','precio_web_eur']];
+    m.zonas.forEach(z=>rows.push([`${CLUB.n} - ${m.a}`,m.ko.toISOString().slice(0,16),z.n,z.ced,z.sold,z.ret,z.ced-z.ret-z.sold,baseZ(m,z),priceZ(m,z),precioFinal(priceZ(m,z))]));
     download(`informe_${m.ko.toISOString().slice(0,10)}_${CK}.csv`,rows.map(r=>r.join(';')).join('\n'))});
   d.querySelector('[data-act=add]').addEventListener('click',()=>{preMatch=m.id});
 }
@@ -633,7 +635,7 @@ $('publish').addEventListener('click',()=>{
 /* ---------- liquidaciones ---------- */
 function renderLiq(){
   const t=PAST.reduce((a,p)=>({s:a.s+p.sold,b:a.b+p.bruto,n:a.n+p.neto,pend:a.pend+(p.pagada?0:p.neto)}),{s:0,b:0,n:0,pend:0});
-  $('liqKpis').innerHTML=[['Entradas vendidas',num(t.s),REAL?'partidos jugados':'últimos 5 partidos'],['Ventas',eur(Math.round(t.b)),'importe cobrado al público'],['Para el club',eur(Math.round(t.n)),REAL?(COMISION==null?'comisión por acordar, sin descontar':'tras la comisión'):'tras la comisión del 15 %'],['Pendiente de pago',eur(Math.round(t.pend)),REAL?'':'se paga en 48 horas']]
+  $('liqKpis').innerHTML=[['Entradas vendidas',num(t.s),REAL?'partidos jugados':'últimos 5 partidos'],['Ventas',eur(Math.round(t.b)),'a tu precio, sin el euro de gestión'],['Para el club',eur(Math.round(t.n)),REAL?(COMISION==null?'comisión por acordar, sin descontar':'tras la comisión'):'tras la comisión del 15 %'],['Pendiente de pago',eur(Math.round(t.pend)),REAL?'':'se paga en 48 horas']]
     .map(([a,b,c])=>`<div class="kpi"><p>${a}</p><p class="v">${b}</p><p class="n">${c}</p></div>`).join('');
   $('liqTbl').innerHTML=`<thead><tr><th>Partido</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Ventas</th><th class="num">Comisión</th><th class="num">Para el club</th><th>Estado</th></tr></thead><tbody>${PAST.map(p=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${crest(p.re,esc(p.rival),28)}<span>${esc(p.rival)}<br><span class="small">${fecha(p.ko)}</span></span></div></td><td class="num">${p.seats}</td><td class="num">${p.sold}</td><td class="num">${eur(Math.round(p.bruto))}</td><td class="num">${eur(Math.round(p.com))}</td><td class="num"><b>${eur(Math.round(p.neto))}</b></td><td><span class="st ${p.pagada?'ok':'prog'}">${p.pagada?'Pagada':'Pendiente'}</span></td></tr>`).join('')}</tbody>`;
 }
