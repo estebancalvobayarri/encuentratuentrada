@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Panel de clubes · ZasFan</title>
+<title>Panel de organizadores · ZasFan</title>
 <meta name="theme-color" content="#10123A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZasFan">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Panel de clubes · ZasFan">
+<meta property="og:title" content="Panel de organizadores · ZasFan">
 <meta property="og:description" content="Gestiona las entradas que cedes, sigue las ventas y descarga tus liquidaciones.">
 <meta property="og:url" content="https://zasfan.es/panel-clubes.html">
-<meta property="og:image" content="https://zasfan.es/img/compartir-clubes.png">
+<meta property="og:image" content="https://zasfan.es/img/compartir-organizadores.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -283,7 +283,7 @@ footer.site{padding:32px 0 24px}
 
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="clubes.html" aria-label="ZasFan para clubes" style="gap:6px">
+    <a class="logo" href="organizadores.html" aria-label="ZasFan para organizadores" style="gap:6px">
       <svg width="33" height="33" viewBox="0 0 48 48" aria-hidden="true"><use href="#tk" fill="#4B64E0"/><use href="#bt" fill="#fff" transform="translate(24 24) scale(0.62) translate(-24 -24)"/><circle cx="38" cy="12" r="5" fill="#FF6B5B"/></svg>
       <span class="wm" style="font-size:24.6px">Zas<b>Fan</b></span><span class="club-pill">Panel</span>
     </a>
@@ -295,11 +295,11 @@ footer.site{padding:32px 0 24px}
 <!-- ACCESO -->
 <section class="login" id="vLogin">
   <form class="card" id="loginForm">
-    <p class="lab az">Panel de clubes</p>
+    <p class="lab az">Panel de organizadores</p>
     <h1>Entra en tu panel</h1>
     <p class="small">Gestiona las entradas que cedes a ZasFan, sigue las ventas en directo y descarga tus liquidaciones.</p>
-    <label class="f" for="lEmail">Email del club</label>
-    <input type="email" id="lEmail" autocomplete="username" placeholder="taquilla@tuclub.es">
+    <label class="f" for="lEmail">Tu email</label>
+    <input type="email" id="lEmail" autocomplete="username" placeholder="taquilla@tudominio.es">
     <label class="f" for="lPass">Contraseña</label>
     <input type="password" id="lPass" autocomplete="current-password" placeholder="••••••••">
     <button class="btn block" type="submit">Entrar</button>
@@ -386,7 +386,7 @@ footer.site{padding:32px 0 24px}
       <div class="vhead"><div><p class="lab az">Partidos jugados</p><h1 id="h-liq">Liquidaciones</h1></div><button class="btn sm ghost" type="button" id="dlLiq">Descargar CSV</button></div>
       <div class="kpis" id="liqKpis"></div>
       <div class="card"><div class="tbl-wrap"><table class="tbl" id="liqTbl"></table></div>
-      <p class="note"><span id="liqNota">Comisión de ZasFan del 15 %. Pagamos al club en las 48 horas siguientes al partido.</span> Las butacas no vendidas se devuelven al club y no generan coste.</p></div>
+      <p class="note"><span id="liqNota">Comisión de ZasFan del 15 %. Te pagamos en las 48 horas siguientes al partido.</span> Las butacas no vendidas se te devuelven y no generan coste.</p></div>
     </section>
 
     <!-- EQUIPO Y ACCESO -->
@@ -396,7 +396,7 @@ footer.site{padding:32px 0 24px}
         <h2>Personas con acceso</h2>
         <div class="tbl-wrap"><table class="tbl" id="usrTbl"></table></div>
         <form id="invForm" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:flex-end">
-          <div style="flex:1 1 220px"><label class="f" for="invEmail" style="margin-top:0">Invitar por email</label><input type="email" id="invEmail" placeholder="nombre@tuclub.es" required></div>
+          <div style="flex:1 1 220px"><label class="f" for="invEmail" style="margin-top:0">Invitar por email</label><input type="email" id="invEmail" placeholder="nombre@tudominio.es" required></div>
           <div style="flex:0 1 180px"><label class="f" for="invRol" style="margin-top:0">Rol</label><select id="invRol"><option>Taquilla</option><option>Administración</option><option>Solo lectura</option></select></div>
           <button class="btn sm" type="submit" style="margin-bottom:3px">Invitar</button>
         </form>
@@ -430,7 +430,7 @@ footer.site{padding:32px 0 24px}
 <footer class="site">
   <div class="wrap">
     <div class="legal" style="margin-top:0;border-top:0;padding-top:0">
-      <span>Entradas oficiales cedidas por los clubes. No hay reventa entre usuarios.</span>
+      <span>Entradas oficiales cedidas por los organizadores. No hay reventa entre usuarios.</span>
       <span style="white-space:nowrap"><a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="cookies.html">Cookies</a></span>
     </div>
   </div>
@@ -513,7 +513,7 @@ function renderResumen(){
     ['Entradas cedidas',num(ced),`${act.filter(enVenta).length} en venta · ${act.filter(m=>!enVenta(m)).length} por salir`],
     ['Vendidas',num(ven),'en los partidos en curso'],
     ['Ocupación del cupo',(ced?Math.round(ven/ced*100):0)+' %','vendidas sobre cedidas'],
-    ['Para el club',eur(Math.round(ing*(1-(COMISION||0)))),COMISION==null?'comisión por acordar, sin descontar':'neto estimado tras comisión']
+    ['Para ti',eur(Math.round(ing*(1-(COMISION||0)))),COMISION==null?'comisión por acordar, sin descontar':'neto estimado tras comisión']
   ].map(([a,b,c])=>`<div class="kpi"><p>${a}</p><p class="v">${b}</p><p class="n">${c}</p></div>`).join('');
   const m=act[0];
   if(!m){$('nextCard').innerHTML='<p class="lab">Próximo partido</p><p style="margin-top:12px">No tienes partidos con cupo. Cede entradas para empezar.</p>'}
@@ -574,7 +574,7 @@ function bindDetail(m){
     toast(n?`${n} butacas retiradas. Ya no se venden en ZasFan.`:'Indica cuántas butacas quieres retirar.');renderPartidos()});
   d.querySelector('[data-act=pause]').addEventListener('click',()=>{if(REAL)return pausarReal(m);m.paused=!m.paused;toast(m.paused?'Venta en pausa.':'Venta reanudada.');renderPartidos()});
   d.querySelector('[data-act=csv]').addEventListener('click',()=>{
-    const rows=[['partido','fecha_hora','zona','cedidas','vendidas','retiradas','libres','precio_taquilla_eur','precio_club_eur','precio_web_eur']];
+    const rows=[['partido','fecha_hora','zona','cedidas','vendidas','retiradas','libres','precio_taquilla_eur','tu_precio_eur','precio_web_eur']];
     m.zonas.forEach(z=>rows.push([`${CLUB.n} - ${m.a}`,m.ko.toISOString().slice(0,16),z.n,z.ced,z.sold,z.ret,z.ced-z.ret-z.sold,baseZ(m,z),...(enVenta(m)?[priceZ(m,z),precioFinal(priceZ(m,z))]:['',''])]));
     download(`informe_${m.ko.toISOString().slice(0,10)}_${CK}.csv`,rows.map(r=>r.join(';')).join('\n'))});
   d.querySelector('[data-act=add]').addEventListener('click',()=>{preMatch=m.id});
@@ -632,16 +632,16 @@ $('publish').addEventListener('click',()=>{
 /* ---------- liquidaciones ---------- */
 function renderLiq(){
   const t=PAST.reduce((a,p)=>({s:a.s+p.sold,b:a.b+p.bruto,n:a.n+p.neto,pend:a.pend+(p.pagada?0:p.neto)}),{s:0,b:0,n:0,pend:0});
-  $('liqKpis').innerHTML=[['Entradas vendidas',num(t.s),REAL?'partidos jugados':'últimos 5 partidos'],['Ventas',eur(Math.round(t.b)),'a tu precio, sin el euro de gestión'],['Para el club',eur(Math.round(t.n)),REAL?(COMISION==null?'comisión por acordar, sin descontar':'tras la comisión'):'tras la comisión del 15 %'],['Pendiente de pago',eur(Math.round(t.pend)),REAL?'':'se paga en 48 horas']]
+  $('liqKpis').innerHTML=[['Entradas vendidas',num(t.s),REAL?'partidos jugados':'últimos 5 partidos'],['Ventas',eur(Math.round(t.b)),'a tu precio, sin el euro de gestión'],['Para ti',eur(Math.round(t.n)),REAL?(COMISION==null?'comisión por acordar, sin descontar':'tras la comisión'):'tras la comisión del 15 %'],['Pendiente de pago',eur(Math.round(t.pend)),REAL?'':'se paga en 48 horas']]
     .map(([a,b,c])=>`<div class="kpi"><p>${a}</p><p class="v">${b}</p><p class="n">${c}</p></div>`).join('');
-  $('liqTbl').innerHTML=`<thead><tr><th>Partido</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Ventas</th><th class="num">Comisión</th><th class="num">Para el club</th><th>Estado</th></tr></thead><tbody>${PAST.map(p=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${crest(p.re,esc(p.rival),28)}<span>${esc(p.rival)}<br><span class="small">${fecha(p.ko)}</span></span></div></td><td class="num">${p.seats}</td><td class="num">${p.sold}</td><td class="num">${eur(Math.round(p.bruto))}</td><td class="num">${eur(Math.round(p.com))}</td><td class="num"><b>${eur(Math.round(p.neto))}</b></td><td><span class="st ${p.pagada?'ok':'prog'}">${p.pagada?'Pagada':'Pendiente'}</span></td></tr>`).join('')}</tbody>`;
+  $('liqTbl').innerHTML=`<thead><tr><th>Partido</th><th class="num">Cedidas</th><th class="num">Vendidas</th><th class="num">Ventas</th><th class="num">Comisión</th><th class="num">Para ti</th><th>Estado</th></tr></thead><tbody>${PAST.map(p=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${crest(p.re,esc(p.rival),28)}<span>${esc(p.rival)}<br><span class="small">${fecha(p.ko)}</span></span></div></td><td class="num">${p.seats}</td><td class="num">${p.sold}</td><td class="num">${eur(Math.round(p.bruto))}</td><td class="num">${eur(Math.round(p.com))}</td><td class="num"><b>${eur(Math.round(p.neto))}</b></td><td><span class="st ${p.pagada?'ok':'prog'}">${p.pagada?'Pagada':'Pendiente'}</span></td></tr>`).join('')}</tbody>`;
 }
-$('dlLiq').addEventListener('click',()=>{const rows=[['partido','fecha','cedidas','vendidas','ventas_eur','comision_eur','neto_club_eur','estado']];
+$('dlLiq').addEventListener('click',()=>{const rows=[['partido','fecha','cedidas','vendidas','ventas_eur','comision_eur','neto_eur','estado']];
   PAST.forEach(p=>rows.push([`${CLUB.n} - ${p.rival}`,p.ko.toISOString().slice(0,10),p.seats,p.sold,p.bruto.toFixed(2),p.com.toFixed(2),p.neto.toFixed(2),p.pagada?'pagada':'pendiente']));
   download(`liquidaciones_${CK}.csv`,rows.map(r=>r.join(';')).join('\n'))});
 
 /* ---------- equipo ---------- */
-let USERS=[{e:'taquilla@[DOMINIO DEL CLUB]',r:'Taquilla',s:'Activo'},{e:'administracion@[DOMINIO DEL CLUB]',r:'Administración',s:'Activo'}];
+let USERS=[{e:'taquilla@[TU DOMINIO]',r:'Taquilla',s:'Activo'},{e:'administracion@[TU DOMINIO]',r:'Administración',s:'Activo'}];
 function renderEquipo(){
   $('usrTbl').innerHTML=`<thead><tr><th>Email</th><th>Rol</th><th>Estado</th></tr></thead><tbody>${USERS.map(u=>`<tr><td>${esc(u.e)}</td><td>${esc(u.r)}</td><td><span class="st ${u.s==='Activo'?'ok':'prog'}">${u.s}</span></td></tr>`).join('')}</tbody>`;
   $('sftpUser').textContent='club_'+CK;
@@ -676,7 +676,7 @@ async function entrar(){
   const {data:{user}}=await sb.auth.getUser();if(!user)return false;
   siFalla(await sb.rpc('aceptar_invitaciones'));
   const mios=siFalla(await sb.from('miembros').select('rol,clubes(*)').eq('user_id',user.id).order('club_id'));
-  if(!mios.length){await sb.auth.signOut({scope:'local'});loginMsg('Tu email todavía no tiene acceso a ningún club. Escríbenos a acuerdos@zasfan.es.');return false}
+  if(!mios.length){await sb.auth.signOut({scope:'local'});loginMsg('Tu email todavía no tiene acceso al panel. Escríbenos a acuerdos@zasfan.es.');return false}
   const {rol,clubes:c}=mios.find(x=>x.clubes.id===params.get('club'))||mios[0];
   ROL=rol;CK=c.id;COMISION=c.comision==null?null:+c.comision;
   CLUB={n:c.nombre,corto:c.corto,s:c.deporte,comp:c.competicion,e:c.camiseta,w:c.recinto,ciudad:c.ciudad};
@@ -688,7 +688,7 @@ async function entrar(){
   logged=true;renderWho();route();return true;
 }
 const intentar=async(boton,fn)=>{boton.disabled=true;loginMsg('');try{await fn()}catch(x){console.warn('Acceso:',x);REAL=false;loginMsg('No hemos podido conectar. Inténtalo de nuevo en un momento.')}finally{boton.disabled=false}};
-const emailLogin=()=>{const e=$('lEmail');if(e.value.trim()&&e.checkValidity())return e.value.trim();e.focus();loginMsg('Escribe el email de tu club.');return null};
+const emailLogin=()=>{const e=$('lEmail');if(e.value.trim()&&e.checkValidity())return e.value.trim();e.focus();loginMsg('Escribe tu email.');return null};
 $('loginForm').addEventListener('submit',e=>{e.preventDefault();const email=emailLogin(),password=$('lPass').value;if(!email)return;
   if(!password){$('lPass').focus();loginMsg('Escribe tu contraseña o pide un enlace de acceso.');return}
   intentar(e.submitter||$('magic'),async()=>{const {error}=await sb.auth.signInWithPassword({email,password});
